@@ -31,7 +31,7 @@ class PouRepository {
     );
   }
 
-  Future<void> savePet(Pou pou) async {
+  Future<void> savePou(Pou pou) async {
     await database.db.insert(
       'pou',
       {
@@ -64,7 +64,7 @@ class PouRepository {
       happiness: 100,
     );
 
-    await savePet(newPou);
+    await savePou(newPou);
 
     return newPou;
   }
