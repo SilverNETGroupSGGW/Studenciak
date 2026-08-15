@@ -43,7 +43,7 @@ class GameAppBar extends StatelessWidget {
                 ),
               ),
               Text(
-                'HP: ${pou.happiness}',
+                'HP: ${pou.hp}',
                 style: const TextStyle(
                   color: Colors.white,
                   fontSize: 18,
