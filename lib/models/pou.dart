@@ -16,9 +16,4 @@ class Pou {
     required this.hunger,
     required this.happiness,
   });
-
-  // Add getters and setters for each property
-
-  // Make methods to increase/decrease exp, level, money, energy, hunger, happiness, and hp by X amount.
-  
 }
