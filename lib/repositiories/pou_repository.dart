@@ -1,0 +1,71 @@
+import 'package:sqflite/sqflite.dart';
+import '../database/database.dart';
+import '../models/pou.dart';
+
+class PouRepository {
+  final AppDatabase database;
+
+  PouRepository(this.database);
+
+  Future<Pou?> getPou() async {
+    final result = await database.db.query(
+      'pou',
+      where: 'id = ?',
+      whereArgs: [1],
+    );
+
+    if (result.isEmpty) {
+      return null;
+    }
+
+    final data = result.first;
+
+    return Pou(
+      id: data['id'] as int,
+      name: data['name'] as String,
+      money: data['money'] as int,
+      energy: data['energy'] as int,
+      hp: data['hp'] as int,
+      hunger: data['hunger'] as int,
+      happiness: data['happiness'] as int,
+    );
+  }
+
+  Future<void> savePet(Pou pou) async {
+    await database.db.insert(
+      'pou',
+      {
+        'id': pou.id,
+        'name': pou.name,
+        'money': pou.money,
+        'energy': pou.energy,
+        'hp': pou.hp,
+        'hunger': pou.hunger,
+        'happiness': pou.happiness,
+      },
+      conflictAlgorithm: ConflictAlgorithm.replace,
+    );
+  }
+
+  Future<Pou> getOrCreatePou() async {
+    final existingPou = await getPou();
+
+    if (existingPou != null) {
+      return existingPou;
+    }
+
+    Pou newPou = Pou(
+      id: 1,
+      name: 'Temporary Pou',
+      money: 0,
+      energy: 100,
+      hp: 100,
+      hunger: 100,
+      happiness: 100,
+    );
+
+    await savePet(newPou);
+
+    return newPou;
+  }
+}
