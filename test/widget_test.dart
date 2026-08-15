@@ -1,24 +1,43 @@
-// This is a basic Flutter widget test.
-//
-// To perform an interaction with a widget in your test, use the WidgetTester
-// utility in the flutter_test package. For example, you can send tap and scroll
-// gestures. You can also use WidgetTester to find child widgets in the widget
-// tree, read text, and verify that the values of widget properties are correct.
-
-import 'package:flutter/material.dart';
 import 'package:flutter_test/flutter_test.dart';
-import 'package:pou_student/app.dart';
+import 'package:mocktail/mocktail.dart';
+import 'package:flutter/material.dart';
+
+import 'package:pou_student/controllers/pou_controller.dart';
+import 'package:pou_student/models/pou.dart';
+import 'package:pou_student/screens/home_screen.dart';
+
+import 'mocks/pou_repository_mock.dart';
 
 void main() {
-  testWidgets('Counter increments smoke test', (WidgetTester tester) async {
-    // Build our app and trigger a frame.
-    await tester.pumpWidget(const PouApp());
+  testWidgets('HomeScreen displays pet stats', (tester) async {
+    final repository = MockPetRepository();
 
-    // Verify that icon exists 
-    expect(find.byIcon(Icons.home), findsOneWidget);
+    when(() => repository.getOrCreatePou()).thenAnswer(
+      (_) async => Pou(
+        id: 1,
+        name: 'Pou',
+        hunger: 80,
+        happiness: 90,
+        money: 100,
+        energy: 70,
+        hp: 100
+      ),
+    );
 
-    // Verify that home page texts exist
-    expect(find.text('Home Screen!'), findsOneWidget);
+    final controller = PouController(repository);
 
+    await controller.loadPou();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: HomeScreen(
+          pouController: controller,
+        ),
+      ),
+    );
+
+    expect(find.text('HP: 100'), findsOneWidget);
+    expect(find.text('Hunger: 80'), findsOneWidget);
+    expect(find.text('Money: 100'), findsOneWidget);
   });
 }
