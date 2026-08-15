@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
 import 'app.dart';
-import 'repositiories/pou_repository.dart';
+import 'repositories/pou_repository.dart';
 import 'database/database.dart';
+import 'controllers/pou_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -11,9 +12,13 @@ Future<void> main() async {
 
   final pouRepository = PouRepository(database);
 
+  final pouController = PouController(pouRepository);
+
+  await pouController.loadPou();
+
   runApp(
     PouApp(
-      pouRepository: pouRepository,
+      pouController: pouController,
     ),
   );
 }
