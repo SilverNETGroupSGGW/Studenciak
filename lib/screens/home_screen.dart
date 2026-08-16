@@ -16,9 +16,10 @@ class HomeScreen extends StatelessWidget {
     return AppShell(
       pouController: pouController,
       child: const Center(
-        child: Text(
-          'POU_PLACEHOLDER',
-          style: TextStyle(fontSize: 20),
+        child: Image(
+          image: AssetImage('lib/assets/images/stickman.png'),
+          width: 200,
+          height: 200,
         ),
       ),
     );
