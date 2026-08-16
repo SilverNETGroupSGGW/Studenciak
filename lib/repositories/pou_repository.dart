@@ -68,4 +68,18 @@ class PouRepository {
 
     return newPou;
   }
+
+  Future<Pou> returnTestPou() async {
+    Pou testPou = Pou(
+      id: 1,
+      name: 'Test Pou',
+      money: 1000,
+      energy: 80,
+      hp: 90,
+      hunger: 70,
+      happiness: 85,
+    );
+
+    return testPou;
+  }
 }

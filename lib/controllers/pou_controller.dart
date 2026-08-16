@@ -22,4 +22,9 @@ class PouController extends ChangeNotifier {
     await repository.savePou(pou);
     notifyListeners();
   }
+
+  Future<void> loadTestPou() async {
+    _pou = await repository.returnTestPou();
+    notifyListeners();
+  }
 }
