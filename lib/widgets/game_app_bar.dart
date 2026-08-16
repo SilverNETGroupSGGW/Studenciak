@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+import 'package:flutter_svg/flutter_svg.dart';
 
 import '../controllers/pou_controller.dart';
+import 'stat_box.dart';
 
 class GameAppBar extends StatelessWidget {
   final PouController pouController;
@@ -28,25 +30,36 @@ class GameAppBar extends StatelessWidget {
           child: Row(
             mainAxisAlignment: MainAxisAlignment.spaceBetween,
             children: [
-              Text(
-                'Money: ${pou.money}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
+              StatBox(
+                value: pou.hp / 100,
+                icon: SvgPicture.asset(
+                  'lib/assets/icons/heart.svg',
+                  width: 32,
+                  height: 32,
                 ),
               ),
-              Text(
-                'Hunger: ${pou.hunger}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
+              StatBox(
+                value: pou.energy / 100,
+                icon: SvgPicture.asset(
+                  'lib/assets/icons/bolt.svg',
+                  width: 32,
+                  height: 32,
                 ),
               ),
-              Text(
-                'HP: ${pou.hp}',
-                style: const TextStyle(
-                  color: Colors.white,
-                  fontSize: 18,
+              StatBox(
+                value: pou.hunger / 100,
+                icon: SvgPicture.asset(
+                  'lib/assets/icons/plate.svg',
+                  width: 32,
+                  height: 32,
+                ),
+              ),
+              StatBox(
+                value: pou.happiness / 100,
+                icon: SvgPicture.asset(
+                  'lib/assets/icons/happiness.svg',
+                  width: 32,
+                  height: 32,
                 ),
               ),
             ],
