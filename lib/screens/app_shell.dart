@@ -17,6 +17,7 @@ class AppShell extends StatelessWidget {
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 117, 212, 16),
+
       body: SafeArea(
         child: Column(
           children: [
@@ -27,9 +28,6 @@ class AppShell extends StatelessWidget {
             Expanded(
               child: child,
             ),
-
-            //dolny pasek nawigacyjny
-          
           ],
         ),
       ),
