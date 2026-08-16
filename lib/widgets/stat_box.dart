@@ -35,8 +35,8 @@ class StatBox extends StatelessWidget {
     final normalizedValue = value.clamp(0.0, 1.0);
 
     return Container(
-      width: 60,
-      height: 60,
+      width: 50,
+      height: 50,
       decoration: BoxDecoration(
         border: Border.all(
           color: Colors.black,
