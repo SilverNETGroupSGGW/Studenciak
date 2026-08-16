@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../controllers/pou_controller.dart';
-import 'stat_box.dart';
-import 'stats_window.dart';
+import 'feature_box.dart';
+import 'status_window.dart';
 import 'money_widget.dart';
 
 class GameAppBar extends StatelessWidget {
@@ -33,7 +33,7 @@ class GameAppBar extends StatelessWidget {
             onTap: () {
               showDialog(
                 context: context,
-                builder: (context) => StatScreen(pou: pou),
+                builder: (context) => StatusScreen(pou: pou),
               );
             },
             child: SizedBox(
@@ -52,7 +52,7 @@ class GameAppBar extends StatelessWidget {
                     mainAxisSize: MainAxisSize.min,
                     spacing: 10,
                     children: [
-                      StatBox(
+                      FeatureBox(
                         value: pou.hp / 100,
                         icon: SvgPicture.asset(
                           'lib/assets/icons/heart.svg',
@@ -60,7 +60,7 @@ class GameAppBar extends StatelessWidget {
                           height: 32,
                         ),
                       ),
-                      StatBox(
+                      FeatureBox(
                         value: pou.energy / 100,
                         icon: SvgPicture.asset(
                           'lib/assets/icons/bolt.svg',
@@ -68,7 +68,7 @@ class GameAppBar extends StatelessWidget {
                           height: 32,
                         ),
                       ),
-                      StatBox(
+                      FeatureBox(
                         value: pou.hunger / 100,
                         icon: SvgPicture.asset(
                           'lib/assets/icons/plate.svg',
@@ -76,7 +76,7 @@ class GameAppBar extends StatelessWidget {
                           height: 32,
                         ),
                       ),
-                      StatBox(
+                      FeatureBox(
                         value: pou.happiness / 100,
                         icon: SvgPicture.asset(
                           'lib/assets/icons/happiness.svg',

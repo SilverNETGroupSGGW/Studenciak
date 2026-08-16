@@ -2,10 +2,10 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/models/pou.dart';
 
 
-class StatScreen extends StatelessWidget {
+class StatusScreen extends StatelessWidget {
   final Pou pou;
 
-  const StatScreen({
+  const StatusScreen({
     super.key,
     required this.pou,
   });

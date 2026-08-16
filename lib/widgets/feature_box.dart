@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
 
-class StatBox extends StatelessWidget {
+class FeatureBox extends StatelessWidget {
   final double value; // 0.0 - 1.0
   final Widget icon;
 
-  const StatBox({
+  const FeatureBox({
     super.key,
     required this.value,
     required this.icon,
