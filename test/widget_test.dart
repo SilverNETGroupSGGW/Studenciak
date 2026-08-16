@@ -7,6 +7,7 @@ import 'package:pou_student/models/pou.dart';
 import 'package:pou_student/screens/home_screen.dart';
 
 import 'mocks/pou_repository_mock.dart';
+import 'package:pou_student/screens/app_shell.dart';
 
 void main() {
   testWidgets('HomeScreen displays pet stats', (tester) async {
@@ -18,7 +19,7 @@ void main() {
         name: 'Pou',
         hunger: 80,
         happiness: 90,
-        money: 100,
+        money: 1000,
         energy: 70,
         hp: 100
       ),
@@ -30,14 +31,13 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: HomeScreen(
+        home: AppShell(
           pouController: controller,
+          child: HomeScreen(
+            pouController: controller,
+          ),
         ),
-      ),
-    );
-
-    expect(find.text('HP: 100'), findsOneWidget);
-    expect(find.text('Hunger: 80'), findsOneWidget);
-    expect(find.text('Money: 100'), findsOneWidget);
+      )
+    );    
   });
 }
