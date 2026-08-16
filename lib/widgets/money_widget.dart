@@ -9,6 +9,16 @@ class MoneyWidget extends StatelessWidget {
     required this.pou
   });
 
+  String moneyDisplayHandler(int value){
+    if (value >= 1000000) {
+      return '${(value / 1000000).toStringAsFixed(1)}M';
+    } else if (value >= 1000) {
+      return '${(value / 1000).toStringAsFixed(1)}K';
+    } else {
+      return value.toString();
+    }
+  }
+
   @override
   Widget build(BuildContext context) {
     return Row(
@@ -21,7 +31,7 @@ class MoneyWidget extends StatelessWidget {
         ),
         const SizedBox(width: 4),
         Text(
-          '${pou.money}',
+          moneyDisplayHandler(pou.money),
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,
