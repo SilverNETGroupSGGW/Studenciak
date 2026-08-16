@@ -25,45 +25,48 @@ class GameAppBar extends StatelessWidget {
       builder: (context, child) {
         final pou = pouController.pou!;
 
-        return Padding(
-          padding: const EdgeInsets.all(16),
-          child: Row(
-            mainAxisAlignment: MainAxisAlignment.center,
-            spacing: 10,
-            children: [
-              StatBox(
-                value: pou.hp / 100,
-                icon: SvgPicture.asset(
-                  'lib/assets/icons/heart.svg',
-                  width: 32,
-                  height: 32,
+        return Container(
+          color: Colors.white.withValues(alpha: 0.4),
+          child: Padding(
+            padding: const EdgeInsets.all(16),
+            child: Row(
+              mainAxisAlignment: MainAxisAlignment.center,
+              spacing: 10,
+              children: [
+                StatBox(
+                  value: pou.hp / 100,
+                  icon: SvgPicture.asset(
+                    'lib/assets/icons/heart.svg',
+                    width: 32,
+                    height: 32,
+                  ),
                 ),
-              ),
-              StatBox(
-                value: pou.energy / 100,
-                icon: SvgPicture.asset(
-                  'lib/assets/icons/bolt.svg',
-                  width: 32,
-                  height: 32,
+                StatBox(
+                  value: pou.energy / 100,
+                  icon: SvgPicture.asset(
+                    'lib/assets/icons/bolt.svg',
+                    width: 32,
+                    height: 32,
+                  ),
                 ),
-              ),
-              StatBox(
-                value: pou.hunger / 100,
-                icon: SvgPicture.asset(
-                  'lib/assets/icons/plate.svg',
-                  width: 32,
-                  height: 32,
+                StatBox(
+                  value: pou.hunger / 100,
+                  icon: SvgPicture.asset(
+                    'lib/assets/icons/plate.svg',
+                    width: 32,
+                    height: 32,
+                  ),
                 ),
-              ),
-              StatBox(
-                value: pou.happiness / 100,
-                icon: SvgPicture.asset(
-                  'lib/assets/icons/happiness.svg',
-                  width: 32,
-                  height: 32,
+                StatBox(
+                  value: pou.happiness / 100,
+                  icon: SvgPicture.asset(
+                    'lib/assets/icons/happiness.svg',
+                    width: 32,
+                    height: 32,
+                  ),
                 ),
-              ),
-            ],
+              ],
+            ),
           ),
         );
       },
