@@ -3,6 +3,7 @@ import 'package:flutter_svg/flutter_svg.dart';
 import '../controllers/pou_controller.dart';
 import 'stat_box.dart';
 import 'stats_window.dart';
+import 'money_widget.dart';
 
 class GameAppBar extends StatelessWidget {
   final PouController pouController;
@@ -27,55 +28,68 @@ class GameAppBar extends StatelessWidget {
 
         return Container(
           color: Colors.white.withValues(alpha: 0.4),
-          child: Padding(
-            padding: const EdgeInsets.all(16),
-            child: GestureDetector( 
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (context) => StatScreen(pou: pou),
-                );
-              },
-              child: Row(
-              mainAxisAlignment: MainAxisAlignment.center,
-              spacing: 10,
-              children: [
-                StatBox(
-                  value: pou.hp / 100,
-                  icon: SvgPicture.asset(
-                    'lib/assets/icons/heart.svg',
-                    width: 32,
-                    height: 32,
+          padding: const EdgeInsets.all(16),
+          child: GestureDetector(
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (context) => StatScreen(pou: pou),
+              );
+            },
+            child: SizedBox(
+              height: 60,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // Money - maksymalnie z lewej
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: MoneyWidget(pou: pou),
                   ),
-                ),
-                StatBox(
-                  value: pou.energy / 100,
-                  icon: SvgPicture.asset(
-                    'lib/assets/icons/bolt.svg',
-                    width: 32,
-                    height: 32,
+
+                  // Staty 
+                  Row(
+                    mainAxisSize: MainAxisSize.min,
+                    spacing: 10,
+                    children: [
+                      StatBox(
+                        value: pou.hp / 100,
+                        icon: SvgPicture.asset(
+                          'lib/assets/icons/heart.svg',
+                          width: 32,
+                          height: 32,
+                        ),
+                      ),
+                      StatBox(
+                        value: pou.energy / 100,
+                        icon: SvgPicture.asset(
+                          'lib/assets/icons/bolt.svg',
+                          width: 32,
+                          height: 32,
+                        ),
+                      ),
+                      StatBox(
+                        value: pou.hunger / 100,
+                        icon: SvgPicture.asset(
+                          'lib/assets/icons/plate.svg',
+                          width: 32,
+                          height: 32,
+                        ),
+                      ),
+                      StatBox(
+                        value: pou.happiness / 100,
+                        icon: SvgPicture.asset(
+                          'lib/assets/icons/happiness.svg',
+                          width: 32,
+                          height: 32,
+                        ),
+                      ),
+                    ],
                   ),
-                ),
-                StatBox(
-                  value: pou.hunger / 100,
-                  icon: SvgPicture.asset(
-                    'lib/assets/icons/plate.svg',
-                    width: 32,
-                    height: 32,
-                  ),
-                ),
-                StatBox(
-                  value: pou.happiness / 100,
-                  icon: SvgPicture.asset(
-                    'lib/assets/icons/happiness.svg',
-                    width: 32,
-                    height: 32,
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
           ),
-        ),
         );
       },
     );
