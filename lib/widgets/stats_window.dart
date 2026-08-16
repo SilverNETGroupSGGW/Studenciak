@@ -1,0 +1,54 @@
+import 'package:flutter/material.dart';
+import 'package:pou_student/models/pou.dart';
+
+
+class StatScreen extends StatelessWidget {
+  final Pou pou;
+
+  const StatScreen({
+    super.key,
+    required this.pou,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    return Dialog(
+      backgroundColor: Colors.transparent,
+      child: Container(
+        padding: const EdgeInsets.all(20),
+        decoration: BoxDecoration(
+          color: Colors.white,
+          borderRadius: BorderRadius.circular(20),
+        ),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Text(
+              'Stats',
+              style: TextStyle(
+                fontSize: 28,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+
+            const SizedBox(height: 20),
+
+            Text('HP: ${pou.hp}'),
+            Text('Energy: ${pou.energy}'),
+            Text('Hunger: ${pou.hunger}'),
+            Text('Happiness: ${pou.happiness}'),
+
+            const SizedBox(height: 20),
+
+            ElevatedButton(
+              onPressed: () {
+                Navigator.pop(context);
+              },
+              child: const Text('Close'),
+            ),
+          ],
+        ),
+      ),
+    ); 
+  }
+}

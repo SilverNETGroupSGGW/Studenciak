@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-
 import '../controllers/pou_controller.dart';
 import 'stat_box.dart';
+import 'stats_window.dart';
 
 class GameAppBar extends StatelessWidget {
   final PouController pouController;
@@ -29,7 +29,14 @@ class GameAppBar extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.4),
           child: Padding(
             padding: const EdgeInsets.all(16),
-            child: Row(
+            child: GestureDetector( 
+              onTap: () {
+                showDialog(
+                  context: context,
+                  builder: (context) => StatScreen(pou: pou),
+                );
+              },
+              child: Row(
               mainAxisAlignment: MainAxisAlignment.center,
               spacing: 10,
               children: [
@@ -68,6 +75,7 @@ class GameAppBar extends StatelessWidget {
               ],
             ),
           ),
+        ),
         );
       },
     );
