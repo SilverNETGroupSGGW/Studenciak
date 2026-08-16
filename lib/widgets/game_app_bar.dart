@@ -28,7 +28,8 @@ class GameAppBar extends StatelessWidget {
         return Padding(
           padding: const EdgeInsets.all(16),
           child: Row(
-            mainAxisAlignment: MainAxisAlignment.spaceBetween,
+            mainAxisAlignment: MainAxisAlignment.center,
+            spacing: 10,
             children: [
               StatBox(
                 value: pou.hp / 100,
