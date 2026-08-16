@@ -5,10 +5,10 @@ import 'feature_box.dart';
 import 'status_window.dart';
 import 'money_widget.dart';
 
-class GameAppBar extends StatelessWidget {
+class FeatureBar extends StatelessWidget {
   final PouController pouController;
 
-  const GameAppBar({
+  const FeatureBar({
     super.key,
     required this.pouController,
   });

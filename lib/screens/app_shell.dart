@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../controllers/pou_controller.dart';
-import '../widgets/game_app_bar.dart';
+import '../widgets/feature_bar.dart';
 
 class AppShell extends StatelessWidget {
   final PouController pouController;
@@ -20,13 +20,16 @@ class AppShell extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            GameAppBar(
+            FeatureBar(
               pouController: pouController,
             ),
 
             Expanded(
               child: child,
             ),
+
+            //dolny pasek nawigacyjny
+          
           ],
         ),
       ),
