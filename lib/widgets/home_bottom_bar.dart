@@ -26,7 +26,7 @@ class HomeBottomBar extends StatelessWidget {
             icon: const Icon(Icons.cleaning_services),
           ),
 
-          ...item_list.map(
+          ...itemList.map(
             (item) => Draggable<GameItem>(
               data: item,
 

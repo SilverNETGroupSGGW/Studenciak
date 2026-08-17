@@ -1,6 +1,8 @@
 import 'game_item.dart';
 import 'items/burger.dart';
+import 'items/apple.dart';
 
-const List<GameItem> item_list = [
+const List<GameItem> itemList = [
   Burger(),
+  Apple(),
 ];
