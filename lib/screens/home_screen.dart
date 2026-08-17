@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
+import 'package:pou_student/models/game_item.dart';
 import '../widgets/home_bottom_bar.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -24,21 +25,18 @@ class HomeScreen extends StatelessWidget {
         ),
         Expanded(
           child: Center(
-            child: DragTarget<String>(
+            child: DragTarget<GameItem>(
               onAcceptWithDetails: (details) {
-                if (details.data == 'food') {
-                  pouController.feed(10);
-                }
+                pouController.useItem(details.data);
               },
+
               builder: (
                 context,
                 candidateData,
                 rejectedData,
               ) {
-                return Image(
-                  image: const AssetImage(
-                    'lib/assets/images/stickman.png',
-                  ),
+                return Image.asset(
+                  'lib/assets/images/stickman.png',
                   width: 200,
                   height: 200,
                 );
