@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
-import '../models/game_item.dart';
 import '../models/item_list.dart';
+import 'item_list_widget.dart';
 
 class HomeBottomBar extends StatelessWidget {
   final PouController pouController;
@@ -17,7 +17,6 @@ class HomeBottomBar extends StatelessWidget {
       height: 70,
       color: Colors.white.withValues(alpha: 0.4),
       child: Row(
-        mainAxisAlignment: MainAxisAlignment.spaceAround,
         children: [
           IconButton(
             onPressed: () {
@@ -26,30 +25,9 @@ class HomeBottomBar extends StatelessWidget {
             icon: const Icon(Icons.cleaning_services),
           ),
 
-          ...itemList.map(
-            (item) => Draggable<GameItem>(
-              data: item,
-
-              feedback: Image.asset(
-                item.imagePath,
-                width: 50,
-                height: 50,
-              ),
-
-              childWhenDragging: Opacity(
-                opacity: 0.3,
-                child: Image.asset(
-                  item.imagePath,
-                  width: 50,
-                  height: 50,
-                ),
-              ),
-
-              child: Image.asset(
-                item.imagePath,
-                width: 50,
-                height: 50,
-              ),
+          Expanded(
+            child: ItemListWidget(
+              items: itemList,
             ),
           ),
 
