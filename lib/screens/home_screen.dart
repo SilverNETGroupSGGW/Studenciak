@@ -24,13 +24,26 @@ class HomeScreen extends StatelessWidget {
         ),
         Expanded(
           child: Center(
-            child: Image(
-              image: AssetImage(
-                'lib/assets/images/stickman.png',
-              ),
-              width: 200,
-              height: 200,
-            ),
+            child: DragTarget<String>(
+              onAcceptWithDetails: (details) {
+                if (details.data == 'food') {
+                  pouController.feed(10);
+                }
+              },
+              builder: (
+                context,
+                candidateData,
+                rejectedData,
+              ) {
+                return Image(
+                  image: const AssetImage(
+                    'lib/assets/images/stickman.png',
+                  ),
+                  width: 200,
+                  height: 200,
+                );
+              },
+            )
           ),
         ),
 
