@@ -1,7 +1,7 @@
-import '../edible_item.dart';
+import '../game_item.dart';
 import '../item_effect.dart';
 
-class Burger extends EdibleItem {
+class Burger extends GameItem {
   const Burger()
       : super(
           id: 'burger',
