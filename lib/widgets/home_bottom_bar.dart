@@ -24,11 +24,16 @@ class HomeBottomBar extends StatelessWidget {
             icon: const Icon(Icons.cleaning_services),
           ),
 
-          IconButton(
-            onPressed: () {
-              // TODO: sth2
-            },
-            icon: const Icon(Icons.restaurant),
+          Draggable<String>(
+            data: 'food',
+            feedback: const Icon(
+              Icons.restaurant,
+              size: 50,
+            ),
+            child: const Icon(
+              Icons.restaurant,
+              size: 50,
+            ),
           ),
 
           IconButton(
