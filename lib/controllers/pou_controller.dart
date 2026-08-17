@@ -27,4 +27,14 @@ class PouController extends ChangeNotifier {
     _pou = await repository.returnTestPou();
     notifyListeners();
   }
+
+  void feed(int amount) {
+    if (_pou == null) return;
+
+    final updatedPou = _pou!.copyWith(
+      hunger: (_pou!.hunger + amount).clamp(0, 100),
+    );
+
+    savePou(updatedPou);
+  }
 }
