@@ -6,7 +6,7 @@ class Apple extends GameItem {
       : super(
           id: 'burger',
           name: 'Burger',
-          imagePath: 'lib/assets/images/burger.png',
+          imagePath: 'lib/assets/images/apple.png',
           effect: const ItemEffect(
             hunger: 20,
             energy: 10,
