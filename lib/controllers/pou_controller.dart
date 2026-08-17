@@ -1,6 +1,7 @@
 import 'package:flutter/foundation.dart';
 
 import '../models/pou.dart';
+import '../models/game_item.dart';
 import '../repositories/pou_repository.dart';
 
 class PouController extends ChangeNotifier {
@@ -28,11 +29,16 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void feed(int amount) {
+  void useItem(GameItem item) {
     if (_pou == null) return;
 
+    final effect = item.effect;
+
     final updatedPou = _pou!.copyWith(
-      hunger: (_pou!.hunger + amount).clamp(0, 100),
+      hp: (_pou!.hp + effect.hp).clamp(0, 100),
+      hunger: (_pou!.hunger + effect.hunger).clamp(0, 100),
+      energy: (_pou!.energy + effect.energy).clamp(0, 100),
+      happiness: (_pou!.happiness + effect.happiness).clamp(0, 100),
     );
 
     savePou(updatedPou);
