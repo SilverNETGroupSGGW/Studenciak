@@ -16,29 +16,30 @@ class Inventory {
       return this;
     }
 
-    var updatedItems = List<InventoryItem>.from(items[roomType]!);
+    List<InventoryItem> updatedItems = [];
 
     for (InventoryItem inventoryItem in items[roomType]!) {
       if (inventoryItem.item.id == itemId ) {
 
         if (inventoryItem.quantity > 1) {
-          updatedItems.remove(inventoryItem);
-          updatedItems.add(InventoryItem(item: inventoryItem.item, quantity: inventoryItem.quantity - 1));
+          updatedItems.add(InventoryItem(
+            item: inventoryItem.item,
+            quantity: inventoryItem.quantity - 1,
+          ));
         } else {
           updatedItems.remove(inventoryItem);
         }
-        
-        return Inventory(
-          items: {
-            ...items,
-            roomType: updatedItems,
-          },
-        );
+      }
+      else{
+        updatedItems.add(inventoryItem);
       }
     }
-
-    return this;
-
+    return Inventory(
+      items: {
+        ...items,
+        roomType: updatedItems,
+      },
+    );
   }
 
 }

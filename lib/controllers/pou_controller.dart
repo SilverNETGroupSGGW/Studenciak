@@ -45,8 +45,5 @@ class PouController extends ChangeNotifier {
     );
 
     savePou(updatedPou);
-
-    // TODO:
-    // zmniejszyć quantity w inventory
     }
 }
