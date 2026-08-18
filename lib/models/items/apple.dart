@@ -4,8 +4,8 @@ import '../item_effect.dart';
 class Apple extends EdibleItem {
   const Apple()
       : super(
-          id: 'burger',
-          name: 'Burger',
+          id: 'apple',
+          name: 'Apple',
           imagePath: 'lib/assets/images/apple.png',
           effect: const ItemEffect(
             hunger: 20,
