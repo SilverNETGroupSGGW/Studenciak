@@ -31,6 +31,20 @@ class _ItemListWidgetState extends State<ItemListWidget> {
   }
 
   @override
+  void didUpdateWidget(covariant ItemListWidget oldWidget) {
+    super.didUpdateWidget(oldWidget);
+
+    if (widget.items.isEmpty) {
+      currentIndex = 0;
+      return;
+    }
+
+    if (currentIndex >= widget.items.length) {
+      currentIndex = widget.items.length - 1;
+    }
+  }
+
+  @override
   Widget build(BuildContext context) {
     if (widget.items.isEmpty) {
       return const SizedBox();
