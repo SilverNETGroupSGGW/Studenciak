@@ -1,8 +1,9 @@
 import 'package:flutter/foundation.dart';
-import 'package:pou_student/models/edible_item.dart';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
+import '../models/inventory_item.dart';
+import '../models/room_type.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -29,8 +30,10 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void eatItem(EdibleItem item) {
+  void useItem(InventoryItem inventoryItem, RoomType roomType) {
     if (_pou == null) return;
+
+    final item = inventoryItem.item;
 
     final effect = item.effect;
 
@@ -42,5 +45,8 @@ class PouController extends ChangeNotifier {
     );
 
     savePou(updatedPou);
-  }
+
+    // TODO:
+    // zmniejszyć quantity w inventory
+    }
 }
