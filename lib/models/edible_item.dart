@@ -11,7 +11,4 @@ class EdibleItem extends GameItem {
     required super.imagePath,
     required this.effect,
   });
-
-
-
 }
