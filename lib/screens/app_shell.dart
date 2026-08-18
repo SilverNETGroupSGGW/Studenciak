@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../controllers/pou_controller.dart';
-import '../widgets/feature_bar.dart';
+import '../widgets/feature/feature_bar.dart';
 
 class AppShell extends StatelessWidget {
   final PouController pouController;

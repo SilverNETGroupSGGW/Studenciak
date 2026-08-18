@@ -1,9 +1,9 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
-import '../controllers/pou_controller.dart';
+import '../../controllers/pou_controller.dart';
 import 'feature_box.dart';
-import 'status_window.dart';
-import 'money_widget.dart';
+import '../status_window.dart';
+import '../money_widget.dart';
 
 class FeatureBar extends StatelessWidget {
   final PouController pouController;
