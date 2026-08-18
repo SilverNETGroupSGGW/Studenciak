@@ -1,7 +1,7 @@
 import 'package:flutter/foundation.dart';
+import 'package:pou_student/models/edible_item.dart';
 
 import '../models/pou.dart';
-import '../models/game_item.dart';
 import '../repositories/pou_repository.dart';
 
 class PouController extends ChangeNotifier {
@@ -29,7 +29,7 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void useItem(GameItem item) {
+  void eatItem(EdibleItem item) {
     if (_pou == null) return;
 
     final effect = item.effect;

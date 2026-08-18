@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
-import 'package:pou_student/models/game_item.dart';
+import 'package:pou_student/models/edible_item.dart';
+
 import '../widgets/home_bottom_bar.dart';
 
 class HomeScreen extends StatelessWidget {
@@ -25,9 +26,9 @@ class HomeScreen extends StatelessWidget {
         ),
         Expanded(
           child: Center(
-            child: DragTarget<GameItem>(
+            child: DragTarget<EdibleItem>(
               onAcceptWithDetails: (details) {
-                pouController.useItem(details.data);
+                pouController.eatItem(details.data);
               },
 
               builder: (

@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../models/game_item.dart';
+import '../models/edible_item.dart';
 
 class ItemListWidget extends StatefulWidget {
-  final List<GameItem> items;
+  final List<EdibleItem> items;
 
   const ItemListWidget({
     super.key,
@@ -54,7 +54,7 @@ class _ItemListWidgetState extends State<ItemListWidget> {
             ),
 
             // ITEM
-            Draggable<GameItem>(
+            Draggable<EdibleItem>(
               data: item,
               feedback: Image.asset(
                 item.imagePath,
