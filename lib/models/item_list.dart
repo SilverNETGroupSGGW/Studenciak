@@ -1,8 +1,9 @@
-import 'game_item.dart';
+import 'package:pou_student/models/edible_item.dart';
+
 import 'items/burger.dart';
 import 'items/apple.dart';
 
-const List<GameItem> itemList = [
+const List<EdibleItem> itemList = [
   Burger(),
   Apple(),
 ];
