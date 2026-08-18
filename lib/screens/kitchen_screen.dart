@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/edible_item.dart';
 
-import '../widgets/kitchen_bottom_bar.dart';
+import '../widgets/bottom_bars/kitchen_bottom_bar.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
@@ -47,7 +47,6 @@ class KitchenScreen extends StatelessWidget {
         ),
 
         KitchenBottomBar(
-          pouController: pouController,
         ),
       ],
     );
