@@ -4,10 +4,12 @@ import 'package:pou_student/models/edible_item.dart';
 
 import '../widgets/item_list_widget.dart';
 import '../widgets/room_bottom_bar.dart';
-import '../models/test_const/item_list.dart';
+import '../models/test_const/test_inventory.dart';
+import '../models/room_type.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
+  final RoomType roomType = RoomType.kitchen;
 
   const KitchenScreen({
     super.key,
@@ -57,7 +59,7 @@ class KitchenScreen extends StatelessWidget {
               ),
 
           center: ItemListWidget(
-                  items: itemList,
+                  items: testInventory.items[roomType] ?? [] , // replace [] in the future
                 ),
 
           right: IconButton(

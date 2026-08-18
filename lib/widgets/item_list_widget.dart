@@ -1,8 +1,9 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/game_item.dart';
+import '../models/inventory_item.dart';
+import '../models/game_item.dart';
 
 class ItemListWidget extends StatefulWidget {
-  final List<GameItem> items;
+  final List<InventoryItem> items;
 
   const ItemListWidget({
     super.key,
@@ -36,7 +37,8 @@ class _ItemListWidgetState extends State<ItemListWidget> {
       return const SizedBox();
     }
 
-    final item = widget.items[currentIndex];
+    final item = widget.items[currentIndex].item;
+    final quantity = widget.items[currentIndex].quantity;
 
     return  SizedBox(
       height: 80,
@@ -53,6 +55,7 @@ class _ItemListWidgetState extends State<ItemListWidget> {
               ),
             ),
 
+            // oddzielnie dragable jako child, żeby nie było problemów z drag and drop
             // ITEM
             Draggable<GameItem>(
               data: item,
@@ -73,6 +76,14 @@ class _ItemListWidgetState extends State<ItemListWidget> {
                 item.imagePath,
                 width: 50,
                 height: 50,
+              ),
+            ),
+            // QUANTITY
+            Text(
+              'x$quantity',
+              style: const TextStyle(
+                fontSize: 18,
+                fontWeight: FontWeight.bold,
               ),
             ),
 
