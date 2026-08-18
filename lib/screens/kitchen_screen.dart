@@ -50,7 +50,7 @@ class KitchenScreen extends StatelessWidget {
                 rejectedData,
               ) {
                 return Image.asset(
-                  'lib/assets/images/stickman.png',
+                  'lib/assets/images/student_lump.png',
                   width: 200,
                   height: 200,
                 );
