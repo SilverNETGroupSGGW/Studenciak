@@ -1,9 +1,11 @@
 import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter/material.dart';
+import 'package:pou_student/controllers/inventory_controller.dart';
 
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/pou.dart';
+import 'package:pou_student/models/test_const/test_inventory.dart';
 import 'package:pou_student/screens/kitchen_screen.dart';
 
 import 'mocks/pou_repository_mock.dart';
@@ -26,6 +28,7 @@ void main() {
     );
 
     final controller = PouController(repository);
+    final inventoryController = InventoryController(testInventory); // Create an instance of InventoryController
 
     await controller.loadPou();
 
@@ -35,6 +38,7 @@ void main() {
           pouController: controller,
           child: KitchenScreen(
             pouController: controller,
+            inventoryController: inventoryController, // Pass the inventoryController to KitchenScreen
           ),
         ),
       )
