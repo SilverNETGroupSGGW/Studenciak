@@ -4,7 +4,7 @@ import 'package:flutter/material.dart';
 
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/pou.dart';
-import 'package:pou_student/screens/home_screen.dart';
+import 'package:pou_student/screens/kitchen_screen.dart';
 
 import 'mocks/pou_repository_mock.dart';
 import 'package:pou_student/screens/app_shell.dart';
@@ -33,7 +33,7 @@ void main() {
       MaterialApp(
         home: AppShell(
           pouController: controller,
-          child: HomeScreen(
+          child: KitchenScreen(
             pouController: controller,
           ),
         ),
