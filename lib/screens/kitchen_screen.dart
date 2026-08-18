@@ -1,19 +1,21 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
+import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/inventory_item.dart';
 
 import '../widgets/item_list_widget.dart';
 import '../widgets/room_bottom_bar.dart';
-import '../models/test_const/test_inventory.dart';
 import '../models/room_type.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
+  final InventoryController inventoryController;
   final RoomType roomType = RoomType.kitchen;
 
   const KitchenScreen({
     super.key,
     required this.pouController,
+    required this.inventoryController,
   });
 
   @override
@@ -32,7 +34,14 @@ class KitchenScreen extends StatelessWidget {
           child: Center(
             child: DragTarget<InventoryItem>(
               onAcceptWithDetails: (details) {
-                pouController.useItem(details.data, roomType);
+                final inventoryItem = details.data;
+
+                pouController.useItem(inventoryItem, roomType);
+
+                inventoryController.removeItem(
+                  roomType,
+                  inventoryItem.item,
+                );
               },
 
               builder: (
@@ -50,25 +59,26 @@ class KitchenScreen extends StatelessWidget {
           ),
         ),
 
-        RoomBottomBar(
-          left: IconButton(
-                onPressed: () {
-                  // TODO: sth
-                },
+        ListenableBuilder(
+          listenable: inventoryController,
+          builder: (context, child) {
+            return RoomBottomBar(
+              left: IconButton(
+                onPressed: () {},
                 icon: const Icon(Icons.cleaning_services),
               ),
 
-          center: ItemListWidget(
-                  items: testInventory.items[roomType] ?? [] , // replace [] in the future
-                ),
+              center: ItemListWidget(
+                items: inventoryController.inventory.items[roomType] ?? [],
+              ),
 
-          right: IconButton(
-                onPressed: () {
-                  // TODO: sth
-                },
+              right: IconButton(
+                onPressed: () {},
                 icon: const Icon(Icons.sports_esports),
               ),
-        ),
+            );
+          },
+        )
       ],
     );
   }

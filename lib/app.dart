@@ -2,13 +2,16 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/screens/kitchen_screen.dart';
 import 'package:pou_student/screens/app_shell.dart';
+import 'package:pou_student/controllers/inventory_controller.dart';
 
 class PouApp extends StatelessWidget {
   final PouController pouController;
+  final InventoryController inventoryController;
 
   const PouApp({
     super.key,
     required this.pouController,
+    required this.inventoryController,
   });
 
   @override
@@ -18,6 +21,7 @@ class PouApp extends StatelessWidget {
         pouController: pouController,
         child: KitchenScreen(
           pouController: pouController,
+          inventoryController: inventoryController,
         ),
       ),
     );
