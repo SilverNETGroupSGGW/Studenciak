@@ -1,12 +1,12 @@
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
-import '../models/item_list.dart';
+import '../models/test_const/item_list.dart';
 import 'item_list_widget.dart';
 
-class HomeBottomBar extends StatelessWidget {
+class KitchenBottomBar extends StatelessWidget {
   final PouController pouController;
 
-  const HomeBottomBar({
+  const KitchenBottomBar({
     super.key,
     required this.pouController,
   });

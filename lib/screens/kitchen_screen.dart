@@ -2,12 +2,12 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/edible_item.dart';
 
-import '../widgets/home_bottom_bar.dart';
+import '../widgets/kitchen_bottom_bar.dart';
 
-class HomeScreen extends StatelessWidget {
+class KitchenScreen extends StatelessWidget {
   final PouController pouController;
 
-  const HomeScreen({
+  const KitchenScreen({
     super.key,
     required this.pouController,
   });
@@ -18,7 +18,7 @@ class HomeScreen extends StatelessWidget {
       children: [
         // Room name on top 
         Text(
-          'Room X',
+          'Kitchen',
           style: TextStyle(
             fontSize: 24,
             fontWeight: FontWeight.bold,
@@ -46,7 +46,7 @@ class HomeScreen extends StatelessWidget {
           ),
         ),
 
-        HomeBottomBar(
+        KitchenBottomBar(
           pouController: pouController,
         ),
       ],
