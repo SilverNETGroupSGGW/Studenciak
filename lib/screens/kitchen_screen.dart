@@ -69,7 +69,7 @@ class KitchenScreen extends StatelessWidget {
               ),
 
               center: ItemListWidget(
-                items: inventoryController.inventory.items[roomType] ?? [],
+                items: inventoryController.inventory?.items[roomType] ?? [],
               ),
 
               right: IconButton(

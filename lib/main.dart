@@ -1,10 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/test_const/test_inventory.dart';
 import 'app.dart';
 import 'repositories/pou_repository.dart';
 import 'database/database.dart';
 import 'controllers/pou_controller.dart';
 import 'controllers/inventory_controller.dart';
+import 'repositories/item_repository.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -13,12 +13,13 @@ Future<void> main() async {
   await database.init();
 
   final pouRepository = PouRepository(database);
-
   final pouController = PouController(pouRepository);
 
-  final inventoryController = InventoryController(testInventory); // Create an instance of InventoryController
+  final itemRepository = ItemRepository(database);
+  final inventoryController = InventoryController(itemRepository);
 
-  await pouController.loadTestPou();
+  await pouController.loadPou();
+  await inventoryController.loadInventory();
 
   runApp(
     PouApp(

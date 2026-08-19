@@ -18,8 +18,11 @@ class InventoryController extends ChangeNotifier {
   Future<void> loadInventory() async {
     _inventory = await repository.getInventory();
 
+    // should be initalized only once when the app is first launched
+    // but for now it will reinitalize inventory every time when its empty
+
     if (_inventory!.items.isEmpty) {
-      _inventory = createInitialInventory();
+      _inventory = createInitialInventory(); 
       await repository.saveInventory(_inventory!);
     }
 
