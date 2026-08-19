@@ -6,6 +6,7 @@ import 'package:pou_student/models/inventory_item.dart';
 import '../widgets/item_list_widget.dart';
 import '../widgets/room_bottom_bar.dart';
 import '../models/room_type.dart';
+import '../widgets/food_list_widget.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
@@ -64,8 +65,19 @@ class KitchenScreen extends StatelessWidget {
           builder: (context, child) {
             return RoomBottomBar(
               left: IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.cleaning_services),
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => FoodListWidget(
+                      foodItems: inventoryController.inventory?.items[roomType] ?? [],
+                    ),
+                  );
+                },
+                icon: Image.asset(
+                  'lib/assets/icons/fridge.png',
+                  width: 50,
+                  height: 50,
+                ),
               ),
 
               center: ItemListWidget(
