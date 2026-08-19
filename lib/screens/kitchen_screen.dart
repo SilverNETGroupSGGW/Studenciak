@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/inventory_item.dart';
+import 'package:pou_student/widgets/shop_widget.dart';
 
 import '../widgets/item_list_widget.dart';
 import '../widgets/room_bottom_bar.dart';
@@ -100,10 +101,21 @@ class KitchenScreen extends StatelessWidget {
               ),
 
               right: IconButton(
-                onPressed: () {},
-                icon: const Icon(Icons.sports_esports),
-              ),
-            );
+                onPressed: () {
+                  showDialog(
+                    context: context,
+                    builder: (context) => ShopWidget(
+                      
+                    ),
+                  );
+                },
+                    icon: Image.asset(
+                      'lib/assets/icons/shop.png',
+                      width: 50,
+                      height: 50,
+                    ),
+                  ),
+              );
           },
         ),
       ],
