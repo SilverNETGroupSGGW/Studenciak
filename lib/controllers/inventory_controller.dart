@@ -19,7 +19,7 @@ class InventoryController extends ChangeNotifier {
     _inventory = await repository.getInventory();
 
     // should be initalized only once when the app is first launched
-    // but for now it will reinitalize inventory every time when its empty
+    // but for now it will reinitalize inventory every time when its empty (on app start)
 
     if (_inventory!.items.isEmpty) {
       _inventory = createInitialInventory(); 

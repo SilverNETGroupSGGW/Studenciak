@@ -5,17 +5,20 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/pou.dart';
-import 'package:pou_student/models/test_const/test_inventory.dart';
 import 'package:pou_student/screens/kitchen_screen.dart';
 
 import 'mocks/pou_repository_mock.dart';
 import 'package:pou_student/screens/app_shell.dart';
+import 'mocks/item_repository_mock.dart';
+
+import 'package:pou_student/models/initial/initial_inventory.dart';
 
 void main() {
   testWidgets('HomeScreen displays pet stats', (tester) async {
-    final repository = MockPetRepository();
+    final pouRepository = MockPouRepository();
+    final itemRepository = MockItemRepository();
 
-    when(() => repository.getOrCreatePou()).thenAnswer(
+    when(() => pouRepository.getOrCreatePou()).thenAnswer(
       (_) async => Pou(
         id: 1,
         name: 'Pou',
@@ -27,18 +30,23 @@ void main() {
       ),
     );
 
-    final controller = PouController(repository);
-    final inventoryController = InventoryController(testInventory); // Create an instance of InventoryController
+    when(() => itemRepository.getInventory()).thenAnswer(
+      (_) async => initialInventory
+    );
 
-    await controller.loadPou();
+    final pouController = PouController(pouRepository);
+    final inventoryController = InventoryController(itemRepository);
+
+    await pouController.loadPou();
+    await inventoryController.loadInventory(); 
 
     await tester.pumpWidget(
       MaterialApp(
         home: AppShell(
-          pouController: controller,
+          pouController: pouController,
           child: KitchenScreen(
-            pouController: controller,
-            inventoryController: inventoryController, // Pass the inventoryController to KitchenScreen
+            pouController: pouController,
+            inventoryController: inventoryController,
           ),
         ),
       )
