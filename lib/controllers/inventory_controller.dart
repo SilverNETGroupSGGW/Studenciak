@@ -3,20 +3,50 @@ import 'package:flutter/foundation.dart';
 import '../models/inventory.dart';
 import '../models/game_item.dart';
 import '../models/room_type.dart';
+import '../repositories/item_repository.dart';
+import '../models/initial/initial_inventory.dart';
 
 class InventoryController extends ChangeNotifier {
-  Inventory _inventory;
+  final ItemRepository repository;
 
-  Inventory get inventory => _inventory; // later we can load inventory from repository
+  Inventory? _inventory;
 
-  InventoryController(this._inventory);
+  Inventory? get inventory => _inventory;
 
-  void removeItem(RoomType room, GameItem item) {
-    _inventory = _inventory.removeItem(
+  InventoryController(this.repository);
+
+  Future<void> loadInventory() async {
+    _inventory = await repository.getInventory();
+
+    if (_inventory!.items.isEmpty) {
+      _inventory = createInitialInventory();
+      await repository.saveInventory(_inventory!);
+    }
+
+    notifyListeners();
+  }
+
+  Future<void> saveInventory(Inventory inventory) async {
+    _inventory = inventory;
+    await repository.saveInventory(inventory);
+    notifyListeners();
+  }
+
+  Future<void> removeItem(
+    RoomType room,
+    GameItem item,
+  ) async {
+    if (_inventory == null) return;
+
+    final newInventory = _inventory!.removeItem(
       room,
       item.id,
     );
 
-    notifyListeners();
+    await saveInventory(newInventory);
+  }
+
+  Inventory createInitialInventory() {
+    return initialInventory;
   }
 }
