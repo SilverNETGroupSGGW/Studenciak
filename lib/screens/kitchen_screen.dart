@@ -21,16 +21,29 @@ class KitchenScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Column(
-      children: [
-        // Room name on top 
-        Text(
-          'Kitchen',
-          style: TextStyle(
-            fontSize: 24,
-            fontWeight: FontWeight.bold,
+    return Container(
+      width: double.infinity,
+      height: double.infinity,
+      decoration: const BoxDecoration(
+        image: DecorationImage(
+          image: AssetImage(
+            'lib/assets/images/kitchen.png',
           ),
+          fit: BoxFit.cover,
+          alignment: Alignment.center,
+          filterQuality: FilterQuality.high,
         ),
+      ),
+      child: Column(
+        children: [
+          // Room name on top
+          Text(
+            'Kitchen',
+            style: TextStyle(
+              fontSize: 24,
+              fontWeight: FontWeight.bold,
+            ),
+          ),
         Expanded(
           child: Center(
             child: DragTarget<InventoryItem>(
@@ -53,7 +66,7 @@ class KitchenScreen extends StatelessWidget {
                 return Image.asset(
                   'lib/assets/images/student_lump.png',
                   width: 200,
-                  height: 200,
+                  height: 300,
                 );
               },
             )
@@ -90,8 +103,9 @@ class KitchenScreen extends StatelessWidget {
               ),
             );
           },
-        )
+        ),
       ],
+      ),
     );
   }
 }

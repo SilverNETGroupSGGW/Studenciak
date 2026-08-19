@@ -16,7 +16,7 @@ class AppShell extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Scaffold(
-      backgroundColor: const Color.fromARGB(255, 117, 212, 16),
+      backgroundColor: const Color.fromARGB(255, 193, 174, 160),
 
       body: SafeArea(
         child: Column(
