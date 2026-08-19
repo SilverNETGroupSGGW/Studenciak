@@ -1,10 +1,11 @@
+import 'package:pou_student/models/room_type.dart';
+
 import '../items/burger.dart';
 import '../items/apple.dart';
 import '../inventory_item.dart';
-import '../room_type.dart';
 import '../inventory.dart';
 
-const Inventory testInventory = Inventory(
+const Inventory initialInventory = Inventory(
   items: {
     RoomType.kitchen: [
       InventoryItem(
@@ -13,7 +14,7 @@ const Inventory testInventory = Inventory(
       ),
       InventoryItem(
         item: Apple(),
-        quantity: 5,
+        quantity: 3,
       ),
     ],
   },
