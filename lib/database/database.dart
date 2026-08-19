@@ -12,7 +12,8 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 1,
+      version: 2,
+
       onCreate: (db, version) async {
         await db.execute('''
           CREATE TABLE pou (
@@ -25,6 +26,28 @@ class AppDatabase {
             happiness INTEGER NOT NULL
           )
         ''');
+
+        await db.execute('''
+          CREATE TABLE inventory (
+            room TEXT NOT NULL,
+            item_id TEXT NOT NULL,
+            quantity INTEGER NOT NULL,
+            PRIMARY KEY (room, item_id)
+          )
+        ''');
+      },
+
+      onUpgrade: (db, oldVersion, newVersion) async {
+        if (oldVersion < 2) {
+          await db.execute('''
+            CREATE TABLE inventory (
+              room TEXT NOT NULL,
+              item_id TEXT NOT NULL,
+              quantity INTEGER NOT NULL,
+              PRIMARY KEY (room, item_id)
+            )
+          ''');
+        }
       },
     );
   }
