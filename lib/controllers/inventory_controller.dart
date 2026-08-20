@@ -2,7 +2,7 @@ import 'package:flutter/foundation.dart';
 
 import '../models/inventory.dart';
 import '../models/game_item.dart';
-import '../models/room_type.dart';
+import '../models/enums/room_type.dart';
 import '../repositories/item_repository.dart';
 import '../models/initial/initial_inventory.dart';
 
@@ -42,6 +42,20 @@ class InventoryController extends ChangeNotifier {
     if (_inventory == null) return;
 
     final newInventory = _inventory!.removeItem(
+      room,
+      item.id,
+    );
+
+    await saveInventory(newInventory);
+  }
+
+  Future<void> addItem(
+    RoomType room,
+    GameItem item,
+  ) async {
+    if (_inventory == null) return;
+
+    final newInventory = _inventory!.addItem(
       room,
       item.id,
     );

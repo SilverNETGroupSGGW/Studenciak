@@ -1,10 +1,9 @@
 import '../database/database.dart';
 import '../models/inventory.dart';
 import '../models/inventory_item.dart';
-import '../models/room_type.dart';
+import '../models/enums/room_type.dart';
 import '../models/game_item.dart';
-
-import '../models/item_catalog.dart';
+import '../models/all_items.dart';
 
 class ItemRepository {
   final AppDatabase database;
@@ -57,8 +56,12 @@ class ItemRepository {
   }
 
   GameItem getItemById(String id) {
-    return allItems.firstWhere(
-      (item) => item.id == id,
-    );
+    final item = itemCatalog[id];
+
+    if (item == null) {
+      throw Exception('Unknown item id: $id');
+    }
+
+    return item;
   }
 }
