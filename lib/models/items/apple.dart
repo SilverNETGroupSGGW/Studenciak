@@ -7,6 +7,7 @@ class Apple extends GameItem {
           id: 'apple',
           name: 'Apple',
           imagePath: 'lib/assets/images/apple.png',
+          price: 5,
           effect: const ItemEffect(
             hunger: 20,
             energy: 10,
