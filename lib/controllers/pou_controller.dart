@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
 import '../models/inventory_item.dart';
-import '../models/room_type.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -30,7 +29,7 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
-  void useItem(InventoryItem inventoryItem, RoomType roomType) {
+  void useItem(InventoryItem inventoryItem) {
     if (_pou == null) return;
 
     final item = inventoryItem.item;
