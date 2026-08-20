@@ -5,6 +5,7 @@ import 'database/database.dart';
 import 'controllers/pou_controller.dart';
 import 'controllers/inventory_controller.dart';
 import 'repositories/item_repository.dart';
+import 'controllers/shop_controller.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -18,6 +19,11 @@ Future<void> main() async {
   final itemRepository = ItemRepository(database);
   final inventoryController = InventoryController(itemRepository);
 
+  final shopController = ShopController(
+    pouController: pouController,
+    inventoryController: inventoryController,
+  );
+
   await pouController.loadPou();
   await inventoryController.loadInventory();
 
@@ -25,6 +31,7 @@ Future<void> main() async {
     PouApp(
       pouController: pouController,
       inventoryController: inventoryController, // Pass the inventoryController to PouApp
+      shopController: shopController,
     ),
   );
 }
