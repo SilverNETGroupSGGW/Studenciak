@@ -2,22 +2,26 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/inventory_item.dart';
-import 'package:pou_student/widgets/shop_widget.dart';
+import 'package:pou_student/widgets/shop/shop_widget.dart';
 
 import '../widgets/item_list_widget.dart';
 import '../widgets/room_bottom_bar.dart';
-import '../models/room_type.dart';
+import '../models/enums/room_type.dart';
 import '../widgets/food_list_widget.dart';
+import '../controllers/shop_controller.dart';
+import '../models/item_groups.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
+  final ShopController shopController;
   final RoomType roomType = RoomType.kitchen;
 
   const KitchenScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
+    required this.shopController,
   });
 
   @override
@@ -51,7 +55,7 @@ class KitchenScreen extends StatelessWidget {
               onAcceptWithDetails: (details) {
                 final inventoryItem = details.data;
 
-                pouController.useItem(inventoryItem, roomType);
+                pouController.useItem(inventoryItem);
 
                 inventoryController.removeItem(
                   roomType,
@@ -105,16 +109,18 @@ class KitchenScreen extends StatelessWidget {
                   showDialog(
                     context: context,
                     builder: (context) => ShopWidget(
-                      
+                      items: foodItems,
+                      shopController: shopController,
+                      roomType: roomType,
                     ),
                   );
                 },
-                    icon: Image.asset(
-                      'lib/assets/icons/shop.png',
-                      width: 50,
-                      height: 50,
-                    ),
-                  ),
+                icon: Image.asset(
+                  'lib/assets/icons/shop.png',
+                  width: 50,
+                  height: 50,
+                ),
+              ),
               );
           },
         ),
