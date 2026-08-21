@@ -12,7 +12,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 3,
+      version: 4,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -54,6 +54,19 @@ class AppDatabase {
           await db.execute('''
             ALTER TABLE pou ADD COLUMN weight INTEGER NOT NULL DEFAULT 100
           ''');
+        }
+
+        if (oldVersion < 4) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN lastUpdated INTEGER NOT NULL DEFAULT 0
+          ''');
+
+          await db.update(
+            'pou',
+            {
+              'lastUpdated': DateTime.now().millisecondsSinceEpoch,
+            },
+          );
         }
       },
     );

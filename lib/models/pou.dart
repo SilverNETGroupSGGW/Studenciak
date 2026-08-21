@@ -7,6 +7,7 @@ class Pou {
   final int hunger;
   final int happiness;
   final int weight;
+  final DateTime lastUpdated;
 
   Pou({
     required this.id,
@@ -17,6 +18,7 @@ class Pou {
     required this.hunger,
     required this.happiness,
     required this.weight,
+    required this.lastUpdated,
   });
 
   Pou copyWith({
@@ -28,6 +30,7 @@ class Pou {
     int? hunger,
     int? happiness,
     int? weight,
+    DateTime? lastUpdated,
   }) {
     return Pou(
       id: id ?? this.id,
@@ -38,6 +41,7 @@ class Pou {
       hunger: hunger ?? this.hunger,
       happiness: happiness ?? this.happiness,
       weight: weight ?? this.weight,
+      lastUpdated: lastUpdated ?? this.lastUpdated,
     );
   }
   

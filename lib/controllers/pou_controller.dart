@@ -15,6 +15,9 @@ class PouController extends ChangeNotifier {
 
   Future<void> loadPou() async {
     _pou = await repository.getOrCreatePou();
+    
+    await applyTimeDecay();
+
     notifyListeners();
   }
 
@@ -45,5 +48,26 @@ class PouController extends ChangeNotifier {
     );
 
     savePou(updatedPou);
-    }
+  }
+
+  Future<void> applyTimeDecay() async {
+    if (_pou == null) return;
+
+    final now = DateTime.now();
+    final elapsed = now.difference(_pou!.lastUpdated);
+
+    final minutes = elapsed.inMinutes;
+
+    if (minutes <= 0) return;
+
+    final updatedPou = _pou!.copyWith(
+      hunger: (_pou!.hunger - minutes).clamp(0, 100),
+      energy: (_pou!.energy - minutes).clamp(0, 100),
+      happiness: (_pou!.happiness - minutes).clamp(0, 100),
+      lastUpdated: now,
+    );
+
+    await savePou(updatedPou);
+  }
+  
 }
