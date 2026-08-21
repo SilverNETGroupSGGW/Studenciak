@@ -24,7 +24,7 @@ class StatusScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              'Stats',
+              'Student Status',
               style: TextStyle(
                 fontSize: 28,
                 fontWeight: FontWeight.bold,
@@ -37,6 +37,7 @@ class StatusScreen extends StatelessWidget {
             Text('Energy: ${pou.energy}'),
             Text('Hunger: ${pou.hunger}'),
             Text('Happiness: ${pou.happiness}'),
+            Text('Weight: ${pou.weight}'),
 
             const SizedBox(height: 20),
 
