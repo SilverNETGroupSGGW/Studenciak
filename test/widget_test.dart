@@ -5,7 +5,6 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/pou.dart';
-import 'package:pou_student/screens/kitchen_screen.dart';
 
 import 'mocks/pou_repository_mock.dart';
 import 'package:pou_student/screens/app_shell.dart';
@@ -13,9 +12,10 @@ import 'mocks/item_repository_mock.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
 
 import 'package:pou_student/models/initial/initial_inventory.dart';
+import 'package:pou_student/controllers/room_controller.dart';
 
 void main() {
-  testWidgets('HomeScreen displays pet stats', (tester) async {
+  testWidgets('App is initalized successfully', (tester) async {
     final pouRepository = MockPouRepository();
     final itemRepository = MockItemRepository();
 
@@ -37,11 +37,11 @@ void main() {
 
     final pouController = PouController(pouRepository);
     final inventoryController = InventoryController(itemRepository);
-
     final shopController = ShopController(
       pouController: pouController,
       inventoryController: inventoryController,
     );
+    final roomController = RoomController();
 
     await pouController.loadPou();
     await inventoryController.loadInventory(); 
@@ -50,11 +50,9 @@ void main() {
       MaterialApp(
         home: AppShell(
           pouController: pouController,
-          child: KitchenScreen(
-            pouController: pouController,
-            inventoryController: inventoryController,
-            shopController: shopController,
-          ),
+          inventoryController: inventoryController,
+          shopController: shopController,
+          roomController: roomController,
         ),
       )
     );    
