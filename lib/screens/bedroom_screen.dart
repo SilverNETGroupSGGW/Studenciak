@@ -50,8 +50,7 @@ class BedroomScreen extends StatelessWidget {
 
           RoomBottomBar(
             left: IconButton( 
-              onPressed: () {
-                // Handle left button press
+              onPressed: () {    
               },
               icon:  Image.asset(
                 'lib/assets/icons/placeholder.png',
@@ -61,7 +60,6 @@ class BedroomScreen extends StatelessWidget {
             ), 
             center: IconButton( 
               onPressed: () {
-                // Handle left button press
               },
               icon:  Image.asset(
                 'lib/assets/icons/placeholder.png',
@@ -71,7 +69,6 @@ class BedroomScreen extends StatelessWidget {
             ),
             right: IconButton( 
               onPressed: () {
-                // Handle left button press
               },
               icon:  Image.asset(
                 'lib/assets/icons/placeholder.png',
