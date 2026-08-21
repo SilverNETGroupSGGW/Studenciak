@@ -28,6 +28,7 @@ class PouRepository {
       hp: data['hp'] as int,
       hunger: data['hunger'] as int,
       happiness: data['happiness'] as int,
+      weight: data['weight'] as int,
     );
   }
 
@@ -42,6 +43,7 @@ class PouRepository {
         'hp': pou.hp,
         'hunger': pou.hunger,
         'happiness': pou.happiness,
+        'weight': pou.weight,
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
     );
@@ -56,12 +58,13 @@ class PouRepository {
 
     Pou newPou = Pou(
       id: 1,
-      name: 'Temporary Pou',
+      name: 'Student Pou',
       money: 0,
       energy: 100,
       hp: 100,
       hunger: 100,
       happiness: 100,
+      weight: 100, // 100 meanig default,  >150 means overweight, < 50 means underweight
     );
 
     await savePou(newPou);
@@ -78,6 +81,7 @@ class PouRepository {
       hp: 90,
       hunger: 70,
       happiness: 85,
+      weight: 100,
     );
 
     return testPou;

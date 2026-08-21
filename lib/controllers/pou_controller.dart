@@ -41,6 +41,7 @@ class PouController extends ChangeNotifier {
       hunger: (_pou!.hunger + effect.hunger).clamp(0, 100),
       energy: (_pou!.energy + effect.energy).clamp(0, 100),
       happiness: (_pou!.happiness + effect.happiness).clamp(0, 100),
+      weight: (_pou!.weight + effect.weight).clamp(0,200), // might change
     );
 
     savePou(updatedPou);

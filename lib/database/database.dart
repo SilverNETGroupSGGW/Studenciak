@@ -12,7 +12,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 2,
+      version: 3,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -23,7 +23,8 @@ class AppDatabase {
             energy INTEGER NOT NULL,
             hp INTEGER NOT NULL,
             hunger INTEGER NOT NULL,
-            happiness INTEGER NOT NULL
+            happiness INTEGER NOT NULL,
+            weight INTEGER NOT NULL
           )
         ''');
 
@@ -46,6 +47,12 @@ class AppDatabase {
               quantity INTEGER NOT NULL,
               PRIMARY KEY (room, item_id)
             )
+          ''');
+        }
+
+        if (oldVersion < 3) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN weight INTEGER NOT NULL DEFAULT 100
           ''');
         }
       },
