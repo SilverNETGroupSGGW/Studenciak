@@ -29,6 +29,7 @@ void main() {
         energy: 70,
         hp: 100,
         weight: 100,
+        lastUpdated: DateTime.now()
       ),
     );
 
