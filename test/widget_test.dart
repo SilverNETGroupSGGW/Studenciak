@@ -27,7 +27,8 @@ void main() {
         happiness: 90,
         money: 1000,
         energy: 70,
-        hp: 100
+        hp: 100,
+        weight: 100,
       ),
     );
 
