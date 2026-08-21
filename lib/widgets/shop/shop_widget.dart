@@ -40,9 +40,7 @@ class ShopWidget extends StatelessWidget {
                       content: Text('Not enough coins to buy this item!'),
                     ),
                   );
-                } else {
-                  Navigator.of(context).pop();
-                }
+                } 
               },
             );
           },
