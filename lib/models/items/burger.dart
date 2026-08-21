@@ -12,6 +12,7 @@ class Burger extends GameItem {
             hunger: 30,
             energy: 10,
             happiness: 5,
+            weight: 5,
           ),
         );
 }

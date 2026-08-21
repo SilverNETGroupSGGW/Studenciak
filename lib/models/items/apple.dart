@@ -12,6 +12,7 @@ class Apple extends GameItem {
             hunger: 20,
             energy: 10,
             happiness: 5,
+            weight: 1,
           ),
         );
 }
