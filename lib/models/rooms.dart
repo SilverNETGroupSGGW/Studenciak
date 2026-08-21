@@ -1,0 +1,6 @@
+import 'enums/room_type.dart';
+
+const List<RoomType> rooms = [
+  RoomType.bedroom,
+  RoomType.kitchen,
+];
