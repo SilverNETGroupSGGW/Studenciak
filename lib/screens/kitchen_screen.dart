@@ -32,7 +32,7 @@ class KitchenScreen extends StatelessWidget {
       decoration: const BoxDecoration(
         image: DecorationImage(
           image: AssetImage(
-            'lib/assets/images/kitchen.png',
+            'lib/assets/images/screens/kitchen.png',
           ),
           fit: BoxFit.cover,
           alignment: Alignment.center,
@@ -41,14 +41,7 @@ class KitchenScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          // Room name on top
-          Text(
-            'Kitchen',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
+        
         Expanded(
           child: Center(
             child: DragTarget<InventoryItem>(
@@ -70,8 +63,8 @@ class KitchenScreen extends StatelessWidget {
               ) {
                 return Image.asset(
                   candidateData.isNotEmpty
-                  ? 'lib/assets/images/bite.png'
-                  : 'lib/assets/images/student_lump.png',
+                  ? 'lib/assets/images/student/bite.png'
+                  : 'lib/assets/images/student/student_lump.png',
                   width: 200,
                   height: 300,
                 );

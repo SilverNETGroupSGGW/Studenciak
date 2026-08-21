@@ -6,7 +6,7 @@ class Burger extends GameItem {
       : super(
           id: 'burger',
           name: 'Burger',
-          imagePath: 'lib/assets/images/burger.png',
+          imagePath: 'lib/assets/icons/food/burger.png',
           price: 20,
           effect: const ItemEffect(
             hunger: 30,

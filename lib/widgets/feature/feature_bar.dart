@@ -55,7 +55,7 @@ class FeatureBar extends StatelessWidget {
                       FeatureBox(
                         value: pou.hp / 100,
                         icon: SvgPicture.asset(
-                          'lib/assets/icons/heart.svg',
+                          'lib/assets/icons/status/heart.svg',
                           width: 32,
                           height: 32,
                         ),
@@ -63,7 +63,7 @@ class FeatureBar extends StatelessWidget {
                       FeatureBox(
                         value: pou.energy / 100,
                         icon: SvgPicture.asset(
-                          'lib/assets/icons/bolt.svg',
+                          'lib/assets/icons/status/bolt.svg',
                           width: 32,
                           height: 32,
                         ),
@@ -71,7 +71,7 @@ class FeatureBar extends StatelessWidget {
                       FeatureBox(
                         value: pou.hunger / 100,
                         icon: SvgPicture.asset(
-                          'lib/assets/icons/plate.svg',
+                          'lib/assets/icons/status/plate.svg',
                           width: 32,
                           height: 32,
                         ),
@@ -79,7 +79,7 @@ class FeatureBar extends StatelessWidget {
                       FeatureBox(
                         value: pou.happiness / 100,
                         icon: SvgPicture.asset(
-                          'lib/assets/icons/happiness.svg',
+                          'lib/assets/icons/status/happiness.svg',
                           width: 32,
                           height: 32,
                         ),

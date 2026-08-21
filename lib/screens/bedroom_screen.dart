@@ -1,10 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/inventory_item.dart';
 import 'package:pou_student/models/room_type.dart';
 import 'package:pou_student/widgets/room_bottom_bar.dart';
-import 'package:pou_student/widgets/item_list_widget.dart';
 
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
@@ -25,7 +23,7 @@ class BedroomScreen extends StatelessWidget {
       decoration: const BoxDecoration(
         image: DecorationImage(
           image: AssetImage(
-            'lib/assets/images/bedroom.png',
+            'lib/assets/images/screens/bedroom.png',
           ),
           fit: BoxFit.cover,
           alignment: Alignment.center,
@@ -34,17 +32,10 @@ class BedroomScreen extends StatelessWidget {
       ),
       child: Column(
         children: [
-          Text(
-            'Bedroom',
-            style: TextStyle(
-              fontSize: 24,
-              fontWeight: FontWeight.bold,
-            ),
-          ),
           Expanded(
             child: Center(
               child: Image.asset(
-                'lib/assets/images/bedroom.png',
+                'lib/assets/images/student/student_lump.png',
                 width: 200,
                 height: 300,
               ),
@@ -56,6 +47,39 @@ class BedroomScreen extends StatelessWidget {
 
             },
           ),*/
+
+          RoomBottomBar(
+            left: IconButton( 
+              onPressed: () {
+                // Handle left button press
+              },
+              icon:  Image.asset(
+                'lib/assets/icons/placeholder.png',
+                width: 50,
+                height: 50,
+              ),
+            ), 
+            center: IconButton( 
+              onPressed: () {
+                // Handle left button press
+              },
+              icon:  Image.asset(
+                'lib/assets/icons/placeholder.png',
+                width: 50,
+                height: 50,
+              ),
+            ),
+            right: IconButton( 
+              onPressed: () {
+                // Handle left button press
+              },
+              icon:  Image.asset(
+                'lib/assets/icons/placeholder.png',
+                width: 50,
+                height: 50,
+              ),
+            ),
+          ),
         ],
       ),
     );
