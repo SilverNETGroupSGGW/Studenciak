@@ -2,35 +2,71 @@ import 'package:flutter/material.dart';
 
 import '../controllers/pou_controller.dart';
 import '../widgets/feature/feature_bar.dart';
+import '../models/enums/room_type.dart';
+import '../screens/kitchen_screen.dart';
+import '../screens/bedroom_screen.dart';
+import '../controllers/inventory_controller.dart';
+import '../controllers/shop_controller.dart';
+import '../controllers/room_controller.dart';
+import '../widgets/room_switcher.dart';
 
 class AppShell extends StatelessWidget {
   final PouController pouController;
-  final Widget child;
+  final InventoryController inventoryController;
+  final ShopController shopController;
+  final RoomController roomController;
 
   const AppShell({
     super.key,
     required this.pouController,
-    required this.child,
+    required this.inventoryController,
+    required this.shopController,
+    required this.roomController,
   });
 
   @override
   Widget build(BuildContext context) {
     return Scaffold(
       backgroundColor: const Color.fromARGB(255, 193, 174, 160),
-
       body: SafeArea(
         child: Column(
           children: [
             FeatureBar(
               pouController: pouController,
             ),
-
+            
+            RoomSwitcher(
+              roomController: roomController,
+            ),
+            
             Expanded(
-              child: child,
+              child: ListenableBuilder(
+                listenable: roomController,
+                builder: (context, _) {
+                  return _buildRoom();
+                },
+              ),
             ),
           ],
         ),
       ),
     );
+  }
+
+  Widget _buildRoom() {
+    switch (roomController.currentRoom) {
+      case RoomType.kitchen:
+        return KitchenScreen(
+          pouController: pouController,
+          inventoryController: inventoryController,
+          shopController: shopController,
+        );
+
+      case RoomType.bedroom:
+        return BedroomScreen(
+          pouController: pouController,
+          inventoryController: inventoryController,
+        );
+    }
   }
 }
