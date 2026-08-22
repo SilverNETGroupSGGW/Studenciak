@@ -47,44 +47,47 @@ class FeatureBar extends StatelessWidget {
                     child: MoneyWidget(pou: pou),
                   ),
 
-                  // Staty 
-                  Row(
-                    mainAxisSize: MainAxisSize.min,
-                    spacing: 10,
-                    children: [
-                      FeatureBox(
-                        value: pou.hp / 100,
-                        icon: SvgPicture.asset(
-                          'lib/assets/icons/status/heart.svg',
-                          width: 32,
-                          height: 32,
+                  // Staty
+                  Padding(
+                    padding: const EdgeInsets.only(left: 12),
+                    child: Row(
+                      mainAxisSize: MainAxisSize.min,
+                      spacing: 10,
+                      children: [
+                        FeatureBox(
+                          value: pou.hp / 100,
+                          icon: SvgPicture.asset(
+                            'lib/assets/icons/status/heart.svg',
+                            width: 32,
+                            height: 32,
+                          ),
                         ),
-                      ),
-                      FeatureBox(
-                        value: pou.energy / 100,
-                        icon: SvgPicture.asset(
-                          'lib/assets/icons/status/bolt.svg',
-                          width: 32,
-                          height: 32,
+                        FeatureBox(
+                          value: pou.energy / 100,
+                          icon: SvgPicture.asset(
+                            'lib/assets/icons/status/bolt.svg',
+                            width: 32,
+                            height: 32,
+                          ),
                         ),
-                      ),
-                      FeatureBox(
-                        value: pou.hunger / 100,
-                        icon: SvgPicture.asset(
-                          'lib/assets/icons/status/plate.svg',
-                          width: 32,
-                          height: 32,
+                        FeatureBox(
+                          value: pou.hunger / 100,
+                          icon: SvgPicture.asset(
+                            'lib/assets/icons/status/plate.svg',
+                            width: 32,
+                            height: 32,
+                          ),
                         ),
-                      ),
-                      FeatureBox(
-                        value: pou.happiness / 100,
-                        icon: SvgPicture.asset(
-                          'lib/assets/icons/status/happiness.svg',
-                          width: 32,
-                          height: 32,
+                        FeatureBox(
+                          value: pou.happiness / 100,
+                          icon: SvgPicture.asset(
+                            'lib/assets/icons/status/happiness.svg',
+                            width: 32,
+                            height: 32,
+                          ),
                         ),
-                      ),
-                    ],
+                      ],
+                    ),
                   ),
                 ],
               ),
