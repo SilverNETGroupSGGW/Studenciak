@@ -1,12 +1,15 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/room_controller.dart';
+import 'package:pou_student/controllers/pou_controller.dart';
 
 class RoomSwitcher extends StatelessWidget {
   final RoomController roomController;
+  final PouController pouController;
 
   const RoomSwitcher({
     super.key,
     required this.roomController,
+    required this.pouController,
   });
 
   @override
@@ -18,7 +21,10 @@ class RoomSwitcher extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             IconButton(
-              onPressed: roomController.previous,
+              onPressed: () async {
+                await pouController.switchSleepState(false);
+                roomController.previous();
+              },
               icon: const Icon(Icons.chevron_left),
             ),
 
@@ -31,7 +37,10 @@ class RoomSwitcher extends StatelessWidget {
             ),
 
             IconButton(
-              onPressed: roomController.next,
+              onPressed: () async { 
+                await pouController.switchSleepState(false);
+                roomController.next();
+              },
               icon: const Icon(Icons.chevron_right),
             ),
           ],

@@ -37,6 +37,7 @@ class AppShell extends StatelessWidget {
             
             RoomSwitcher(
               roomController: roomController,
+              pouController: pouController,
             ),
             
             Expanded(
