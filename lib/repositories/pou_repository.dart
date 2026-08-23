@@ -29,6 +29,7 @@ class PouRepository {
       hunger: data['hunger'] as int,
       happiness: data['happiness'] as int,
       weight: data['weight'] as int,
+      isSleeping: (data['isSleeping'] as int) == 1,
       lastUpdated: data['lastUpdated'] != null
           ? DateTime.fromMillisecondsSinceEpoch(data['lastUpdated'] as int)
           : DateTime.now()
@@ -47,6 +48,7 @@ class PouRepository {
         'hunger': pou.hunger,
         'happiness': pou.happiness,
         'weight': pou.weight,
+        'isSleeping': pou.isSleeping ? 1 : 0,
         'lastUpdated': DateTime.now().millisecondsSinceEpoch,
       },
       conflictAlgorithm: ConflictAlgorithm.replace,
@@ -56,7 +58,6 @@ class PouRepository {
   Future<Pou> getOrCreatePou() async {
     final existingPou = await getPou();
     
-
     if (existingPou != null) {
       return existingPou;
     }
@@ -70,6 +71,7 @@ class PouRepository {
       hunger: 100,
       happiness: 100,
       weight: 100, // 100 meanig default,  >150 means overweight, < 50 means underweight
+      isSleeping: false,
       lastUpdated: DateTime.now()
     );
 
@@ -88,6 +90,7 @@ class PouRepository {
       hunger: 70,
       happiness: 85,
       weight: 100,
+      isSleeping: false,
       lastUpdated: DateTime.now(),
     );
 

@@ -12,7 +12,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 4,
+      version: 5,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -67,6 +67,12 @@ class AppDatabase {
               'lastUpdated': DateTime.now().millisecondsSinceEpoch,
             },
           );
+        }
+
+        if (oldVersion < 5) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN isSleeping INTEGER DEFAULT 0
+          ''');
         }
       },
     );

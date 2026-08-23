@@ -55,16 +55,34 @@ class PouController extends ChangeNotifier {
 
     final now = DateTime.now();
     final elapsed = now.difference(_pou!.lastUpdated);
-
     final minutes = elapsed.inMinutes;
 
     if (minutes <= 0) return;
 
     final updatedPou = _pou!.copyWith(
       hunger: (_pou!.hunger - minutes).clamp(0, 100),
-      energy: (_pou!.energy - minutes).clamp(0, 100),
       happiness: (_pou!.happiness - minutes).clamp(0, 100),
+
+      energy: _pou!.isSleeping
+          ? (_pou!.energy + minutes).clamp(0, 100)
+          : (_pou!.energy - minutes).clamp(0, 100),
+
       lastUpdated: now,
+    );
+
+    await savePou(updatedPou);
+  }
+
+  Future<void> switchSleepState(bool? sleeps) async {
+    if (_pou == null) return;
+
+    sleeps ??= !_pou!.isSleeping;
+
+    // applyTimeDecay();
+
+    final updatedPou = _pou!.copyWith(
+      isSleeping: sleeps,
+      lastUpdated: DateTime.now(),
     );
 
     await savePou(updatedPou);
