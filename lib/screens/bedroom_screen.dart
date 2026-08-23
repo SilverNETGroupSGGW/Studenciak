@@ -53,7 +53,7 @@ class BedroomScreen extends StatelessWidget {
               onPressed: () {    
               },
               icon:  Image.asset(
-                'lib/assets/icons/placeholder.png',
+                'lib/assets/icons/wardrobe.png',
                 width: 50,
                 height: 50,
               ),
@@ -62,7 +62,7 @@ class BedroomScreen extends StatelessWidget {
               onPressed: () {
               },
               icon:  Image.asset(
-                'lib/assets/icons/placeholder.png',
+                'lib/assets/icons/bed.png',
                 width: 50,
                 height: 50,
               ),
@@ -71,7 +71,7 @@ class BedroomScreen extends StatelessWidget {
               onPressed: () {
               },
               icon:  Image.asset(
-                'lib/assets/icons/placeholder.png',
+                'lib/assets/icons/shop.png',
                 width: 50,
                 height: 50,
               ),
