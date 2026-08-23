@@ -41,12 +41,6 @@ class BedroomScreen extends StatelessWidget {
               ),
             )
           ),
-          /*ListenableBuilder(
-            listenable: inventoryController,
-            builder: (context, child) {
-
-            },
-          ),*/
 
           RoomBottomBar(
             left: IconButton( 
@@ -60,6 +54,7 @@ class BedroomScreen extends StatelessWidget {
             ), 
             center: IconButton( 
               onPressed: () {
+                pouController.switchSleepState(null);
               },
               icon:  Image.asset(
                 'lib/assets/icons/bed.png',
