@@ -17,63 +17,86 @@ class BedroomScreen extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Container(
-      width: double.infinity,
-      height: double.infinity,
-      decoration: const BoxDecoration(
-        image: DecorationImage(
-          image: AssetImage(
-            'lib/assets/images/screens/bedroom.png',
-          ),
-          fit: BoxFit.cover,
-          alignment: Alignment.center,
-          filterQuality: FilterQuality.high,
-        ),
-      ),
-      child: Column(
-        children: [
-          Expanded(
-            child: Center(
-              child: Image.asset(
-                'lib/assets/images/student/student_lump.png',
-                width: 200,
-                height: 300,
-              ),
-            )
-          ),
+    return ListenableBuilder(
+      listenable: pouController,
+      builder: (context, _) {
+      final isSleeping = pouController.pou?.isSleeping ?? false;
 
-          RoomBottomBar(
-            left: IconButton( 
-              onPressed: () {    
-              },
-              icon:  Image.asset(
-                'lib/assets/icons/wardrobe.png',
-                width: 50,
-                height: 50,
+      return Stack(
+        children: [
+        Container(
+          width: double.infinity,
+          height: double.infinity,
+          decoration: const BoxDecoration(
+            image: DecorationImage(
+              image: AssetImage(
+                'lib/assets/images/screens/bedroom.png',
               ),
-            ), 
-            center: IconButton( 
-              onPressed: () {
-                pouController.switchSleepState(null);
-              },
-              icon:  Image.asset(
-                'lib/assets/icons/bed.png',
-                width: 50,
-                height: 50,
-              ),
-            ),
-            right: IconButton( 
-              onPressed: () {
-              },
-              icon:  Image.asset(
-                'lib/assets/icons/shop.png',
-                width: 50,
-                height: 50,
-              ),
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              filterQuality: FilterQuality.high,
             ),
           ),
+          child: Column(
+            children: [
+              Expanded(
+                child: Stack(
+                  children: [
+                    Center(
+                      child: Image.asset(
+                        'lib/assets/images/student/student_lump.png',
+                        width: 200,
+                        height: 300,
+                      ),
+                    ),
+
+                    if (pouController.pou?.isSleeping == true)
+                      Positioned.fill(
+                        child: IgnorePointer(
+                          child: Container(
+                            color: Colors.black.withValues(alpha: 0.45),
+                          ),
+                        ),
+                      ),
+                    ],
+                  ),
+                ),
+                RoomBottomBar(
+                  left: IconButton( 
+                    onPressed: () {    
+                    },
+                    icon:  Image.asset(
+                      'lib/assets/icons/wardrobe.png',
+                      width: 50,
+                      height: 50,
+                    ),
+                  ), 
+                  center: IconButton( 
+                    onPressed: () {
+                      pouController.switchSleepState(null);
+                    },
+                    icon:  Image.asset(
+                      'lib/assets/icons/bed.png',
+                      width: 50,
+                      height: 50,
+                    ),
+                  ),
+                  right: IconButton( 
+                    onPressed: () {
+                    },
+                    icon:  Image.asset(
+                      'lib/assets/icons/shop.png',
+                      width: 50,
+                      height: 50,
+                    ),
+                  ),
+                ),
+              ],
+            ),
+          ) 
         ],
-      ),
+      );
+      }
     );
-  }
+  } 
 }
