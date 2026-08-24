@@ -23,80 +23,89 @@ class BedroomScreen extends StatelessWidget {
       final isSleeping = pouController.pou?.isSleeping ?? false;
 
       return Stack(
+        fit: StackFit.expand,
         children: [
-        Container(
-          width: double.infinity,
-          height: double.infinity,
-          decoration: const BoxDecoration(
-            image: DecorationImage(
-              image: AssetImage(
+              Image.asset(
                 'lib/assets/images/screens/bedroom.png',
-              ),
+              fit: BoxFit.cover,
+              alignment: Alignment.center,
+              filterQuality: FilterQuality.high,
+            ),
+
+        if (isSleeping)
+          IgnorePointer(
+            child: Image.asset(
+              'lib/assets/images/student/sleep.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
             ),
           ),
-          child: Column(
-            children: [
-              Expanded(
-                child: Stack(
-                  children: [
+
+
+        if (pouController.pou?.isSleeping == true)
+          Positioned.fill(
+            child: IgnorePointer(
+              child: Container(
+                color: Colors.black.withValues(alpha: 0.45),
+              ),
+            ),
+          ),
+
+        Column(
+          children: [
+            Expanded(
+              child: Stack(
+                children: [
+                  if (!isSleeping)
                     Center(
                       child: Image.asset(
                         'lib/assets/images/student/student_lump.png',
                         width: 200,
                         height: 300,
+                        fit: BoxFit.contain,
+                        filterQuality: FilterQuality.high,
                       ),
                     ),
-
-                    if (pouController.pou?.isSleeping == true)
-                      Positioned.fill(
-                        child: IgnorePointer(
-                          child: Container(
-                            color: Colors.black.withValues(alpha: 0.45),
-                          ),
-                        ),
-                      ),
-                    ],
-                  ),
-                ),
-                RoomBottomBar(
-                  left: IconButton( 
-                    onPressed: () {    
-                    },
-                    icon:  Image.asset(
-                      'lib/assets/icons/wardrobe.png',
-                      width: 50,
-                      height: 50,
-                    ),
-                  ), 
-                  center: IconButton( 
-                    onPressed: () {
-                      pouController.switchSleepState(null);
-                    },
-                    icon:  Image.asset(
-                      'lib/assets/icons/bed.png',
-                      width: 50,
-                      height: 50,
-                    ),
-                  ),
-                  right: IconButton( 
-                    onPressed: () {
-                    },
-                    icon:  Image.asset(
-                      'lib/assets/icons/shop.png',
-                      width: 50,
-                      height: 50,
-                    ),
-                  ),
-                ),
-              ],
+                ],
+              ),
             ),
-          ) 
+
+            RoomBottomBar(
+              left: IconButton(
+                onPressed: () {
+                },
+                icon:  Image.asset(
+                  'lib/assets/icons/wardrobe.png',
+                  width: 50,
+                  height: 50,
+                ),
+              ),
+              center: IconButton(
+                onPressed: () {
+                  pouController.switchSleepState(null);
+                },
+                icon:  Image.asset(
+                  'lib/assets/icons/bed.png',
+                  width: 50,
+                  height: 50,
+                ),
+              ),
+              right: IconButton(
+                onPressed: () {
+                },
+                icon:  Image.asset(
+                  'lib/assets/icons/shop.png',
+                  width: 50,
+                  height: 50,
+                ),
+              ),
+            ),
+        ],
+        ),
         ],
       );
       }
     );
-  } 
+  }
 }
