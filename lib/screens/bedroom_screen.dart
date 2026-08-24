@@ -20,7 +20,6 @@ class BedroomScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: pouController,
       builder: (context, _) {
-      final isSleeping = pouController.pou?.isSleeping ?? false;
 
       return Stack(
         children: [
