@@ -29,6 +29,8 @@ class PouRepository {
       hunger: data['hunger'] as int,
       happiness: data['happiness'] as int,
       weight: data['weight'] as int,
+      cleanliness: data['cleanliness'] as int,
+      isClean: (data['isClean'] as int) == 1,
       isSleeping: (data['isSleeping'] as int) == 1,
       lastUpdated: data['lastUpdated'] != null
           ? DateTime.fromMillisecondsSinceEpoch(data['lastUpdated'] as int)
@@ -48,6 +50,8 @@ class PouRepository {
         'hunger': pou.hunger,
         'happiness': pou.happiness,
         'weight': pou.weight,
+        'cleanliness': pou.cleanliness,
+        'isClean': pou.isClean ? 1 : 0,
         'isSleeping': pou.isSleeping ? 1 : 0,
         'lastUpdated': DateTime.now().millisecondsSinceEpoch,
       },
@@ -71,6 +75,8 @@ class PouRepository {
       hunger: 100,
       happiness: 100,
       weight: 100, // 100 meanig default,  >150 means overweight, < 50 means underweight
+      cleanliness: 70,
+      isClean: true,
       isSleeping: false,
       lastUpdated: DateTime.now()
     );
@@ -90,7 +96,9 @@ class PouRepository {
       hunger: 70,
       happiness: 85,
       weight: 100,
+      cleanliness: 60,
       isSleeping: false,
+      isClean: true,
       lastUpdated: DateTime.now(),
     );
 

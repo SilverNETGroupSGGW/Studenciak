@@ -12,7 +12,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 5,
+      version: 6,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -72,6 +72,16 @@ class AppDatabase {
         if (oldVersion < 5) {
           await db.execute('''
             ALTER TABLE pou ADD COLUMN isSleeping INTEGER DEFAULT 0
+          ''');
+        }
+
+        if (oldVersion < 6) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN cleanliness INTEGER NOT NULL DEFAULT 100
+          ''');
+
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN isClean INTEGER NOT NULL DEFAULT 1
           ''');
         }
       },
