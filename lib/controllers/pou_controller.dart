@@ -67,6 +67,9 @@ class PouController extends ChangeNotifier {
           ? (_pou!.energy + minutes).clamp(0, 100)
           : (_pou!.energy - minutes).clamp(0, 100),
 
+      cleanliness: (_pou!.cleanliness - minutes).clamp(0, 100),
+      isClean: _pou!.cleanliness < 50 ? false : _pou!.isClean,
+      isSleeping: _pou!.energy >= 100 ? false : _pou!.isSleeping,
       lastUpdated: now,
     );
 

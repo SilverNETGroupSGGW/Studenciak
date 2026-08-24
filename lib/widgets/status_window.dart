@@ -38,7 +38,10 @@ class StatusScreen extends StatelessWidget {
             Text('Hunger: ${pou.hunger}'),
             Text('Happiness: ${pou.happiness}'),
             Text('Weight: ${pou.weight}'),
-            Text('Sleeping: ${pou.isSleeping ? "Yes" : "No"}'),
+            Text('Cleanliness: ${pou.cleanliness}'),
+
+            Text('Is clean: ${pou.isClean ? "Yes" : "No"}'),
+            Text('Is sleeping: ${pou.isSleeping ? "Yes" : "No"}'),
 
             const SizedBox(height: 20),
 
