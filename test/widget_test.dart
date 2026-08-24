@@ -29,6 +29,9 @@ void main() {
         energy: 70,
         hp: 100,
         weight: 100,
+        cleanliness: 80,
+        isClean: true,
+        isSleeping: false,
         lastUpdated: DateTime.now()
       ),
     );
