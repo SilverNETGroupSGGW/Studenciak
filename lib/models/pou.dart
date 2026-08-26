@@ -11,6 +11,7 @@ class Pou {
 
   final bool isClean;
   final bool isSleeping;
+  final bool isTakingShower;
 
   final DateTime lastUpdated;
 
@@ -26,6 +27,7 @@ class Pou {
     required this.cleanliness,
     this.isClean = true,
     this.isSleeping = false,
+    this.isTakingShower = false,
     required this.lastUpdated,
   });
 
