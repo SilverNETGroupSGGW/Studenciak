@@ -32,36 +32,36 @@ class PouRepository {
       cleanliness: data['cleanliness'] as int,
       isClean: (data['isClean'] as int) == 1,
       isSleeping: (data['isSleeping'] as int) == 1,
+      isTakingShower: (data['isTakingShower'] as int) == 1,
+      isLearning: (data['isLearning'] as int) == 1,
       lastUpdated: data['lastUpdated'] != null
           ? DateTime.fromMillisecondsSinceEpoch(data['lastUpdated'] as int)
-          : DateTime.now()
+          : DateTime.now(),
     );
   }
 
   Future<void> savePou(Pou pou) async {
-    await database.db.insert(
-      'pou',
-      {
-        'id': pou.id,
-        'name': pou.name,
-        'money': pou.money,
-        'energy': pou.energy,
-        'hp': pou.hp,
-        'hunger': pou.hunger,
-        'happiness': pou.happiness,
-        'weight': pou.weight,
-        'cleanliness': pou.cleanliness,
-        'isClean': pou.isClean ? 1 : 0,
-        'isSleeping': pou.isSleeping ? 1 : 0,
-        'lastUpdated': DateTime.now().millisecondsSinceEpoch,
-      },
-      conflictAlgorithm: ConflictAlgorithm.replace,
-    );
+    await database.db.insert('pou', {
+      'id': pou.id,
+      'name': pou.name,
+      'money': pou.money,
+      'energy': pou.energy,
+      'hp': pou.hp,
+      'hunger': pou.hunger,
+      'happiness': pou.happiness,
+      'weight': pou.weight,
+      'cleanliness': pou.cleanliness,
+      'isClean': pou.isClean ? 1 : 0,
+      'isSleeping': pou.isSleeping ? 1 : 0,
+      'isTakingShower': pou.isTakingShower ? 1 : 0,
+      'isLearning': pou.isLearning ? 1 : 0,
+      'lastUpdated': DateTime.now().millisecondsSinceEpoch,
+    }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
   Future<Pou> getOrCreatePou() async {
     final existingPou = await getPou();
-    
+
     if (existingPou != null) {
       return existingPou;
     }
@@ -74,11 +74,12 @@ class PouRepository {
       hp: 100,
       hunger: 100,
       happiness: 100,
-      weight: 100, // 100 meanig default,  >150 means overweight, < 50 means underweight
+      weight:
+          100, // 100 meanig default,  >150 means overweight, < 50 means underweight
       cleanliness: 70,
       isClean: true,
       isSleeping: false,
-      lastUpdated: DateTime.now()
+      lastUpdated: DateTime.now(),
     );
 
     await savePou(newPou);

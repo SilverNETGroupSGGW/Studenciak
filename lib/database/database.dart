@@ -5,14 +5,11 @@ class AppDatabase {
   late Database db;
 
   Future<void> init() async {
-    final path = join(
-      await getDatabasesPath(),
-      'pou.db',
-    );
+    final path = join(await getDatabasesPath(), 'pou.db');
 
     db = await openDatabase(
       path,
-      version: 6,
+      version: 7,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -24,7 +21,13 @@ class AppDatabase {
             hp INTEGER NOT NULL,
             hunger INTEGER NOT NULL,
             happiness INTEGER NOT NULL,
-            weight INTEGER NOT NULL
+            weight INTEGER NOT NULL,
+            cleanliness INTEGER NOT NULL DEFAULT 100,
+            isClean INTEGER NOT NULL DEFAULT 1,
+            isSleeping INTEGER NOT NULL DEFAULT 0,
+            isTakingShower INTEGER NOT NULL DEFAULT 0,
+            isLearning INTEGER NOT NULL DEFAULT 0,
+            lastUpdated INTEGER NOT NULL DEFAULT 0
           )
         ''');
 
@@ -61,12 +64,9 @@ class AppDatabase {
             ALTER TABLE pou ADD COLUMN lastUpdated INTEGER NOT NULL DEFAULT 0
           ''');
 
-          await db.update(
-            'pou',
-            {
-              'lastUpdated': DateTime.now().millisecondsSinceEpoch,
-            },
-          );
+          await db.update('pou', {
+            'lastUpdated': DateTime.now().millisecondsSinceEpoch,
+          });
         }
 
         if (oldVersion < 5) {
@@ -83,6 +83,16 @@ class AppDatabase {
           await db.execute('''
             ALTER TABLE pou ADD COLUMN isClean INTEGER NOT NULL DEFAULT 1
           ''');
+        }
+
+        if (oldVersion < 7) {
+          await db.execute('''
+              ALTER TABLE pou ADD COLUMN isTakingShower INTEGER NOT NULL DEFAULT 0
+            ''');
+
+          await db.execute('''
+              ALTER TABLE pou ADD COLUMN isLearning INTEGER NOT NULL DEFAULT 0
+            ''');
         }
       },
     );

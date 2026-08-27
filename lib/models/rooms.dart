@@ -4,7 +4,7 @@ const List<RoomType> rooms = [
   RoomType.bedroom,
   RoomType.kitchen,
   RoomType.bathroom,
-  RoomType.uni,
+  RoomType.university,
   RoomType.laboratory,
   RoomType.games
 ];

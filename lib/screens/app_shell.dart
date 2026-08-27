@@ -78,7 +78,7 @@ class AppShell extends StatelessWidget {
 
       case RoomType.laboratory:
       case RoomType.games:
-      case RoomType.uni:
+      case RoomType.university:
         return const SizedBox.shrink();
     }
   }

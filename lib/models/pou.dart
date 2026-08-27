@@ -12,6 +12,7 @@ class Pou {
   final bool isClean;
   final bool isSleeping;
   final bool isTakingShower;
+  final bool isLearning;
 
   final DateTime lastUpdated;
 
@@ -28,6 +29,7 @@ class Pou {
     this.isClean = true,
     this.isSleeping = false,
     this.isTakingShower = false,
+    this.isLearning = false,
     required this.lastUpdated,
   });
 
@@ -44,6 +46,8 @@ class Pou {
 
     bool? isClean,
     bool? isSleeping,
+    bool? isTakingShower,
+    bool? isLearning,
 
     DateTime? lastUpdated,
   }) {
@@ -59,8 +63,10 @@ class Pou {
       cleanliness: cleanliness ?? this.cleanliness,
       isClean: isClean ?? this.isClean,
       isSleeping: isSleeping ?? this.isSleeping,
+      isTakingShower: isTakingShower ?? this.isTakingShower,
+      isLearning: isLearning ?? this.isLearning,
       lastUpdated: lastUpdated ?? this.lastUpdated,
     );
   }
-  
+
 }
