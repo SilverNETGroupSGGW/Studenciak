@@ -5,6 +5,7 @@ import '../widgets/feature/feature_bar.dart';
 import '../models/enums/room_type.dart';
 import '../screens/kitchen_screen.dart';
 import '../screens/bedroom_screen.dart';
+import '../screens/bathroom_screen.dart';
 import '../controllers/inventory_controller.dart';
 import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
@@ -68,6 +69,16 @@ class AppShell extends StatelessWidget {
           pouController: pouController,
           inventoryController: inventoryController,
         );
+
+      case RoomType.bathroom:
+        return BathroomScreen(
+          pouController: pouController,
+          inventoryController: inventoryController,
+        );
+
+      case RoomType.laboratory:
+      case RoomType.uni:
+        return const SizedBox.shrink();
     }
   }
 }
