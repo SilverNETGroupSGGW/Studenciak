@@ -3,5 +3,6 @@ enum RoomType {
   laboratory,
   games,
   bedroom,
-  bathroom
+  bathroom,
+  uni,
 }

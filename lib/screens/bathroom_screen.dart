@@ -64,19 +64,19 @@ class BathroomScreen extends StatelessWidget {
                   RoomBottomBar(
                     left: IconButton(
                       onPressed: () {
+                        //pouController.switchShowerState(null); (!)
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/wardrobe.png',
+                        'lib/assets/icons/shower.png',
                         width: 50,
                         height: 50,
                       ),
                     ),
                     center: IconButton(
                       onPressed: () {
-                        //pouController.switchShowerState(null); (!)
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/bed.png',
+                        'lib/assets/icons/placeholder.png',
                         width: 50,
                         height: 50,
                       ),
