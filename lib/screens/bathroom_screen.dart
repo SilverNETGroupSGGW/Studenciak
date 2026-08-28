@@ -35,7 +35,7 @@ class BathroomScreen extends StatelessWidget {
               if (isTakingShower)
                 IgnorePointer(
                   child: Image.asset(
-                    'lib/assets/images/student/shower.png',
+                    'lib/assets/images/student/placeholder.png',
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     filterQuality: FilterQuality.high,
@@ -64,7 +64,7 @@ class BathroomScreen extends StatelessWidget {
                   RoomBottomBar(
                     left: IconButton(
                       onPressed: () {
-                        //pouController.switchShowerState(null); (!)
+                        pouController.switchShowerState(null);
                       },
                       icon:  Image.asset(
                         'lib/assets/icons/shower.png',

@@ -83,10 +83,25 @@ class PouController extends ChangeNotifier {
 
     sleeps ??= !_pou!.isSleeping;
 
-    // applyTimeDecay();
+    applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isSleeping: sleeps,
+      lastUpdated: DateTime.now(),
+    );
+
+    await savePou(updatedPou);
+  }
+
+  Future<void> switchShowerState(bool? shower) async {
+    if (_pou == null) return;
+
+    shower ??= !_pou!.isTakingShower;
+
+    applyTimeDecay();
+
+    final updatedPou = _pou!.copyWith(
+      isTakingShower: shower,
       lastUpdated: DateTime.now(),
     );
 
