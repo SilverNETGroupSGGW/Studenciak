@@ -35,7 +35,7 @@ class UniScreen extends StatelessWidget {
               if (isLearning)
                 IgnorePointer(
                   child: Image.asset(
-                    'lib/assets/images/student/learning.png',
+                    'lib/assets/images/student/book.png',
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     filterQuality: FilterQuality.high,
@@ -67,7 +67,7 @@ class UniScreen extends StatelessWidget {
                         //pouController.switchLearnState(null); (!!)
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/learn.png',
+                        'lib/assets/icons/book.png',
                         width: 50,
                         height: 50,
                       ),
@@ -76,7 +76,7 @@ class UniScreen extends StatelessWidget {
                       onPressed: () {
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/placeholder.png',
+                        'lib/assets/icons/calendar.png',
                         width: 50,
                         height: 50,
                       ),
