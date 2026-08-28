@@ -68,8 +68,13 @@ class PouController extends ChangeNotifier {
           : (_pou!.energy - minutes).clamp(0, 100),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness - minutes).clamp(0, 100)
+          ? (_pou!.cleanliness + minutes).clamp(0, 100)
           : (_pou!.cleanliness - minutes).clamp(0, 100),
+
+      education: _pou!.isLearning
+          ? (_pou!.education + minutes).clamp(0,100)
+          : (_pou!.education - minutes).clamp(0,100),
+
       isClean: _pou!.cleanliness < 50 ? false : _pou!.isClean,
       isSleeping: _pou!.energy >= 100 ? false : _pou!.isSleeping,
       lastUpdated: now,
@@ -102,6 +107,21 @@ class PouController extends ChangeNotifier {
 
     final updatedPou = _pou!.copyWith(
       isTakingShower: shower,
+      lastUpdated: DateTime.now(),
+    );
+
+    await savePou(updatedPou);
+  }
+
+  Future<void> switchLearnState(bool? learn) async {
+    if (_pou == null) return;
+
+    learn ??= !_pou!.isLearning;
+
+    applyTimeDecay();
+
+    final updatedPou = _pou!.copyWith(
+      isLearning: learn,
       lastUpdated: DateTime.now(),
     );
 

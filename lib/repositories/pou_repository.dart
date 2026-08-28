@@ -30,6 +30,7 @@ class PouRepository {
       happiness: data['happiness'] as int,
       weight: data['weight'] as int,
       cleanliness: data['cleanliness'] as int,
+      education: data['education'] as int,
       isClean: (data['isClean'] as int) == 1,
       isSleeping: (data['isSleeping'] as int) == 1,
       isTakingShower: (data['isTakingShower'] as int) == 1,
@@ -51,6 +52,7 @@ class PouRepository {
       'happiness': pou.happiness,
       'weight': pou.weight,
       'cleanliness': pou.cleanliness,
+      'education': pou.education,
       'isClean': pou.isClean ? 1 : 0,
       'isSleeping': pou.isSleeping ? 1 : 0,
       'isTakingShower': pou.isTakingShower ? 1 : 0,
@@ -77,6 +79,7 @@ class PouRepository {
       weight:
           100, // 100 meanig default,  >150 means overweight, < 50 means underweight
       cleanliness: 70,
+      education: 50,
       isClean: true,
       isSleeping: false,
       lastUpdated: DateTime.now(),
@@ -98,6 +101,7 @@ class PouRepository {
       happiness: 85,
       weight: 100,
       cleanliness: 60,
+      education: 50,
       isSleeping: false,
       isClean: true,
       lastUpdated: DateTime.now(),

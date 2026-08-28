@@ -64,7 +64,7 @@ class UniScreen extends StatelessWidget {
                   RoomBottomBar(
                     left: IconButton(
                       onPressed: () {
-                        //pouController.switchLearnState(null); (!!)
+                        pouController.switchLearnState(null);
                       },
                       icon:  Image.asset(
                         'lib/assets/icons/book.png',
@@ -74,6 +74,7 @@ class UniScreen extends StatelessWidget {
                     ),
                     center: IconButton(
                       onPressed: () {
+                        //open calendar
                       },
                       icon:  Image.asset(
                         'lib/assets/icons/calendar.png',
