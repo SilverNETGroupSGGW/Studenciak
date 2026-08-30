@@ -76,7 +76,7 @@ class BathroomScreen extends StatelessWidget {
                       onPressed: () {
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/placeholder.png',
+                        'lib/assets/icons/soap.png',
                         width: 50,
                         height: 50,
                       ),

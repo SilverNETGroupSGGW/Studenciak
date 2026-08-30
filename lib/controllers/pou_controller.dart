@@ -32,6 +32,37 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
+  List<String> getStudentLayers() {
+    if (pou == null) return [];
+
+    final layers = <String>[];
+
+    if (_pou!.hp >= 50) {
+      layers.add('lib/assets/images/student/student_lump.png');
+    }
+    else {
+      layers.add('lib/assets/images/student/student_sick.png');
+    }
+
+    if (_pou!.hunger < 30) {
+      layers.add('lib/assets/images/student/student_hungry.png');
+    }
+
+    if (_pou!.energy < 20) {
+      layers.add('lib/assets/images/student/student_tired.png');
+    }
+
+    if (_pou!.cleanliness < 30) {
+      layers.add('lib/assets/images/student/student_dirty.png');
+    }
+
+    if (_pou!.happiness < 25) {
+      layers.add('lib/assets/images/student/student_sad.png');
+    }
+
+    return layers;
+  }
+
   void useItem(InventoryItem inventoryItem) {
     if (_pou == null) return;
 
