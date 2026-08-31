@@ -62,7 +62,7 @@ class KitchenScreen extends StatelessWidget {
                 rejectedData,
               ) {
                 if (candidateData.isNotEmpty) {
-                  return Positioned.fill(
+                  return Center(
                     child: Image.asset(
                       'lib/assets/images/student/bite.png',
                       width: 200,
@@ -70,16 +70,25 @@ class KitchenScreen extends StatelessWidget {
                     ),
                   );
                 } else {
+                  final layers = pouController.getStudentLayers();
                   return Stack(
                     children: [
-                      ...pouController.getStudentLayers().map(
-                        (imagePath) => Positioned.fill(
-                          child: Image.asset(
-                            imagePath,
-                            fit: BoxFit.contain,
+                      for (int i = 0; i < layers.length; i++)
+                        if (i == 0)
+                          Center(
+                            child: Image.asset(
+                              layers[i],
+                              width: 200,
+                              height: 300,
+                            ),
+                          )
+                        else
+                          Positioned.fill(
+                            child: Image.asset(
+                              layers[i],
+                              fit: BoxFit.cover,
+                            ),
                           ),
-                        ),
-                      ),
                     ],
                   );
                 }
