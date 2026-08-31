@@ -13,6 +13,7 @@ import 'package:pou_student/controllers/shop_controller.dart';
 
 import 'package:pou_student/models/initial/initial_inventory.dart';
 import 'package:pou_student/controllers/room_controller.dart';
+import 'package:pou_student/screens/bathroom_screen.dart';
 
 void main() {
   testWidgets('App is initalized successfully', (tester) async {
@@ -62,5 +63,54 @@ void main() {
         ),
       )
     );    
+  });
+
+  testWidgets('Bathroom soap is draggable', (tester) async {
+    final pouRepository = MockPouRepository();
+    final itemRepository = MockItemRepository();
+
+    when(() => pouRepository.getOrCreatePou()).thenAnswer(
+      (_) async => Pou(
+        id: 1,
+        name: 'Pou',
+        hunger: 80,
+        happiness: 90,
+        money: 1000,
+        energy: 70,
+        hp: 100,
+        weight: 100,
+        cleanliness: 80,
+        education: 50,
+        isClean: true,
+        isSleeping: false,
+        lastUpdated: DateTime.now(),
+      ),
+    );
+
+    when(() => itemRepository.getInventory()).thenAnswer(
+      (_) async => initialInventory,
+    );
+
+    final pouController = PouController(pouRepository);
+    final inventoryController = InventoryController(itemRepository);
+
+    await pouController.loadPou();
+    await inventoryController.loadInventory();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: BathroomScreen(
+          pouController: pouController,
+          inventoryController: inventoryController,
+        ),
+      ),
+    );
+
+    expect(
+      find.byWidgetPredicate(
+        (widget) => widget is Draggable<String>,
+      ),
+      findsOneWidget,
+    );
   });
 }

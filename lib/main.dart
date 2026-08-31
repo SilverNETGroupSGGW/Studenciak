@@ -33,7 +33,7 @@ Future<void> main() async {
   runApp(
     PouApp(
       pouController: pouController,
-      inventoryController: inventoryController, 
+      inventoryController: inventoryController,
       shopController: shopController,
       roomController: roomController,
     ),

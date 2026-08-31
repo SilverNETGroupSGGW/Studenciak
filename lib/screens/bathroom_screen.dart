@@ -45,20 +45,41 @@ class BathroomScreen extends StatelessWidget {
               Column(
                 children: [
                   Expanded(
-                    child: Stack(
-                      children: [
-                        if (!isTakingShower)
-                        ...pouController.getStudentLayers().map((imagePath) =>
-                          Center(
-                            child: Image.asset(
-                              imagePath,
-                              width: 200,
-                              height: 300,
-                              fit: BoxFit.contain,
+                    child: DragTarget<String>(
+                      onAcceptWithDetails: (details) {
+                        if (details.data == 'soap') {
+                          pouController.switchShowerState(null);
+                        }
+                      },
+                      builder: (context, candidateData, rejectedData) {
+                        final isSoapHovered = candidateData.contains('soap');
+
+                        return Stack(
+                          children: [
+                            ...pouController.getStudentLayers().map((imagePath) =>
+                              Center(
+                                child: Image.asset(
+                                  imagePath,
+                                  width: 200,
+                                  height: 300,
+                                  fit: BoxFit.contain,
+                                ),
+                              ),
                             ),
-                          ),
-                        ),
-                      ],
+                            if (isTakingShower && !isSoapHovered)
+                              Positioned.fill(
+                                child: IgnorePointer(
+                                  child: Image.asset(
+                                    'lib/assets/images/student/placeholder.png',
+                                    fit: BoxFit.cover,
+                                    alignment: Alignment.center,
+                                    filterQuality: FilterQuality.high,
+                                  ),
+                                ),
+                              ),
+                          ],
+                        );
+                      },
                     ),
                   ),
 
@@ -73,13 +94,30 @@ class BathroomScreen extends StatelessWidget {
                         height: 50,
                       ),
                     ),
-                    center: IconButton(
-                      onPressed: () {
-                      },
-                      icon:  Image.asset(
+                    center: Draggable<String>(
+                      data: 'soap',
+                      feedback: Image.asset(
                         'lib/assets/icons/soap.png',
-                        width: 50,
-                        height: 50,
+                        width: 60,
+                        height: 60,
+                      ),
+                      childWhenDragging: Opacity(
+                        opacity: 0.3,
+                        child: Image.asset(
+                          'lib/assets/icons/soap.png',
+                          width: 50,
+                          height: 50,
+                        ),
+                      ),
+                      child: IconButton(
+                        onPressed: () {
+                          pouController.switchShowerState(null);
+                        },
+                        icon: Image.asset(
+                          'lib/assets/icons/soap.png',
+                          width: 50,
+                          height: 50,
+                        ),
                       ),
                     ),
                     right: IconButton(

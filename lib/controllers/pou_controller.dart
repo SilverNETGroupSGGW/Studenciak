@@ -3,15 +3,17 @@ import 'package:flutter/foundation.dart';
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
 import '../models/inventory_item.dart';
+import 'inventory_controller.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
+  InventoryController? inventoryController;
 
   Pou? _pou;
 
   Pou? get pou => _pou;
 
-  PouController(this.repository);
+  PouController(this.repository, {this.inventoryController});
 
   Future<void> loadPou() async {
     _pou = await repository.getOrCreatePou();

@@ -92,8 +92,8 @@ class KitchenScreen extends StatelessWidget {
                     ],
                   );
                 }
-              },
-            )
+              }
+            ),
           ),
         ),
 
