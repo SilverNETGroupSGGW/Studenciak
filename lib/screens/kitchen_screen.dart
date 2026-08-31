@@ -61,13 +61,28 @@ class KitchenScreen extends StatelessWidget {
                 candidateData,
                 rejectedData,
               ) {
-                return Image.asset(
-                  candidateData.isNotEmpty
-                  ? 'lib/assets/images/student/bite.png'
-                  : 'lib/assets/images/student/student_lump.png',
-                  width: 200,
-                  height: 300,
-                );
+                if (candidateData.isNotEmpty) {
+                  return Positioned.fill(
+                    child: Image.asset(
+                      'lib/assets/images/student/bite.png',
+                      width: 200,
+                      height: 300,
+                    ),
+                  );
+                } else {
+                  return Stack(
+                    children: [
+                      ...pouController.getStudentLayers().map(
+                        (imagePath) => Positioned.fill(
+                          child: Image.asset(
+                            imagePath,
+                            fit: BoxFit.contain,
+                          ),
+                        ),
+                      ),
+                    ],
+                  );
+                }
               },
             )
           ),

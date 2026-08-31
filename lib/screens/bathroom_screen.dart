@@ -48,15 +48,16 @@ class BathroomScreen extends StatelessWidget {
                     child: Stack(
                       children: [
                         if (!isTakingShower)
+                        ...pouController.getStudentLayers().map((imagePath) =>
                           Center(
                             child: Image.asset(
-                              'lib/assets/images/student/student_lump.png',
+                              imagePath,
                               width: 200,
                               height: 300,
                               fit: BoxFit.contain,
-                              filterQuality: FilterQuality.high,
                             ),
                           ),
+                        ),
                       ],
                     ),
                   ),

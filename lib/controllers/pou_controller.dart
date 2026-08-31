@@ -36,11 +36,9 @@ class PouController extends ChangeNotifier {
     if (pou == null) return [];
 
     final layers = <String>[];
+    layers.add('lib/assets/images/student/student_lump.png');
 
-    if (_pou!.hp >= 50) {
-      layers.add('lib/assets/images/student/student_lump.png');
-    }
-    else {
+    if (_pou!.hp < 50) {
       layers.add('lib/assets/images/student/student_sick.png');
     }
 
@@ -56,7 +54,7 @@ class PouController extends ChangeNotifier {
       layers.add('lib/assets/images/student/student_dirty.png');
     }
 
-    if (_pou!.happiness < 25) {
+    if (_pou!.happiness < 40) {
       layers.add('lib/assets/images/student/student_sad.png');
     }
 

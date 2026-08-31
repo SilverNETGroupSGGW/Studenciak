@@ -48,15 +48,17 @@ class UniScreen extends StatelessWidget {
                     child: Stack(
                       children: [
                         if (!isLearning)
-                          Center(
-                            child: Image.asset(
-                              'lib/assets/images/student/student_lump.png',
+                          ...pouController.getStudentLayers().map((imagePath) =>
+                              Center(
+                              child: Image.asset(
+                              imagePath,
                               width: 200,
                               height: 300,
                               fit: BoxFit.contain,
                               filterQuality: FilterQuality.high,
                             ),
                           ),
+                        ),
                       ],
                     ),
                   ),
