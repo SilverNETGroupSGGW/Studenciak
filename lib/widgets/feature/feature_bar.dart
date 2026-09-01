@@ -40,7 +40,7 @@ class FeatureBar extends StatelessWidget {
                 children: [
                   // Money - maksymalnie z lewej
                   Align(
-                    alignment: const Alignment(-1,-0.75),
+                    alignment: const Alignment(-1, -0.75),
                     child: MoneyWidget(pou: pou),
                   ),
 
@@ -88,7 +88,18 @@ class FeatureBar extends StatelessWidget {
                           ],
                         ),
                         ElevatedButton(
-                          onPressed: () {},
+                          onPressed: () {
+                            showDialog(
+                              context: context,
+                              builder: (context) => Dialog(
+                                child: Container(
+                                  width: 200,
+                                  height: 200,
+                                  color: const Color(0xFFE4E4E4),
+                                ),
+                              ),
+                            );
+                          },
                           style: ElevatedButton.styleFrom(
                             backgroundColor: const Color(0xFFE4E4E4),
                             foregroundColor: Colors.black,
