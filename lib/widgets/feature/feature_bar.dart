@@ -8,10 +8,7 @@ import '../money_widget.dart';
 class FeatureBar extends StatelessWidget {
   final PouController pouController;
 
-  const FeatureBar({
-    super.key,
-    required this.pouController,
-  });
+  const FeatureBar({super.key, required this.pouController});
 
   @override
   Widget build(BuildContext context) {
@@ -37,53 +34,83 @@ class FeatureBar extends StatelessWidget {
               );
             },
             child: SizedBox(
-              height: 60,
+              height: 98,
               child: Stack(
                 alignment: Alignment.center,
                 children: [
                   // Money - maksymalnie z lewej
                   Align(
-                    alignment: Alignment.centerLeft,
+                    alignment: const Alignment(-1,-0.75),
                     child: MoneyWidget(pou: pou),
                   ),
 
                   // Staty
                   Padding(
                     padding: const EdgeInsets.only(left: 12),
-                    child: Row(
-                      mainAxisSize: MainAxisSize.min,
-                      spacing: 10,
+                    child: Column(
                       children: [
-                        FeatureBox(
-                          value: pou.hp / 100,
-                          icon: SvgPicture.asset(
-                            'lib/assets/icons/status/heart.svg',
-                            width: 32,
-                            height: 32,
-                          ),
+                        Row(
+                          mainAxisSize: MainAxisSize.min,
+                          spacing: 10,
+                          children: [
+                            FeatureBox(
+                              value: pou.hp / 100,
+                              icon: SvgPicture.asset(
+                                'lib/assets/icons/status/heart.svg',
+                                width: 32,
+                                height: 32,
+                              ),
+                            ),
+                            FeatureBox(
+                              value: pou.energy / 100,
+                              icon: SvgPicture.asset(
+                                'lib/assets/icons/status/bolt.svg',
+                                width: 32,
+                                height: 32,
+                              ),
+                            ),
+                            FeatureBox(
+                              value: pou.hunger / 100,
+                              icon: SvgPicture.asset(
+                                'lib/assets/icons/status/plate.svg',
+                                width: 32,
+                                height: 32,
+                              ),
+                            ),
+                            FeatureBox(
+                              value: pou.happiness / 100,
+                              icon: SvgPicture.asset(
+                                'lib/assets/icons/status/happiness.svg',
+                                width: 32,
+                                height: 32,
+                              ),
+                            ),
+                          ],
                         ),
-                        FeatureBox(
-                          value: pou.energy / 100,
-                          icon: SvgPicture.asset(
-                            'lib/assets/icons/status/bolt.svg',
-                            width: 32,
-                            height: 32,
+                        ElevatedButton(
+                          onPressed: () {},
+                          style: ElevatedButton.styleFrom(
+                            backgroundColor: const Color(0xFFE4E4E4),
+                            foregroundColor: Colors.black,
+                            elevation: 0,
+                            side: const BorderSide(
+                              color: Colors.black,
+                              width: 1,
+                            ),
+                            padding: const EdgeInsets.symmetric(
+                              horizontal: 8,
+                              vertical: 3,
+                            ),
+                            shape: RoundedRectangleBorder(
+                              borderRadius: BorderRadius.circular(8),
+                            ),
                           ),
-                        ),
-                        FeatureBox(
-                          value: pou.hunger / 100,
-                          icon: SvgPicture.asset(
-                            'lib/assets/icons/status/plate.svg',
-                            width: 32,
-                            height: 32,
-                          ),
-                        ),
-                        FeatureBox(
-                          value: pou.happiness / 100,
-                          icon: SvgPicture.asset(
-                            'lib/assets/icons/status/happiness.svg',
-                            width: 32,
-                            height: 32,
+                          child: const Text(
+                            'More',
+                            style: TextStyle(
+                              fontSize: 12,
+                              fontWeight: FontWeight.w600,
+                            ),
                           ),
                         ),
                       ],
