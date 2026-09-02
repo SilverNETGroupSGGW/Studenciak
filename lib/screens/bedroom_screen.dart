@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/room_type.dart';
-import 'package:pou_student/widgets/room_bottom_bar.dart';
+import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
@@ -78,7 +78,7 @@ class BedroomScreen extends StatelessWidget {
                 onPressed: () {
                 },
                 icon:  Image.asset(
-                  'lib/assets/icons/wardrobe.png',
+                  'lib/assets/icons/room/wardrobe.png',
                   width: 50,
                   height: 50,
                 ),
@@ -88,7 +88,7 @@ class BedroomScreen extends StatelessWidget {
                   pouController.switchSleepState(null);
                 },
                 icon:  Image.asset(
-                  'lib/assets/icons/bed.png',
+                  'lib/assets/icons/room/bed.png',
                   width: 50,
                   height: 50,
                 ),
@@ -97,7 +97,7 @@ class BedroomScreen extends StatelessWidget {
                 onPressed: () {
                 },
                 icon:  Image.asset(
-                  'lib/assets/icons/shop.png',
+                  'lib/assets/icons/room/shop.png',
                   width: 50,
                   height: 50,
                 ),

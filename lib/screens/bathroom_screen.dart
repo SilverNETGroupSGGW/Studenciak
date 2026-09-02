@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/widgets/room_bottom_bar.dart';
+import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
 
 class BathroomScreen extends StatelessWidget {
@@ -89,7 +89,7 @@ class BathroomScreen extends StatelessWidget {
                         pouController.switchShowerState(null);
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/shower.png',
+                        'lib/assets/icons/room/shower.png',
                         width: 50,
                         height: 50,
                       ),
@@ -97,14 +97,14 @@ class BathroomScreen extends StatelessWidget {
                     center: Draggable<String>(
                       data: 'soap',
                       feedback: Image.asset(
-                        'lib/assets/icons/soap.png',
+                        'lib/assets/icons/room/soap.png',
                         width: 60,
                         height: 60,
                       ),
                       childWhenDragging: Opacity(
                         opacity: 0.3,
                         child: Image.asset(
-                          'lib/assets/icons/soap.png',
+                          'lib/assets/icons/room/soap.png',
                           width: 50,
                           height: 50,
                         ),
@@ -114,7 +114,7 @@ class BathroomScreen extends StatelessWidget {
                           pouController.switchShowerState(null);
                         },
                         icon: Image.asset(
-                          'lib/assets/icons/soap.png',
+                          'lib/assets/icons/room/soap.png',
                           width: 50,
                           height: 50,
                         ),
@@ -124,7 +124,7 @@ class BathroomScreen extends StatelessWidget {
                       onPressed: () {
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/shop.png',
+                        'lib/assets/icons/room/shop.png',
                         width: 50,
                         height: 50,
                       ),

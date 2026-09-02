@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/widgets/room_bottom_bar.dart';
+import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
 
 class UniScreen extends StatelessWidget {
@@ -35,7 +35,7 @@ class UniScreen extends StatelessWidget {
               if (isLearning)
                 IgnorePointer(
                   child: Image.asset(
-                    'lib/assets/images/student/book.png',
+                    'lib/assets/icons/room/book.png',
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     filterQuality: FilterQuality.high,
@@ -69,7 +69,7 @@ class UniScreen extends StatelessWidget {
                         pouController.switchLearnState(null);
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/book.png',
+                        'lib/assets/icons/room/book.png',
                         width: 50,
                         height: 50,
                       ),
@@ -79,7 +79,7 @@ class UniScreen extends StatelessWidget {
                         //open calendar
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/calendar.png',
+                        'lib/assets/icons/room/calendar.png',
                         width: 50,
                         height: 50,
                       ),
@@ -88,7 +88,7 @@ class UniScreen extends StatelessWidget {
                       onPressed: () {
                       },
                       icon:  Image.asset(
-                        'lib/assets/icons/shop.png',
+                        'lib/assets/icons/room/shop.png',
                         width: 50,
                         height: 50,
                       ),

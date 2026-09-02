@@ -4,8 +4,8 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/inventory_item.dart';
 import 'package:pou_student/widgets/shop/shop_widget.dart';
 
-import '../widgets/item_list_widget.dart';
-import '../widgets/room_bottom_bar.dart';
+import '../widgets/item_swipe_widget.dart';
+import '../widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
 import '../widgets/food_list_widget.dart';
 import '../controllers/shop_controller.dart';
@@ -111,13 +111,13 @@ class KitchenScreen extends StatelessWidget {
                   );
                 },
                 icon: Image.asset(
-                  'lib/assets/icons/fridge.png',
+                  'lib/assets/icons/room/fridge.png',
                   width: 50,
                   height: 50,
                 ),
               ),
 
-              center: ItemListWidget(
+              center: ItemSwipeWidget(
                 items: inventoryController.inventory?.items[roomType] ?? [],
               ),
 
@@ -133,7 +133,7 @@ class KitchenScreen extends StatelessWidget {
                   );
                 },
                 icon: Image.asset(
-                  'lib/assets/icons/shop.png',
+                  'lib/assets/icons/room/shop.png',
                   width: 50,
                   height: 50,
                 ),
