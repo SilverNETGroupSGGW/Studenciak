@@ -24,7 +24,6 @@ class AppDatabase {
             weight INTEGER NOT NULL,
             cleanliness INTEGER NOT NULL DEFAULT 100,
             education INTEGER NOT NULL DEFAULT 50,
-            isClean INTEGER NOT NULL DEFAULT 1,
             isSleeping INTEGER NOT NULL DEFAULT 0,
             isTakingShower INTEGER NOT NULL DEFAULT 0,
             isLearning INTEGER NOT NULL DEFAULT 0,
@@ -79,10 +78,6 @@ class AppDatabase {
         if (oldVersion < 6) {
           await db.execute('''
             ALTER TABLE pou ADD COLUMN cleanliness INTEGER NOT NULL DEFAULT 100
-          ''');
-
-          await db.execute('''
-            ALTER TABLE pou ADD COLUMN isClean INTEGER NOT NULL DEFAULT 1
           ''');
         }
 
