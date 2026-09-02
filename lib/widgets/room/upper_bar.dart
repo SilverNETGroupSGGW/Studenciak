@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
-import '../controllers/pou_controller.dart';
-import 'status_window.dart';
-import 'money_widget.dart';
-import 'feature/feature_bar.dart';
+import '../../controllers/pou_controller.dart';
+import '../status_window.dart';
+import '../money_widget.dart';
+import '../feature/feature_bar.dart';
 
 
 class UpperBar extends StatelessWidget {

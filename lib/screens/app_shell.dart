@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/widgets/upper_bar.dart';
+import 'package:pou_student/widgets/room/upper_bar.dart';
 
 import '../controllers/pou_controller.dart';
 import '../models/enums/room_type.dart';
@@ -10,7 +10,7 @@ import '../screens/uni_screen.dart';
 import '../controllers/inventory_controller.dart';
 import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
-import '../widgets/room_switcher.dart';
+import '../widgets/room/room_switcher.dart';
 
 class AppShell extends StatelessWidget {
   final PouController pouController;
