@@ -70,25 +70,19 @@ class KitchenScreen extends StatelessWidget {
                     ),
                   );
                 } else {
-                  final layers = pouController.getStudentLayers();
                   return Stack(
                     children: [
-                      for (int i = 0; i < layers.length; i++)
-                        if (i == 0)
-                          Center(
-                            child: Image.asset(
-                              layers[i],
-                              width: 200,
-                              height: 300,
-                            ),
-                          )
-                        else
-                          Positioned.fill(
-                            child: Image.asset(
-                              layers[i],
-                              fit: BoxFit.cover,
-                            ),
+                      ...pouController.getStudentLayers().map((imagePath) =>
+                        Center(
+                          child: Image.asset(
+                            imagePath,
+                            width: 200,
+                            height: 300,
+                            fit: BoxFit.contain,
+                            filterQuality: FilterQuality.high,
                           ),
+                        ),
+                      ),
                     ],
                   );
                 }
