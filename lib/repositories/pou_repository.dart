@@ -82,6 +82,8 @@ class PouRepository {
       education: 50,
       isClean: true,
       isSleeping: false,
+      isTakingShower: false,
+      isLearning: false,
       lastUpdated: DateTime.now(),
     );
 
@@ -104,6 +106,8 @@ class PouRepository {
       education: 50,
       isSleeping: false,
       isClean: true,
+      isTakingShower: false,
+      isLearning: false,
       lastUpdated: DateTime.now(),
     );
 
