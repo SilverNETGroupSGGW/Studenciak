@@ -32,7 +32,6 @@ void main() {
         weight: 100,
         cleanliness: 80,
         education: 50,
-        isClean: true,
         isSleeping: false,
         lastUpdated: DateTime.now()
       ),
@@ -81,7 +80,6 @@ void main() {
         weight: 100,
         cleanliness: 80,
         education: 50,
-        isClean: true,
         isSleeping: false,
         lastUpdated: DateTime.now(),
       ),
