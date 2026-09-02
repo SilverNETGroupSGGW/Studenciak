@@ -72,7 +72,7 @@ class AppDatabase {
 
         if (oldVersion < 5) {
           await db.execute('''
-            ALTER TABLE pou ADD COLUMN isSleeping INTEGER DEFAULT 0
+            ALTER TABLE pou ADD COLUMN isSleeping INTEGER NOT NULL DEFAULT 0
           ''');
         }
 
