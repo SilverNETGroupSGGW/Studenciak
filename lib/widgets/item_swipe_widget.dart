@@ -1,19 +1,19 @@
 import 'package:flutter/material.dart';
 import '../models/inventory_item.dart';
 
-class ItemListWidget extends StatefulWidget {
+class ItemSwipeWidget extends StatefulWidget {
   final List<InventoryItem> items;
 
-  const ItemListWidget({
+  const ItemSwipeWidget({
     super.key,
     required this.items,
   });
 
   @override
-  State<ItemListWidget> createState() => _ItemListWidgetState();
+  State<ItemSwipeWidget> createState() => _ItemSwipeWidgetState();
 }
 
-class _ItemListWidgetState extends State<ItemListWidget> {
+class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
   int currentIndex = 0;
 
   void previousItem() {
@@ -31,7 +31,7 @@ class _ItemListWidgetState extends State<ItemListWidget> {
   }
 
   @override
-  void didUpdateWidget(covariant ItemListWidget oldWidget) {
+  void didUpdateWidget(covariant ItemSwipeWidget oldWidget) {
     super.didUpdateWidget(oldWidget);
 
     if (widget.items.isEmpty) {
