@@ -1,0 +1,62 @@
+import 'package:flutter/material.dart';
+import '../controllers/pou_controller.dart';
+import 'status_window.dart';
+import 'money_widget.dart';
+import 'feature/feature_bar.dart';
+
+
+class UpperBar extends StatelessWidget {
+  final PouController pouController;
+  //final GameTimeController gametimeController;
+
+  const UpperBar({
+    super.key,
+    required this.pouController,
+  //  required this.gametimeController,
+  });
+
+  @override
+  Widget build(BuildContext context) {
+    final pou = pouController.pou;
+
+    if (pou == null) {
+      return const SizedBox.shrink();
+    }
+
+    return ListenableBuilder(
+      listenable: pouController,
+      builder: (context, child) {
+        final pou = pouController.pou!;
+
+        return Container(
+          color: Colors.white.withValues(alpha: 0.4),
+          padding: const EdgeInsets.all(16),
+          child: GestureDetector(
+            onTap: () {
+              showDialog(
+                context: context,
+                builder: (context) => StatusScreen(pou: pou),
+              );
+            },
+            child: SizedBox(
+              height: 60,
+              child: Stack(
+                alignment: Alignment.center,
+                children: [
+                  // Money - maksymalnie z lewej
+                  Align(
+                    alignment: Alignment.centerLeft,
+                    child: MoneyWidget(pou: pou),
+                  ),
+
+                  // Staty
+                  FeatureBar(pouController: pouController),
+                ],
+              ),
+            ),
+          ),
+        );
+      },
+    );
+  }
+}

@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
+import 'package:pou_student/widgets/upper_bar.dart';
 
 import '../controllers/pou_controller.dart';
-import '../widgets/feature/feature_bar.dart';
 import '../models/enums/room_type.dart';
 import '../screens/kitchen_screen.dart';
 import '../screens/bedroom_screen.dart';
@@ -33,7 +33,7 @@ class AppShell extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            FeatureBar(
+            UpperBar(
               pouController: pouController,
             ),
             
