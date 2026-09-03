@@ -2,14 +2,15 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/inventory_item.dart';
-import 'package:pou_student/widgets/shop/shop_widget.dart';
 
 import '../widgets/item_swipe_widget.dart';
 import '../widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
 import '../widgets/food_list_widget.dart';
 import '../controllers/shop_controller.dart';
-import '../models/item_groups.dart';
+import '../models/shops/shops.dart';
+
+import '../widgets/shop/shop_selection_widget.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
@@ -125,8 +126,9 @@ class KitchenScreen extends StatelessWidget {
                 onPressed: () {
                   showDialog(
                     context: context,
-                    builder: (context) => ShopWidget(
-                      items: foodItems,
+                    builder: (context) =>          
+                    ShopSelectionWidget(
+                      shops: shops,
                       shopController: shopController,
                       roomType: roomType,
                     ),

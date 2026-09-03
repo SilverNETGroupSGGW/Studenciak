@@ -13,45 +13,53 @@ class ShopItemTile extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    return Card(
-      child: Padding(
-        padding: const EdgeInsets.all(12),
-        child: Row(
-          children: [
-            Image.asset(
-              item.imagePath,
-              width: 60,
-              height: 60,
-            ),
-
-            const SizedBox(width: 12),
-
-            Expanded(
-              child: Text(
-                item.name,
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                ),
+    return SizedBox(
+      height: 100,
+      child: Card(
+        margin: const EdgeInsets.symmetric(
+          horizontal: 8,
+          vertical: 4,
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(8),
+          child: Row(
+            children: [
+              Image.asset(
+                item.imagePath,
+                width: 60,
+                height: 60,
+                fit: BoxFit.contain,
               ),
-            ),
 
-            Column(
-              children: [
-                Text(
-                  '${item.price}',
+              const SizedBox(width: 12),
+
+              Expanded(
+                child: Text(
+                  item.name,
                   style: const TextStyle(
+                    fontSize: 18,
                     fontWeight: FontWeight.bold,
                   ),
                 ),
+              ),
 
-                ElevatedButton(
-                  onPressed: onBuy,
-                  child: const Text('BUY'),
-                ),
-              ],
-            ),
-          ],
+              Column(
+                mainAxisSize: MainAxisSize.min,
+                children: [
+                  Text(
+                    '${item.price}',
+                    style: const TextStyle(
+                      fontWeight: FontWeight.bold,
+                    ),
+                  ),
+                  ElevatedButton(
+                    onPressed: onBuy,
+                    child: const Text('BUY'),
+                  ),
+                ],
+              ),
+            ],
+          ),
         ),
       ),
     );
