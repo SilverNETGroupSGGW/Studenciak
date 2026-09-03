@@ -23,7 +23,9 @@ class ShopWidget extends StatelessWidget {
         width: 350,
         height: 500,
         child: ListView.builder(
+          padding: const EdgeInsets.all(8),
           itemCount: items.length,
+          itemExtent: 100,
           itemBuilder: (context, index) {
             final item = items[index];
 
@@ -35,11 +37,7 @@ class ShopWidget extends StatelessWidget {
                 if (!context.mounted) return;
 
                 if (!success) {
-                  ScaffoldMessenger.of(context).showSnackBar(
-                    const SnackBar(
-                      content: Text('Not enough coins to buy this item!'),
-                    ),
-                  );
+                  // handle failure
                 } 
               },
             );
