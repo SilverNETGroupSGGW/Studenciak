@@ -4,6 +4,7 @@ import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
 import '../models/inventory_item.dart';
 import 'inventory_controller.dart';
+import 'package:pou_student/widgets/HungerAnimation.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -45,7 +46,7 @@ class PouController extends ChangeNotifier {
     }
 
     if (_pou!.hunger < 30) {
-      layers.add('lib/assets/images/student/student_hungry.png');
+      const HungerAnimation();
     }
 
     if (_pou!.energy < 20) {
