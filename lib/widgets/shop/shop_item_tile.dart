@@ -46,11 +46,18 @@ class ShopItemTile extends StatelessWidget {
               Column(
                 mainAxisSize: MainAxisSize.min,
                 children: [
-                  Text(
-                    '${item.price}',
-                    style: const TextStyle(
-                      fontWeight: FontWeight.bold,
-                    ),
+                  Row (
+                    children: [ Text(
+                                '${item.price}',
+                                style: const TextStyle(
+                                  fontWeight: FontWeight.bold,
+                                ),
+                              ),
+                              Image.asset(
+                                'lib/assets/icons/money.png',
+                                width: 20,
+                                height: 20,
+                              ),]
                   ),
                   ElevatedButton(
                     onPressed: onBuy,
