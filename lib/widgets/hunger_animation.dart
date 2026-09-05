@@ -1,5 +1,5 @@
-import 'package:flutter/material.dart';
 import 'dart:async';
+import 'package:flutter/material.dart';
 
 class HungerAnimation extends StatefulWidget {
   const HungerAnimation({super.key});
@@ -11,11 +11,10 @@ class HungerAnimation extends StatefulWidget {
 class _HungerAnimationState extends State<HungerAnimation> {
   int currentFrame = 0;
 
-  final frames = [
-    //image path1,
-    //image path2,
-    //image path3,
-    //dodam później
+  static const frames = [
+    'lib/assets/images/student/s1.png',
+    'lib/assets/images/student/s2.png',
+    'lib/assets/images/student/s3.png',
   ];
 
   Timer? timer;
@@ -24,13 +23,13 @@ class _HungerAnimationState extends State<HungerAnimation> {
   void initState() {
     super.initState();
 
-    timer = Timer.periodic(
-      const Duration(milliseconds: 300), (_) {
-        setState(() {
-          currentFrame = (currentFrame + 1) % frames.length;
-        });
-      }
-    );
+    timer = Timer.periodic(const Duration(milliseconds: 300), (_) {
+      if (!mounted) return;
+
+      setState(() {
+        currentFrame = (currentFrame + 1) % frames.length;
+      });
+    });
   }
 
   @override
@@ -43,7 +42,11 @@ class _HungerAnimationState extends State<HungerAnimation> {
   Widget build(BuildContext context) {
     return Image.asset(
       frames[currentFrame],
+      key: ValueKey(frames[currentFrame]),
+      width: 200,
+      height: 300,
       fit: BoxFit.contain,
+      filterQuality: FilterQuality.high,
     );
   }
 }

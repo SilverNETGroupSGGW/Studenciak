@@ -1,10 +1,11 @@
+import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
 import '../models/inventory_item.dart';
 import 'inventory_controller.dart';
-import 'package:pou_student/widgets/HungerAnimation.dart';
+import 'package:pou_student/widgets/hunger_animation.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -35,30 +36,42 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<String> getStudentLayers() {
+  List<Widget> getStudentLayers() {
     if (pou == null) return [];
 
-    final layers = <String>[];
-    layers.add('lib/assets/images/student/student_lump.png');
+    final layers = <Widget>[
+      Image.asset(
+        'lib/assets/images/student/student_lump.png',
+        fit: BoxFit.contain,
+      ),
+    ];
 
     if (_pou!.hp < 50) {
-      layers.add('lib/assets/images/student/student_sick.png');
+      layers.add(
+          Image.asset('lib/assets/images/student/student_sick.png')
+      );
     }
 
     if (_pou!.hunger < 30) {
-      const HungerAnimation();
+      layers.add(const HungerAnimation());
     }
 
     if (_pou!.energy < 20) {
-      layers.add('lib/assets/images/student/student_tired.png');
+      layers.add(
+          Image.asset('lib/assets/images/student/student_tired.png')
+      );
     }
 
     if (_pou!.cleanliness < 30) {
-      layers.add('lib/assets/images/student/student_dirty.png');
+      layers.add(
+          Image.asset('lib/assets/images/student/student_dirty.png')
+      );
     }
 
     if (_pou!.happiness < 40) {
-      layers.add('lib/assets/images/student/student_sad.png');
+      layers.add(
+          Image.asset('lib/assets/images/student/student_sad.png')
+      );
     }
 
     return layers;

@@ -10,6 +10,7 @@ import 'mocks/pou_repository_mock.dart';
 import 'package:pou_student/screens/app_shell.dart';
 import 'mocks/item_repository_mock.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
+import 'package:pou_student/widgets/feature/feature_bar.dart';
 
 import 'package:pou_student/models/initial/initial_inventory.dart';
 import 'package:pou_student/controllers/room_controller.dart';
@@ -33,13 +34,13 @@ void main() {
         cleanliness: 80,
         education: 50,
         isSleeping: false,
-        lastUpdated: DateTime.now()
+        lastUpdated: DateTime.now(),
       ),
     );
 
-    when(() => itemRepository.getInventory()).thenAnswer(
-      (_) async => initialInventory
-    );
+    when(
+      () => itemRepository.getInventory(),
+    ).thenAnswer((_) async => initialInventory);
 
     final pouController = PouController(pouRepository);
     final inventoryController = InventoryController(itemRepository);
@@ -50,7 +51,7 @@ void main() {
     final roomController = RoomController();
 
     await pouController.loadPou();
-    await inventoryController.loadInventory(); 
+    await inventoryController.loadInventory();
 
     await tester.pumpWidget(
       MaterialApp(
@@ -60,8 +61,53 @@ void main() {
           shopController: shopController,
           roomController: roomController,
         ),
-      )
-    );    
+      ),
+    );
+  });
+
+  testWidgets('More button opens a dialog with an empty container', (
+    tester,
+  ) async {
+    final pouRepository = MockPouRepository();
+
+    when(() => pouRepository.getOrCreatePou()).thenAnswer(
+      (_) async => Pou(
+        id: 1,
+        name: 'Pou',
+        hunger: 80,
+        happiness: 90,
+        money: 1000,
+        energy: 70,
+        hp: 100,
+        weight: 100,
+        cleanliness: 80,
+        education: 50,
+        isClean: true,
+        isSleeping: false,
+        lastUpdated: DateTime.now(),
+      ),
+    );
+
+    final pouController = PouController(pouRepository);
+    await pouController.loadPou();
+
+    await tester.pumpWidget(
+      MaterialApp(
+        home: Scaffold(body: FeatureBar(pouController: pouController)),
+      ),
+    );
+
+    await tester.tap(find.text('More'));
+    await tester.pumpAndSettle();
+
+    expect(find.byType(Dialog), findsOneWidget);
+    expect(
+      find.descendant(
+        of: find.byType(Dialog),
+        matching: find.byType(Container),
+      ),
+      findsOneWidget,
+    );
   });
 
   testWidgets('Bathroom soap is draggable', (tester) async {
@@ -85,9 +131,9 @@ void main() {
       ),
     );
 
-    when(() => itemRepository.getInventory()).thenAnswer(
-      (_) async => initialInventory,
-    );
+    when(
+      () => itemRepository.getInventory(),
+    ).thenAnswer((_) async => initialInventory);
 
     final pouController = PouController(pouRepository);
     final inventoryController = InventoryController(itemRepository);
@@ -105,9 +151,7 @@ void main() {
     );
 
     expect(
-      find.byWidgetPredicate(
-        (widget) => widget is Draggable<String>,
-      ),
+      find.byWidgetPredicate((widget) => widget is Draggable<String>),
       findsOneWidget,
     );
   });
