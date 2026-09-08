@@ -3,6 +3,7 @@ import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/enums/room_type.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
+import '../widgets/clothes_list_widget.dart';
 
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
@@ -70,7 +71,22 @@ class BedroomScreen extends StatelessWidget {
 
                 RoomBottomBar(
                   left: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (dialogContext) => Dialog(
+                          child: SizedBox(
+                            width: 360,
+                            height: MediaQuery.sizeOf(dialogContext).height * 0.8,
+                            child: ClothesListWidget(
+                              onCategorySelected: (category) {
+                                Navigator.of(dialogContext).pop();
+                              },
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                     icon: Image.asset(
                       'lib/assets/icons/room/wardrobe.png',
                       width: 50,
