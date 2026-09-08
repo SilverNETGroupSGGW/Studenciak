@@ -3,6 +3,7 @@ import '../../controllers/pou_controller.dart';
 import '../status_window.dart';
 import '../money_widget.dart';
 import '../feature/feature_bar.dart';
+import '../level_widget.dart';
 
 
 class UpperBar extends StatelessWidget {
@@ -50,7 +51,13 @@ class UpperBar extends StatelessWidget {
                   ),
 
                   // Staty
-                  FeatureBar(pouController: pouController),
+                  Align(alignment: Alignment.center, child: FeatureBar(pouController: pouController)),
+
+                  // Experience - maksymalnie z prawej
+                  Align(
+                    alignment: Alignment.centerRight,
+                    child: LevelWidget(pouController: pouController),
+                  ),
                 ],
               ),
             ),
