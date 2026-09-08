@@ -33,12 +33,14 @@ class BedroomScreen extends StatelessWidget {
             ),
 
             if (isSleeping)
-              IgnorePointer(
-                child: Image.asset(
-                  'lib/assets/images/student/sleep.png',
-                  fit: BoxFit.cover,
-                  alignment: Alignment.center,
-                  filterQuality: FilterQuality.high,
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: Image.asset(
+                    'lib/assets/images/student/sleep.png',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    filterQuality: FilterQuality.high,
+                  ),
                 ),
               ),
 
@@ -52,26 +54,17 @@ class BedroomScreen extends StatelessWidget {
             Column(
               children: [
                 Expanded(
-                  child: Center(
-                    child: SizedBox(
-                      width: 200,
-                      height: 300,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        fit: StackFit.expand,
-                        children: [
-                          if (isSleeping)
-                            Image.asset(
-                              'lib/assets/images/student/sleep.png',
-                              fit: BoxFit.contain,
-                              alignment: Alignment.center,
-                              filterQuality: FilterQuality.high,
-                            )
-                          else
-                            ...pouController.getStudentLayers(),
-                        ],
-                      )
-                    )
+                  child: isSleeping ? const SizedBox.shrink()
+                      : Center(
+                        child: SizedBox(
+                          width: 200,
+                          height: 300,
+                          child: Stack(
+                            alignment: Alignment.center,
+                            fit: StackFit.expand,
+                            children: pouController.getStudentLayers(),
+                          ),
+                        ),
                   ),
                 ),
 
