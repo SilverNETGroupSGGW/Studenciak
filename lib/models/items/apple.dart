@@ -14,5 +14,6 @@ class Apple extends GameItem {
             happiness: 5,
             weight: 1,
           ),
+          levelRequirement: 1,   
         );
 }
