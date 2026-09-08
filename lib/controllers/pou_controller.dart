@@ -1,5 +1,6 @@
 import 'package:flutter/cupertino.dart';
 import 'package:flutter/foundation.dart';
+import 'dart:math';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
@@ -93,6 +94,28 @@ class PouController extends ChangeNotifier {
     );
 
     savePou(updatedPou);
+  }
+
+  double experienceForLevel(int level) {
+    return pow(level, 1.5) * 10;
+  }
+
+  Future<void> addExperience(int experience) async {
+    if (_pou == null) return;
+
+    int currentLevel = _pou!.level;
+    int finalExperience = _pou!.experience + experience;
+    
+    while (finalExperience >= experienceForLevel(currentLevel)) {
+      currentLevel++;
+    }
+
+    final updatedPou = _pou!.copyWith(
+      experience: finalExperience,
+      level: currentLevel,
+    );
+
+    await savePou(updatedPou);
   }
 
   Future<void> applyTimeDecay() async {

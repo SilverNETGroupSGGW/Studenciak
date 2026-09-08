@@ -9,6 +9,8 @@ class Pou {
   final int weight;
   final int cleanliness;
   final int education;
+  final int level;
+  final int experience;
 
   final bool isSleeping;
   final bool isTakingShower;
@@ -27,9 +29,13 @@ class Pou {
     required this.weight,
     required this.cleanliness,
     required this.education,
+    required this.level,
+    required this.experience,
+
     this.isSleeping = false,
     this.isTakingShower = false,
     this.isLearning = false,
+
     required this.lastUpdated,
   });
 
@@ -44,6 +50,8 @@ class Pou {
     int? weight,
     int? cleanliness,
     int? education,
+    int? level,
+    int? experience,
 
     bool? isSleeping,
     bool? isTakingShower,
@@ -62,6 +70,8 @@ class Pou {
       weight: weight ?? this.weight,
       cleanliness: cleanliness ?? this.cleanliness,
       education: education ?? this.education,
+      level: level ?? this.level,
+      experience: experience ?? this.experience,
       isSleeping: isSleeping ?? this.isSleeping,
       isTakingShower: isTakingShower ?? this.isTakingShower,
       isLearning: isLearning ?? this.isLearning,

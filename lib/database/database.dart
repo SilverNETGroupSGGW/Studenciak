@@ -9,7 +9,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 8,
+      version: 9,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -94,6 +94,15 @@ class AppDatabase {
         if (oldVersion < 8) {
           await db.execute('''
             ALTER TABLE pou ADD COLUMN education INTEGER NOT NULL DEFAULT 50
+          ''');
+        }
+
+        if (oldVersion < 9) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN level INTEGER NOT NULL DEFAULT 1
+          ''');
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN experience INTEGER NOT NULL DEFAULT 0
           ''');
         }
       },
