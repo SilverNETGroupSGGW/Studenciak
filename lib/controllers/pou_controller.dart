@@ -1,5 +1,4 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
 import 'dart:math';
 
 import '../models/pou.dart';
@@ -91,6 +90,7 @@ class PouController extends ChangeNotifier {
       energy: (_pou!.energy + effect.energy).clamp(0, 100),
       happiness: (_pou!.happiness + effect.happiness).clamp(0, 100),
       weight: (_pou!.weight + effect.weight).clamp(0,200), // might change
+      experience: (_pou!.experience + effect.experience),
     );
 
     savePou(updatedPou);
