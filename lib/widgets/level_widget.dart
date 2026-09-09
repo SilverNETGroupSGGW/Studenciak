@@ -23,7 +23,8 @@ class LevelWidget extends StatelessWidget {
                 Image.asset(
                   'lib/assets/icons/student.png',
                   fit: BoxFit.contain,
-                  scale: 0.3,
+                  width: 50,
+                  height: 50,
                 ),
                 Text(
                   '${pou.level}',
