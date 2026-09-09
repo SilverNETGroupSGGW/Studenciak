@@ -14,6 +14,6 @@ class ZabkaBox extends GameItem {
             happiness: 20,
             weight: 25,
           ),
-          levelRequirement: 1,
+          levelRequirement: 2,
         );
 }
