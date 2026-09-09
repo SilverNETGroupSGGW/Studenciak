@@ -24,6 +24,8 @@ class AppDatabase {
             weight INTEGER NOT NULL,
             cleanliness INTEGER NOT NULL DEFAULT 100,
             education INTEGER NOT NULL DEFAULT 50,
+            level INTEGER NOT NULL DEFAULT 1,
+            experience INTEGER NOT NULL DEFAULT 0,
             isSleeping INTEGER NOT NULL DEFAULT 0,
             isTakingShower INTEGER NOT NULL DEFAULT 0,
             isLearning INTEGER NOT NULL DEFAULT 0,
