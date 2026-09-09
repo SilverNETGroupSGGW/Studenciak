@@ -53,7 +53,7 @@ class UpperBar extends StatelessWidget {
                   // Staty
                   Align(alignment: Alignment.center, child: FeatureBar(pouController: pouController)),
 
-                  // Experience - maksymalnie z prawej
+                  // Level - maksymalnie z prawej
                   Align(
                     alignment: Alignment.centerRight,
                     child: LevelWidget(pouController: pouController),
