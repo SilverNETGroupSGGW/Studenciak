@@ -4,6 +4,7 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/models/room_type.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
+import '../widgets/clothes_category_dialog.dart';
 
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
@@ -80,7 +81,12 @@ class BedroomScreen extends StatelessWidget {
                             height: MediaQuery.sizeOf(dialogContext).height * 0.8,
                             child: ClothesListWidget(
                               onCategorySelected: (category) {
-                                Navigator.of(dialogContext).pop();
+                                showDialog(
+                                  context: dialogContext,
+                                  builder: (context) => ClothesCategoryDialog(
+                                    category: category,
+                                  ),
+                                );
                               },
                             ),
                           ),
