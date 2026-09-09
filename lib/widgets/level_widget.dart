@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import '../../controllers/pou_controller.dart';
+import '../controllers/pou_controller.dart';
 
 class LevelWidget extends StatelessWidget {
   final PouController pouController;
