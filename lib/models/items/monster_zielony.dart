@@ -13,6 +13,7 @@ class MonsterZielony extends GameItem {
             energy: 30,
             happiness: 5,
             weight: 10,
+            experience: 10,
           ),
           levelRequirement: 2,
         );

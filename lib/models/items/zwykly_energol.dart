@@ -13,6 +13,7 @@ class ZwyklyEnergol extends GameItem {
             energy: 20,
             happiness: 5,
             weight: 10,
+            experience: 7,
           ),
           levelRequirement: 2,
         );
