@@ -22,6 +22,10 @@ class ShopController extends ChangeNotifier {
       return false;
     }
 
+    if (pou.level < item.levelRequirement) {
+      return false;
+    }
+
     final updatedPou = pou.copyWith(
       money: pou.money - item.price,
     );
