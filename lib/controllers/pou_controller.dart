@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:flutter/foundation.dart';
+import 'dart:math';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
@@ -77,22 +77,35 @@ class PouController extends ChangeNotifier {
     return layers;
   }
 
-  void useItem(InventoryItem inventoryItem) {
+  Future<void> useItem(InventoryItem inventoryItem) async {
     if (_pou == null) return;
 
     final item = inventoryItem.item;
-
     final effect = item.effect;
+
+    int currentLevel = _pou!.level;
+    int finalExperience = _pou!.experience + effect.experience;
+
+    while (finalExperience >= experienceForLevel(currentLevel)) {
+      currentLevel++;
+    }
 
     final updatedPou = _pou!.copyWith(
       hp: (_pou!.hp + effect.hp).clamp(0, 100),
       hunger: (_pou!.hunger + effect.hunger).clamp(0, 100),
       energy: (_pou!.energy + effect.energy).clamp(0, 100),
       happiness: (_pou!.happiness + effect.happiness).clamp(0, 100),
-      weight: (_pou!.weight + effect.weight).clamp(0,200), // might change
+      weight: (_pou!.weight + effect.weight).clamp(0, 200),
+
+      experience: finalExperience,
+      level: currentLevel,
     );
 
-    savePou(updatedPou);
+    await savePou(updatedPou);
+  }
+
+  double experienceForLevel(int level) {
+    return pow(level, 1.7) * 50;
   }
 
   Future<void> applyTimeDecay() async {

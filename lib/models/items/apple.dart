@@ -13,6 +13,8 @@ class Apple extends GameItem {
             energy: 10,
             happiness: 5,
             weight: 1,
+            experience: 5,
           ),
+          levelRequirement: 1,   
         );
 }

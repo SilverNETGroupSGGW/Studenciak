@@ -40,6 +40,7 @@ class ShopWidget extends StatelessWidget {
                   // handle failure
                 } 
               },
+              playerLevel: shopController.pouController.pou?.level ?? 1,
             );
           },
         ),
