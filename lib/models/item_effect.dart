@@ -4,7 +4,7 @@ class ItemEffect {
   final int energy;
   final int happiness;
   final int weight;
-  // można dodać kolejne efekty
+  final int experience;
 
   const ItemEffect({
     this.hp = 0,
@@ -12,5 +12,6 @@ class ItemEffect {
     this.energy = 0,
     this.happiness = 0,
     this.weight = 0,
+    this.experience = 0,
   });
 }

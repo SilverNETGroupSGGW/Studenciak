@@ -6,6 +6,7 @@ class GameItem {
   final String imagePath;
   final int price;
   final ItemEffect effect;
+  final int levelRequirement;
 
   const GameItem({
     required this.id,
@@ -13,5 +14,6 @@ class GameItem {
     required this.imagePath,
     required this.price,
     required this.effect,
+    required this.levelRequirement,
   });
 }
