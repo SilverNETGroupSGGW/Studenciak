@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/clothes_item.dart';
+import '../widgets/clothes_slot.dart';
 
 class ClothesCategoryDialog extends StatelessWidget {
   const ClothesCategoryDialog({
@@ -59,7 +60,7 @@ class ClothesCategoryDialog extends StatelessWidget {
                         childAspectRatio: 1,
                       ),
                       itemBuilder: (context, index) {
-                        return _ClothesSlot(
+                        return ClothesSlot(
                           onTap: () {
                             // ...
                           },
