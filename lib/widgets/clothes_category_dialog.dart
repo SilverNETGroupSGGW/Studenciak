@@ -48,9 +48,25 @@ class ClothesCategoryDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 24),
 
-                  /*const Expanded(
-                    child: Center(),
-                  ),*/
+                  Expanded(
+                    child: GridView.builder(
+                      itemCount: 6,
+                      gridDelegate:
+                      const SliverGridDelegateWithFixedCrossAxisCount(
+                        crossAxisCount: 2,
+                        crossAxisSpacing: 16,
+                        mainAxisSpacing: 20,
+                        childAspectRatio: 1,
+                      ),
+                      itemBuilder: (context, index) {
+                        return _ClothesSlot(
+                          onTap: () {
+                            // ...
+                          },
+                        );
+                      },
+                    ),
+                  ),
 
                   FilledButton.tonal(
                     onPressed: () => Navigator.of(context).pop(),
