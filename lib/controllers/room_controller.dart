@@ -1,5 +1,4 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/rooms.dart';
 import 'package:pou_student/models/enums/room_type.dart';
 
 class RoomController extends ChangeNotifier {
