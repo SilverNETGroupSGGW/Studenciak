@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/room_type.dart';
+import 'package:pou_student/models/enums/room_type.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 
 class BedroomScreen extends StatelessWidget {
