@@ -74,7 +74,7 @@ class PouRepository {
     Pou newPou = Pou(
       id: 1,
       name: 'Student Pou',
-      money: 0,
+      money: DefaultModelConfig.money,
       energy: DefaultModelConfig.energy,
       hp: DefaultModelConfig.hp,
       hunger: DefaultModelConfig.hunger,

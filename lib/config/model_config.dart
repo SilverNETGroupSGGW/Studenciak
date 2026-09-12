@@ -9,6 +9,7 @@ class ModelConfig {
 }
 
 class DefaultModelConfig {
+  static const int money = 100;
   static const int hp = 100;
   static const int hunger = 50;
   static const int happiness = 50;
