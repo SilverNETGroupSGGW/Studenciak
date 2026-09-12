@@ -6,6 +6,7 @@ import '../repositories/pou_repository.dart';
 import '../models/inventory_item.dart';
 import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
+import '../config/model_config.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -91,11 +92,11 @@ class PouController extends ChangeNotifier {
     }
 
     final updatedPou = _pou!.copyWith(
-      hp: (_pou!.hp + effect.hp).clamp(0, 100),
-      hunger: (_pou!.hunger + effect.hunger).clamp(0, 100),
-      energy: (_pou!.energy + effect.energy).clamp(0, 100),
-      happiness: (_pou!.happiness + effect.happiness).clamp(0, 100),
-      weight: (_pou!.weight + effect.weight).clamp(0, 200),
+      hp: (_pou!.hp + effect.hp).clamp(0, ModelConfig.maxHp),
+      hunger: (_pou!.hunger + effect.hunger).clamp(0, ModelConfig.maxHunger),
+      energy: (_pou!.energy + effect.energy).clamp(0, ModelConfig.maxEnergy),
+      happiness: (_pou!.happiness + effect.happiness).clamp(0, ModelConfig.maxHappiness),
+      weight: (_pou!.weight + effect.weight).clamp(0, ModelConfig.maxWeight),
 
       experience: finalExperience,
       level: currentLevel,
@@ -118,22 +119,22 @@ class PouController extends ChangeNotifier {
     if (minutes <= 0) return;
 
     final updatedPou = _pou!.copyWith(
-      hunger: (_pou!.hunger - minutes).clamp(0, 100),
-      happiness: (_pou!.happiness - minutes).clamp(0, 100),
+      hunger: (_pou!.hunger - minutes).clamp(0, ModelConfig.maxHunger),
+      happiness: (_pou!.happiness - minutes).clamp(0, ModelConfig.maxHappiness),
 
       energy: _pou!.isSleeping
-          ? (_pou!.energy + minutes).clamp(0, 100)
-          : (_pou!.energy - minutes).clamp(0, 100),
+          ? (_pou!.energy + minutes).clamp(0, ModelConfig.maxEnergy)
+          : (_pou!.energy - minutes).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + minutes).clamp(0, 100)
-          : (_pou!.cleanliness - minutes).clamp(0, 100),
+          ? (_pou!.cleanliness + minutes).clamp(0, ModelConfig.maxHappiness)
+          : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxHappiness),
 
       education: _pou!.isLearning
-          ? (_pou!.education + minutes).clamp(0,100)
-          : (_pou!.education - minutes).clamp(0,100),
+          ? (_pou!.education + minutes).clamp(0, ModelConfig.maxHappiness)
+          : (_pou!.education - minutes).clamp(0,ModelConfig.maxHappiness),
 
-      isSleeping: _pou!.energy >= 100 ? false : _pou!.isSleeping,
+      isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
     );
 
