@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../controllers/pou_controller.dart';
 import 'feature_box.dart';
+import '../../config/model_config.dart';
 
 class FeatureBar extends StatelessWidget {
   final PouController pouController;
@@ -21,7 +22,7 @@ class FeatureBar extends StatelessWidget {
         spacing: 10,
         children: [
           FeatureBox(
-            value: pou.hp / 100,
+            value: pou.hp / ModelConfig.maxHp,
             icon: SvgPicture.asset(
               'lib/assets/icons/status/heart.svg',
               width: 32,
@@ -29,7 +30,7 @@ class FeatureBar extends StatelessWidget {
             ),
           ),
           FeatureBox(
-            value: pou.energy / 100,
+            value: pou.energy / ModelConfig.maxEnergy,
             icon: SvgPicture.asset(
               'lib/assets/icons/status/bolt.svg',
               width: 32,
@@ -37,7 +38,7 @@ class FeatureBar extends StatelessWidget {
             ),
           ),
           FeatureBox(
-            value: pou.hunger / 100,
+            value: pou.hunger / ModelConfig.maxHunger,
             icon: SvgPicture.asset(
               'lib/assets/icons/status/plate.svg',
               width: 32,
@@ -45,7 +46,7 @@ class FeatureBar extends StatelessWidget {
             ),
           ),
           FeatureBox(
-            value: pou.happiness / 100,
+            value: pou.happiness / ModelConfig.maxHappiness,
             icon: SvgPicture.asset(
               'lib/assets/icons/status/happiness.svg',
               width: 32,
