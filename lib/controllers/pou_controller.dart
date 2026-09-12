@@ -127,12 +127,12 @@ class PouController extends ChangeNotifier {
           : (_pou!.energy - minutes).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + minutes).clamp(0, ModelConfig.maxHappiness)
-          : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxHappiness),
+          ? (_pou!.cleanliness + minutes).clamp(0, ModelConfig.maxCleanliness)
+          : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
 
       education: _pou!.isLearning
-          ? (_pou!.education + minutes).clamp(0, ModelConfig.maxHappiness)
-          : (_pou!.education - minutes).clamp(0,ModelConfig.maxHappiness),
+          ? (_pou!.education + minutes).clamp(0, ModelConfig.maxEducation)
+          : (_pou!.education - minutes).clamp(0,ModelConfig.maxEducation),
 
       isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
