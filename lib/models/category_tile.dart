@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/clothes_item.dart';
+import '../constants/app_dimensions.dart';
 
 class CategoryTile extends StatelessWidget {
   const CategoryTile({
@@ -42,8 +43,8 @@ class CategoryTile extends StatelessWidget {
               Expanded(
                 child: Center(
                   child: FractionallySizedBox(
-                    widthFactor: 0.65,
-                    heightFactor: 0.85,
+                    widthFactor: AppDimensions.widthFactor,
+                    heightFactor: AppDimensions.heightFactor,
                     child: Image.asset(
                       item.assetPath,
                       fit: BoxFit.contain,
