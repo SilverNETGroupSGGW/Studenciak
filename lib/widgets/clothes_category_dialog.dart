@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../models/clothes_item.dart';
 import '../widgets/clothes_slot.dart';
+import '../constants/app_dimensions.dart';
 
 class ClothesCategoryDialog extends StatelessWidget {
   const ClothesCategoryDialog({
@@ -54,10 +55,10 @@ class ClothesCategoryDialog extends StatelessWidget {
                       itemCount: 6,
                       gridDelegate:
                       const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: 2,
-                        crossAxisSpacing: 16,
-                        mainAxisSpacing: 20,
-                        childAspectRatio: 1,
+                        crossAxisCount: AppDimensions.nColumns,
+                        crossAxisSpacing: AppDimensions.columnsSpacing,
+                        mainAxisSpacing: AppDimensions.lineSpacing,
+                        childAspectRatio: AppDimensions.square,
                       ),
                       itemBuilder: (context, index) {
                         return ClothesSlot(
