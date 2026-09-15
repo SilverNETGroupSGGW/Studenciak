@@ -58,7 +58,7 @@ class ClothesCategoryDialog extends StatelessWidget {
                         crossAxisCount: AppDimensions.nColumns,
                         crossAxisSpacing: AppDimensions.columnsSpacing,
                         mainAxisSpacing: AppDimensions.lineSpacing,
-                        childAspectRatio: AppDimensions.square,
+                        childAspectRatio: AppDimensions.shape,
                       ),
                       itemBuilder: (context, index) {
                         return ClothesSlot(
