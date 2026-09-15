@@ -10,6 +10,6 @@ final class AppDimensions{
   static const double lineSpacing = 20;
 
   //layout
-  static const double square = 1;
+  static const double shape = 1;
   static const int nColumns = 2;
 }

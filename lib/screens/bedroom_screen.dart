@@ -5,6 +5,7 @@ import 'package:pou_student/models/enums/room_type.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
 import '../widgets/clothes_category_dialog.dart';
+import '../widgets/shop/shop_window_dialog.dart';
 
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
@@ -110,7 +111,13 @@ class BedroomScreen extends StatelessWidget {
                     ),
                   ),
                   right: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) =>
+                            const ShopWindowDialog(),
+                      );
+                    },
                     icon: Image.asset(
                       'lib/assets/icons/room/shop.png',
                       width: 50,
