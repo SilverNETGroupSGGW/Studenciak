@@ -35,8 +35,8 @@ class ClothesCategoryDialog extends StatelessWidget {
           borderRadius: BorderRadius.circular(32),
         ),
         child: SizedBox(
-            width: 360,
-            height: MediaQuery.sizeOf(context).height * 0.8,
+            width: AppDimensions.dialogWidth,
+            height: MediaQuery.sizeOf(context).height * AppDimensions.dialogHeightFactor,
             child: Padding(
               padding: const EdgeInsets.all(24),
               child: Column(

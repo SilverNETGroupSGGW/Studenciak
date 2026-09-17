@@ -1,4 +1,8 @@
 import 'package:flutter/material.dart';
+import '../../models/clothes_item.dart';
+import '../../models/category_tile.dart';
+import '../../constants/app_dimensions.dart';
+import 'shop_category_dialog.dart';
 
 class ShopWindowDialog extends StatefulWidget {
   const ShopWindowDialog({super.key});
@@ -9,42 +13,90 @@ class ShopWindowDialog extends StatefulWidget {
 }
 
 class _ShopWindowDialogState extends State<ShopWindowDialog> {
-  String selectedCategory = 'Hats';
+  static const List<ClothesItem> categoryItems = [
+    ClothesItem(
+      category: ClothesCategory.hats,
+      label: 'Hats',
+      assetPath: 'lib/assets/icons/clothes_icons/hat_icon.png',
+    ),
+    ClothesItem(
+      category: ClothesCategory.tShirts,
+      label: 'T-shirts',
+      assetPath: 'lib/assets/icons/clothes_icons/tshirt_icon.png',
+    ),
+    ClothesItem(
+      category: ClothesCategory.hoodies,
+      label: 'Hoodies',
+      assetPath: 'lib/assets/icons/clothes_icons/hoodie_icon.png',
+    ),
+    ClothesItem(
+      category: ClothesCategory.jackets,
+      label: 'Jackets',
+      assetPath: 'lib/assets/icons/clothes_icons/jacket_icon.png',
+    ),
+    ClothesItem(
+      category: ClothesCategory.pants,
+      label: 'Pants',
+      assetPath: 'lib/assets/icons/clothes_icons/pants_icon.png',
+    ),
+    ClothesItem(
+      category: ClothesCategory.shoes,
+      label: 'Shoes',
+      assetPath: 'lib/assets/icons/clothes_icons/shoe_icon.png',
+    ),
+  ];
 
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      child: SizedBox(
-        width: 360,
-        height: MediaQuery.sizeOf(context).height * 0.8,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(32),
+      ),
+      child: Container(
+        width: AppDimensions.dialogWidth,
+        height: MediaQuery.sizeOf(context).height * AppDimensions.dialogHeightFactor,
+        padding: const EdgeInsets.all(24),
         child: Column(
           children: [
-            const SizedBox(height: 16),
             const Text(
-              "Clothes",
+              "Shop",
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 22,
-              )
+                color: Colors.black,
+              ),
             ),
-
-            DropdownButton<String>(
-              value: selectedCategory,
-              items: const [
-                DropdownMenuItem(value: 'Hats', child: Text('Hats')),
-                DropdownMenuItem(value: 'T-shirts', child: Text('T-shirts')),
-                DropdownMenuItem(value: 'Hoodies', child: Text('Hoodies')),
-                DropdownMenuItem(value: 'Jackets', child: Text('Jackets')),
-                DropdownMenuItem(value: 'Pants', child: Text('Pants')),
-                DropdownMenuItem(value: 'Shoes', child: Text('Shoes')),
-              ],
-              onChanged: (String? newValue) {
-                if (newValue != null) {
-                  setState(() {
-                    selectedCategory = newValue;
-                  });
-                }
-              },
+            const SizedBox(height: 24),
+            Expanded(
+              child: GridView.builder(
+                itemCount: categoryItems.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: AppDimensions.nColumns,
+                  crossAxisSpacing: AppDimensions.columnsSpacing,
+                  mainAxisSpacing: AppDimensions.lineSpacing,
+                  childAspectRatio: AppDimensions.shape,
+                ),
+                itemBuilder: (context, index) {
+                  final item = categoryItems[index];
+                  return CategoryTile(
+                    item: item,
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => ShopCategoryDialog(
+                          category: item.category,
+                          label: item.label,
+                        ),
+                      );
+                    },
+                  );
+                },
+              ),
+            ),
+            const SizedBox(height: 16),
+            FilledButton.tonal(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Close'),
             ),
           ],
         ),
@@ -52,3 +104,4 @@ class _ShopWindowDialogState extends State<ShopWindowDialog> {
     );
   }
 }
+
