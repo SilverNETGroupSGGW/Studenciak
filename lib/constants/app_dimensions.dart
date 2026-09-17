@@ -12,4 +12,8 @@ final class AppDimensions{
   //layout
   static const double shape = 1;
   static const int nColumns = 2;
+
+  //dialogs
+  static const double dialogWidth = 360;
+  static const double dialogHeightFactor = 0.8;
 }
