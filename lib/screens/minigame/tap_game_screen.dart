@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../controllers/pou_controller.dart';
 import '../../controllers/minigames/tap_game_controller.dart';
+import '../../widgets/money_widget.dart';
+import '../../widgets/experience_widget.dart';
 import 'dart:math';
 
 class TapGameScreen extends StatefulWidget {
@@ -112,6 +114,17 @@ class _TapGameScreenState extends State<TapGameScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
+
+                    // display money and experience rewards
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        MoneyWidget(money: gameController.moneyReward),
+                        const SizedBox(width: 16),
+                        ExperienceWidget(experience: gameController.experienceReward),
+                      ],
+                    ),
+
                     Text(
                       '${gameController.timeLeft}',
                       style: const TextStyle(fontSize: 30),
