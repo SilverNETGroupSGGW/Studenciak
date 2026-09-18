@@ -151,6 +151,8 @@ class PouController extends ChangeNotifier {
   Future<void> receiveGameRewards(int money, int experience) async {
     if (_pou == null) return;
 
+    applyTimeDecay();
+
     final (finalExperience, currentLevel) = handleExperienceGain(experience);
 
     final updatedPou = _pou!.copyWith(
