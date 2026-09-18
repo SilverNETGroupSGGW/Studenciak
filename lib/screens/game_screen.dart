@@ -18,7 +18,7 @@ class GameScreen extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'lib/assets/images/screens/placeholder.png',
+              'lib/assets/images/screens/games.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
