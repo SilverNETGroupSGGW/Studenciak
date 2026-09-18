@@ -1,5 +1,6 @@
 import 'package:pou_student/models/enums/room_type.dart';
 import 'package:pou_student/models/inventory_item.dart';
+import 'package:pou_student/models/all_items.dart';
 
 class Inventory {
 
@@ -40,15 +41,11 @@ class Inventory {
   }
 
   Inventory addItem(RoomType roomType, String itemId) {
-    if (!items.containsKey(roomType)) {
-      return this;
-    }
-
-    List<InventoryItem> updatedItems = [];
+    final updatedItems = <InventoryItem>[];
 
     bool itemFound = false;
 
-    for (InventoryItem inventoryItem in items[roomType]!) {
+    for (final inventoryItem in items[roomType] ?? []) {
       if (inventoryItem.item.id == itemId) {
         updatedItems.add(InventoryItem(
           item: inventoryItem.item,
@@ -61,10 +58,10 @@ class Inventory {
     }
 
     if (!itemFound) {
-      // If the item was not found, you might want to handle this case.
-      // For now, we will just return the original inventory.
-      // basically adding item from allitems
-      return this;
+      updatedItems.add(InventoryItem(
+        item: itemCatalog[itemId]!,
+        quantity: 1,
+      ));
     }
 
     return Inventory(
