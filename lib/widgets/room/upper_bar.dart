@@ -47,7 +47,7 @@ class UpperBar extends StatelessWidget {
                   // Money - maksymalnie z lewej
                   Align(
                     alignment: Alignment.centerLeft,
-                    child: MoneyWidget(pou: pou),
+                    child: MoneyWidget(money: pou.money),
                   ),
 
                   // Staty
