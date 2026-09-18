@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
 import '../models/enums/room_type.dart';
 import '../models/game_item.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
 
-class ShopController extends ChangeNotifier {
+class ShopController {
   final PouController pouController;
   final InventoryController inventoryController;
 
