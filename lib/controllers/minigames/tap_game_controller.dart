@@ -100,7 +100,8 @@ class TapGameController extends ChangeNotifier {
 
   void _handleSuccess() {
     timeLeft += _random.nextInt(3) + 1; 
-    moneyReward += _random.nextInt(10) + 1; 
+    moneyReward += _random.nextInt(5) + 1; 
+    experienceReward += _random.nextInt(5) + 1;
     successfulRounds++;
 
     _generateGrid();
