@@ -1,12 +1,11 @@
 import 'package:flutter/material.dart';
-import '../models/pou.dart';
 
 class MoneyWidget extends StatelessWidget {
-  final Pou pou;
+  final int money;
 
   const MoneyWidget({
     super.key, 
-    required this.pou
+    required this.money,
   });
 
   String moneyDisplayHandler(int value){
@@ -31,7 +30,7 @@ class MoneyWidget extends StatelessWidget {
         ),
         const SizedBox(width: 4),
         Text(
-          moneyDisplayHandler(pou.money),
+          moneyDisplayHandler(money),
           style: const TextStyle(
             fontSize: 18,
             fontWeight: FontWeight.bold,

@@ -78,18 +78,26 @@ class PouController extends ChangeNotifier {
     return layers;
   }
 
+  (int, int) handleExperienceGain(int experience) {
+    if (_pou == null) return (0, 0);
+
+    int currentLevel = _pou!.level;
+    int finalExperience = _pou!.experience + experience;
+
+    while (finalExperience >= experienceForLevel(currentLevel)) {
+      currentLevel++;
+    }
+
+    return (finalExperience, currentLevel);
+  }
+
   Future<void> useItem(InventoryItem inventoryItem) async {
     if (_pou == null) return;
 
     final item = inventoryItem.item;
     final effect = item.effect;
 
-    int currentLevel = _pou!.level;
-    int finalExperience = _pou!.experience + effect.experience;
-
-    while (finalExperience >= experienceForLevel(currentLevel)) {
-      currentLevel++;
-    }
+    final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
 
     final updatedPou = _pou!.copyWith(
       hp: (_pou!.hp + effect.hp).clamp(0, ModelConfig.maxHp),
@@ -138,6 +146,23 @@ class PouController extends ChangeNotifier {
       lastUpdated: now,
     );
 
+    await savePou(updatedPou);
+  }
+
+  Future<void> receiveGameRewards(int money, int experience) async {
+    if (_pou == null) return;
+
+    applyTimeDecay();
+
+    final (finalExperience, currentLevel) = handleExperienceGain(experience);
+
+    final updatedPou = _pou!.copyWith(
+      money: _pou!.money + money,
+      level: currentLevel,
+      experience: finalExperience,
+      lastUpdated: DateTime.now(),
+    );
+    
     await savePou(updatedPou);
   }
 

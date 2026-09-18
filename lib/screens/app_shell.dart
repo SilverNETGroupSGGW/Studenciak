@@ -7,6 +7,7 @@ import '../screens/kitchen_screen.dart';
 import '../screens/bedroom_screen.dart';
 import '../screens/bathroom_screen.dart';
 import '../screens/uni_screen.dart';
+import '../screens/game_screen.dart';
 import '../controllers/inventory_controller.dart';
 import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
@@ -78,8 +79,11 @@ class AppShell extends StatelessWidget {
         );
 
       case RoomType.laboratory:
-      case RoomType.games:
         return const SizedBox.shrink();
+      case RoomType.games:
+        return GameScreen(
+          pouController: pouController,
+        );
 
       case RoomType.university:
         return UniScreen(

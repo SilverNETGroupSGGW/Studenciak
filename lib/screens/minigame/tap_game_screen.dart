@@ -1,0 +1,156 @@
+import 'package:flutter/material.dart';
+import '../../controllers/pou_controller.dart';
+import '../../controllers/minigames/tap_game_controller.dart';
+import '../../widgets/money_widget.dart';
+import '../../widgets/experience_widget.dart';
+import 'dart:math';
+
+class TapGameScreen extends StatefulWidget {
+  final PouController pouController;
+
+  const TapGameScreen({super.key, required this.pouController});
+
+  @override
+  State<TapGameScreen> createState() => _TapGameScreenState();
+}
+
+class _TapGameScreenState extends State<TapGameScreen> {
+  late final TapGameController gameController;
+  final random = Random();
+  late Color firstColor = randomColor();
+  late Color secondColor = randomColor(excludeColor: firstColor);
+  var lastSuccessfulRound = 0;
+
+  @override
+  void initState() {
+    super.initState();
+
+    gameController = TapGameController();
+    gameController.startGame();
+    _randomizeColors();
+  }
+
+  @override
+  void dispose() {
+    gameController.dispose();
+    super.dispose();
+  }
+
+  Color randomColor({Color? excludeColor}) {
+    Color newColor;
+    do {
+      newColor = Color.fromARGB(
+        255,
+        random.nextInt(256),
+        random.nextInt(256),
+        random.nextInt(256),
+      );
+    } while (newColor == excludeColor);
+    return newColor;
+  }
+
+  void _randomizeColors() {
+    firstColor = randomColor();
+    secondColor = randomColor(excludeColor: firstColor);
+  }
+
+  Widget _buildGrid(Color firstColor, Color secondColor) {
+    const maxRows = 5;
+    const maxColumns = 5;
+    const tileSize = 50.0;
+
+    return SizedBox(
+      width: maxColumns * tileSize,
+      height: maxRows * tileSize,
+      child: Center(
+        child: SizedBox(
+          width: gameController.columns * tileSize,
+          height: gameController.rows * tileSize,
+          child: GridView.builder(
+            physics: const NeverScrollableScrollPhysics(),
+            gridDelegate: SliverGridDelegateWithFixedCrossAxisCount(
+              crossAxisCount: gameController.columns,
+              mainAxisExtent: tileSize,
+            ),
+            itemCount: gameController.rows * gameController.columns,
+            itemBuilder: (context, index) {
+              final row = index ~/ gameController.columns;
+              final column = index % gameController.columns;
+
+              final tile = gameController.grid[row][column];
+
+              return GestureDetector(
+                onTap: () {
+                  gameController.tapTile(row, column);
+                },
+                child: Container(
+                  margin: const EdgeInsets.all(2),
+                  color: tile == TileColor.first ? firstColor : secondColor,
+                ),
+              );
+            },
+          ),
+        ),
+      ),
+    );
+  }
+
+  @override
+  Widget build(BuildContext context) {
+    return ListenableBuilder(
+      listenable: gameController,
+      builder: (context, _) {
+        if (gameController.successfulRounds != lastSuccessfulRound) {
+          lastSuccessfulRound = gameController.successfulRounds;
+          _randomizeColors();
+        }
+
+        return Scaffold(
+          body: Stack(
+            fit: // fill game screen size
+                StackFit.expand,
+            children: [
+              SafeArea(
+                child: Column(
+                  mainAxisAlignment: MainAxisAlignment.center,
+                  children: [
+
+                    // display money and experience rewards
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        MoneyWidget(money: gameController.moneyReward),
+                        const SizedBox(width: 16),
+                        ExperienceWidget(experience: gameController.experienceReward),
+                      ],
+                    ),
+
+                    Text(
+                      '${gameController.timeLeft}',
+                      style: const TextStyle(fontSize: 30),
+                    ),
+
+                    const SizedBox(height: 16),
+                    _buildGrid(firstColor, secondColor),
+                    const SizedBox(height: 16),
+                    ElevatedButton(
+                      onPressed: () {
+                        gameController.stopGame();
+                        widget.pouController.receiveGameRewards(
+                          gameController.moneyReward,
+                          gameController.experienceReward,
+                        );
+                        Navigator.pop(context);
+                      },
+                      child: const Text('Quit'),
+                    ),
+                  ],
+                ),
+              ),
+            ],
+          ),
+        );
+      },
+    );
+  }
+}
