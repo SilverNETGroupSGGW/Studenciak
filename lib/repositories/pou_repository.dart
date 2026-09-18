@@ -1,6 +1,7 @@
 import 'package:sqflite/sqflite.dart';
 import '../database/database.dart';
 import '../models/pou.dart';
+import '../config/model_config.dart';
 
 class PouRepository {
   final AppDatabase database;
@@ -73,15 +74,14 @@ class PouRepository {
     Pou newPou = Pou(
       id: 1,
       name: 'Student Pou',
-      money: 0,
-      energy: 100,
-      hp: 100,
-      hunger: 100,
-      happiness: 100,
-      weight:
-          100, // 100 meanig default,  >150 means overweight, < 50 means underweight
-      cleanliness: 70,
-      education: 50,
+      money: DefaultModelConfig.money,
+      energy: DefaultModelConfig.energy,
+      hp: DefaultModelConfig.hp,
+      hunger: DefaultModelConfig.hunger,
+      happiness: DefaultModelConfig.happiness,
+      weight: DefaultModelConfig.weight,
+      cleanliness: DefaultModelConfig.cleanliness,
+      education: DefaultModelConfig.education,
       level: 1,
       experience: 0,
       isSleeping: false,
@@ -99,14 +99,14 @@ class PouRepository {
     Pou testPou = Pou(
       id: 1,
       name: 'Test Pou',
-      money: 1000,
-      energy: 80,
-      hp: 90,
-      hunger: 70,
-      happiness: 85,
-      weight: 100,
-      cleanliness: 60,
-      education: 50,
+      money: TestModelConfig.money,
+      energy: TestModelConfig.energy,
+      hp: TestModelConfig.hp,
+      hunger: TestModelConfig.hunger,
+      happiness: TestModelConfig.happiness,
+      weight: TestModelConfig.weight,
+      cleanliness: TestModelConfig.cleanliness,
+      education: TestModelConfig.education,
       level: 1,
       experience: 0,
       isSleeping: false,
