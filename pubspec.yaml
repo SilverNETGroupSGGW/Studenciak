@@ -70,6 +70,7 @@ flutter:
     - lib/assets/icons/room/
     - lib/assets/images/screens/
     - lib/assets/images/student/
+    - lib/assets/icons/clothes_icons/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
