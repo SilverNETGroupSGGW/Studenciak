@@ -11,6 +11,7 @@ import 'package:pou_student/screens/app_shell.dart';
 import 'mocks/item_repository_mock.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
 import 'package:pou_student/widgets/status/status_bar.dart';
+import 'package:pou_student/widgets/room/upper_bar.dart';
 
 import 'package:pou_student/models/inventory/initial_inventory.dart';
 import 'package:pou_student/controllers/room_controller.dart';
@@ -67,7 +68,7 @@ void main() {
     );
   });
 
-  testWidgets('More button opens a dialog with an empty container', (
+  testWidgets('Tapping UpperBar opens StatusScreen dialog', (
     tester,
   ) async {
     final pouRepository = MockPouRepository();
@@ -96,18 +97,18 @@ void main() {
 
     await tester.pumpWidget(
       MaterialApp(
-        home: Scaffold(body: FeatureBar(pouController: pouController)),
+        home: Scaffold(body: UpperBar(pouController: pouController)),
       ),
     );
 
-    await tester.tap(find.text('More'));
+    await tester.tap(find.byType(UpperBar));
     await tester.pumpAndSettle();
 
     expect(find.byType(Dialog), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(Dialog),
-        matching: find.byType(Container),
+        matching: find.text('Student Status'),
       ),
       findsOneWidget,
     );
