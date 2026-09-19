@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../models/clothes_item.dart';
-import '../models/category_tile.dart';
+import 'category_tile.dart';
 
 class ClothesListWidget extends StatelessWidget{
   final ValueChanged<ClothesCategory> onCategorySelected;

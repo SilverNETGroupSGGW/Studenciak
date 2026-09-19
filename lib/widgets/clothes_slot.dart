@@ -1,7 +1,5 @@
 import 'package:flutter/material.dart';
 
-import 'package:flutter/material.dart';
-
 class ClothesSlot extends StatelessWidget {
   const ClothesSlot({
     super.key,
