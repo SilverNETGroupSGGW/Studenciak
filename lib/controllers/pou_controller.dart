@@ -133,6 +133,8 @@ class PouController extends ChangeNotifier {
   Future<void> consumeItem(ConsumableItem item) async {
     if (_pou == null) return;
 
+    await applyTimeDecay();
+
     final effect = item.effect;
 
     final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
@@ -206,7 +208,7 @@ class PouController extends ChangeNotifier {
   Future<void> receiveGameRewards(int money, int experience) async {
     if (_pou == null) return;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final (finalExperience, currentLevel) = handleExperienceGain(experience);
 
@@ -225,7 +227,7 @@ class PouController extends ChangeNotifier {
 
     sleeps ??= !_pou!.isSleeping;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isSleeping: sleeps,
@@ -240,7 +242,7 @@ class PouController extends ChangeNotifier {
 
     shower ??= !_pou!.isTakingShower;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isTakingShower: shower,
@@ -255,7 +257,7 @@ class PouController extends ChangeNotifier {
 
     learn ??= !_pou!.isLearning;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isLearning: learn,
