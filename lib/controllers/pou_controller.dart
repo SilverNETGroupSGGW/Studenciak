@@ -169,7 +169,7 @@ class PouController extends ChangeNotifier {
           : (_pou!.education - minutes).clamp(0,ModelConfig.maxEducation),
 
       stress: () {
-        final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > 60;
+        final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
         final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
         final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
         final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);

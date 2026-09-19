@@ -23,6 +23,7 @@ class ModelConfig {
   static const int layerHappinessThreshold = 40;
   static const int layerStressThreshold = 70;
   static const int layerBeerDrunkThreshold = 60;
+  static const int relaxHappinessThreshold = 60;
 }
 
 class DefaultModelConfig {
