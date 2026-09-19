@@ -1,4 +1,4 @@
-import 'package:pou_student/models/game_item.dart';
+import 'package:pou_student/models/item/game_item.dart';
 import 'item_effect.dart';
 
 class ConsumableItem extends GameItem{
