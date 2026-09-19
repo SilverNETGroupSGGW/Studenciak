@@ -1,5 +1,5 @@
 import 'package:pou_student/models/enums/room_type.dart';
-import 'package:pou_student/models/inventory_item.dart';
+import 'package:pou_student/models/inventory/inventory_item.dart';
 import 'package:pou_student/models/all_items.dart';
 
 class Inventory {
