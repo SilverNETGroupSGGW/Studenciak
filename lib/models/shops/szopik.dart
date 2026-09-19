@@ -1,5 +1,5 @@
-import '../shop.dart';
-import '../items/apple.dart';
+import 'shop.dart';
+import '../item/consumable/apple.dart';
 
 final Shop szopikShop = Shop(
   id: 'szopik',

@@ -1,4 +1,4 @@
-import 'game_item.dart';
+import '../item/game_item.dart';
 
 class InventoryItem {
   final GameItem item;

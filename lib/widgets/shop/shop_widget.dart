@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import '../../controllers/shop_controller.dart';
 import 'shop_item_tile.dart';
-import '../../models/game_item.dart';
+import '../../models/item/game_item.dart';
 import '../../models/enums/room_type.dart';
 
 class ShopWidget extends StatelessWidget {

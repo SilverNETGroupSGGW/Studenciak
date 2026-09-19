@@ -1,8 +1,8 @@
-import '../shop.dart';
-import '../items/burger.dart';
-import '../items/monster_zielony.dart';
-import '../items/zwykly_energol.dart';
-import '../items/zabka_box.dart';
+import 'shop.dart';
+import '../item/consumable/burger.dart';
+import '../item/consumable/monster_zielony.dart';
+import '../item/consumable/zwykly_energol.dart';
+import '../item/consumable/zabka_box.dart';
 
 final Shop zabkaShop = Shop(
   id: 'zabka',
