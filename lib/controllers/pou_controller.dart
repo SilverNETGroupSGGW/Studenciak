@@ -17,7 +17,16 @@ class PouController extends ChangeNotifier {
 
   Pou? get pou => _pou;
 
+  bool hasBubbles = false;
+
   PouController(this.repository, {this.inventoryController});
+
+  void setBubblesState(bool state) {
+    if (hasBubbles != state) {
+      hasBubbles = state;
+      notifyListeners();
+    }
+  }
 
   Future<void> loadPou() async {
     _pou = await repository.getOrCreatePou();
@@ -178,7 +187,7 @@ class PouController extends ChangeNotifier {
           : (_pou!.energy - minutes).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + minutes).clamp(0, ModelConfig.maxCleanliness)
+          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
           : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
 
       education: _pou!.isLearning
@@ -242,7 +251,11 @@ class PouController extends ChangeNotifier {
 
     shower ??= !_pou!.isTakingShower;
 
-    await applyTimeDecay();
+    if (!shower) {
+      hasBubbles = false;
+    }
+
+    applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isTakingShower: shower,
@@ -266,5 +279,4 @@ class PouController extends ChangeNotifier {
 
     await savePou(updatedPou);
   }
-  
 }
