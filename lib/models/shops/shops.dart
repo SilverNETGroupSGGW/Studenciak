@@ -1,4 +1,4 @@
-import '../shop.dart';
+import 'shop.dart';
 import 'zabka.dart';
 import 'szopik.dart';
 

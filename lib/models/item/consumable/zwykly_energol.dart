@@ -1,7 +1,7 @@
 import '../item_effect.dart';
-import '../game_item.dart';
+import '../consumable_item.dart';
 
-class ZwyklyEnergol extends GameItem {
+class ZwyklyEnergol extends ConsumableItem  {
   const ZwyklyEnergol()
       : super(
           id: 'zwykly_energol',

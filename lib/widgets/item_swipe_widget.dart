@@ -1,5 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/inventory_item.dart';
+import '../models/inventory/inventory_item.dart';
+import '../models/item/consumable_item.dart';
 
 class ItemSwipeWidget extends StatefulWidget {
   final List<InventoryItem> items;
@@ -51,6 +52,11 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
     }
 
     final inventoryItem = widget.items[currentIndex];
+    final consumableIitem = inventoryItem.item;
+
+    if (consumableIitem is! ConsumableItem) {
+      return const SizedBox();
+    }
 
     return  SizedBox(
       height: 80,
@@ -69,11 +75,11 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
 
             // oddzielnie dragable jako child, żeby nie było problemów z drag and drop
             // ITEM
-            Draggable<InventoryItem>(
-              data: inventoryItem,
+            Draggable<ConsumableItem>(
+              data: consumableIitem,
 
               feedback: Image.asset(
-                inventoryItem.item.imagePath,
+                consumableIitem.imagePath,
                 width: 60,
                 height: 60,
               ),
@@ -81,14 +87,14 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
               childWhenDragging: Opacity(
                 opacity: 0.3,
                 child: Image.asset(
-                  inventoryItem.item.imagePath,
+                  consumableIitem.imagePath,
                   width: 50,
                   height: 50,
                 ),
               ),
 
               child: Image.asset(
-                inventoryItem.item.imagePath,
+                consumableIitem.imagePath,
                 width: 50,
                 height: 50,
               ),

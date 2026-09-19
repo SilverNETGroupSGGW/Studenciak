@@ -1,5 +1,5 @@
 import '../models/enums/room_type.dart';
-import '../models/game_item.dart';
+import '../models/item/game_item.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
 

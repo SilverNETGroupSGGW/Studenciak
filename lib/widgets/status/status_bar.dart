@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:flutter_svg/flutter_svg.dart';
 import '../../controllers/pou_controller.dart';
-import 'feature_box.dart';
+import 'status_box.dart';
 import '../../config/model_config.dart';
 
 class FeatureBar extends StatelessWidget {

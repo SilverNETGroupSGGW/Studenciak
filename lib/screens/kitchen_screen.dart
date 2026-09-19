@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/inventory_item.dart';
+import 'package:pou_student/models/item/consumable_item.dart';
 
 import '../widgets/item_swipe_widget.dart';
 import '../widgets/room/room_bottom_bar.dart';
@@ -45,15 +45,15 @@ class KitchenScreen extends StatelessWidget {
         
         Expanded(
           child: Center(
-            child: DragTarget<InventoryItem>(
+            child: DragTarget<ConsumableItem>(
               onAcceptWithDetails: (details) {
-                final inventoryItem = details.data;
+                final consumableItem = details.data;
 
-                pouController.useItem(inventoryItem);
+                pouController.consumeItem(consumableItem);
 
                 inventoryController.removeItem(
                   roomType,
-                  inventoryItem.item,
+                  consumableItem,
                 );
               },
 
