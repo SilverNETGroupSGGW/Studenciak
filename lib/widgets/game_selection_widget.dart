@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
 import '../screens/minigame/tap_game_screen.dart';
+import '../screens/minigame/typing_game_screen.dart';
 
 class GameSelectionWidget extends StatelessWidget {
 
@@ -51,24 +52,19 @@ class GameSelectionWidget extends StatelessWidget {
                   ),
 
                   ListTile(
-                    leading: const Icon(Icons.grid_3x3),
-                    title: const Text('Sudoku'),
+                    leading: const Icon(Icons.text_fields),
+                    title: const Text('Typing Game'),
                     onTap: () {
                       Navigator.pop(context);
-
                       // później:
-                      // Navigator.push(... SudokuScreen(...))
-                    },
-                  ),
-
-                  ListTile(
-                    leading: const Icon(Icons.circle),
-                    title: const Text('Connect'),
-                    onTap: () {
-                      Navigator.pop(context);
-
-                      // później:
-                      // Navigator.push(... ConnectScreen(...))
+                      Navigator.push(
+                        context,
+                        MaterialPageRoute(
+                          builder: (_) => TypingGameScreen(
+                            pouController: pouController,
+                          ),
+                        ),
+                      );
                     },
                   ),
                 ],
