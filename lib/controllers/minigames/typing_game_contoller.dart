@@ -74,7 +74,6 @@ class TypingGameController extends ChangeNotifier {
     timeLeft--;
 
     if (timeLeft <= 0) {
-      //timeLeft = 0;
       _finishGame();
       return;
     }
@@ -102,7 +101,7 @@ class TypingGameController extends ChangeNotifier {
     experienceReward = 0;
 
     if (success) {
-      final timeFactor = max(0, (_maxTime - timeLeft) / _maxTime);
+      final timeFactor = max(0, (timeLeft) / _maxTime);
       final errorFactor = max(0, (_maxErrors - errors) / _maxErrors);
 
       moneyReward = (_baseCoins * timeFactor * errorFactor).round();
