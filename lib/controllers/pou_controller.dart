@@ -15,6 +15,8 @@ class PouController extends ChangeNotifier {
 
   Pou? get pou => _pou;
 
+  bool hasBubbles = false;
+
   PouController(this.repository, {this.inventoryController});
 
   Future<void> loadPou() async {
@@ -34,6 +36,13 @@ class PouController extends ChangeNotifier {
   Future<void> loadTestPou() async {
     _pou = await repository.returnTestPou();
     notifyListeners();
+  }
+
+  void setBubblesState(bool state) {
+    if (hasBubbles != state) {
+      hasBubbles = state;
+      notifyListeners();
+    }
   }
 
   List<Widget> getStudentLayers() {
@@ -126,7 +135,7 @@ class PouController extends ChangeNotifier {
           : (_pou!.energy - minutes).clamp(0, 100),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + minutes).clamp(0, 100)
+          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, 100)
           : (_pou!.cleanliness - minutes).clamp(0, 100),
 
       education: _pou!.isLearning
@@ -159,6 +168,10 @@ class PouController extends ChangeNotifier {
     if (_pou == null) return;
 
     shower ??= !_pou!.isTakingShower;
+
+    if (!shower) {
+      hasBubbles = false;
+    }
 
     applyTimeDecay();
 

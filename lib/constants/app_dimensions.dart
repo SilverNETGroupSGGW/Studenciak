@@ -16,4 +16,6 @@ final class AppDimensions{
   //dialogs
   static const double dialogWidth = 360;
   static const double dialogHeightFactor = 0.8;
+
+  static const double iconsPadding = 8.0;
 }
