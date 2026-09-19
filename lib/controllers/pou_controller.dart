@@ -6,7 +6,6 @@ import '../repositories/pou_repository.dart';
 import '../models/inventory_item.dart';
 import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
-import '../config/model_config.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -15,6 +14,8 @@ class PouController extends ChangeNotifier {
   Pou? _pou;
 
   Pou? get pou => _pou;
+
+  bool hasBubbles = false;
 
   PouController(this.repository, {this.inventoryController});
 
@@ -35,6 +36,13 @@ class PouController extends ChangeNotifier {
   Future<void> loadTestPou() async {
     _pou = await repository.returnTestPou();
     notifyListeners();
+  }
+
+  void setBubblesState(bool state) {
+    if (hasBubbles != state) {
+      hasBubbles = state;
+      notifyListeners();
+    }
   }
 
   List<Widget> getStudentLayers() {
@@ -78,33 +86,25 @@ class PouController extends ChangeNotifier {
     return layers;
   }
 
-  (int, int) handleExperienceGain(int experience) {
-    if (_pou == null) return (0, 0);
-
-    int currentLevel = _pou!.level;
-    int finalExperience = _pou!.experience + experience;
-
-    while (finalExperience >= experienceForLevel(currentLevel)) {
-      currentLevel++;
-    }
-
-    return (finalExperience, currentLevel);
-  }
-
   Future<void> useItem(InventoryItem inventoryItem) async {
     if (_pou == null) return;
 
     final item = inventoryItem.item;
     final effect = item.effect;
 
-    final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
+    int currentLevel = _pou!.level;
+    int finalExperience = _pou!.experience + effect.experience;
+
+    while (finalExperience >= experienceForLevel(currentLevel)) {
+      currentLevel++;
+    }
 
     final updatedPou = _pou!.copyWith(
-      hp: (_pou!.hp + effect.hp).clamp(0, ModelConfig.maxHp),
-      hunger: (_pou!.hunger + effect.hunger).clamp(0, ModelConfig.maxHunger),
-      energy: (_pou!.energy + effect.energy).clamp(0, ModelConfig.maxEnergy),
-      happiness: (_pou!.happiness + effect.happiness).clamp(0, ModelConfig.maxHappiness),
-      weight: (_pou!.weight + effect.weight).clamp(0, ModelConfig.maxWeight),
+      hp: (_pou!.hp + effect.hp).clamp(0, 100),
+      hunger: (_pou!.hunger + effect.hunger).clamp(0, 100),
+      energy: (_pou!.energy + effect.energy).clamp(0, 100),
+      happiness: (_pou!.happiness + effect.happiness).clamp(0, 100),
+      weight: (_pou!.weight + effect.weight).clamp(0, 200),
 
       experience: finalExperience,
       level: currentLevel,
@@ -127,42 +127,25 @@ class PouController extends ChangeNotifier {
     if (minutes <= 0) return;
 
     final updatedPou = _pou!.copyWith(
-      hunger: (_pou!.hunger - minutes).clamp(0, ModelConfig.maxHunger),
-      happiness: (_pou!.happiness - minutes).clamp(0, ModelConfig.maxHappiness),
+      hunger: (_pou!.hunger - minutes).clamp(0, 100),
+      happiness: (_pou!.happiness - minutes).clamp(0, 100),
 
       energy: _pou!.isSleeping
-          ? (_pou!.energy + minutes).clamp(0, ModelConfig.maxEnergy)
-          : (_pou!.energy - minutes).clamp(0, ModelConfig.maxEnergy),
+          ? (_pou!.energy + minutes).clamp(0, 100)
+          : (_pou!.energy - minutes).clamp(0, 100),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + minutes).clamp(0, ModelConfig.maxCleanliness)
-          : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
+          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, 100)
+          : (_pou!.cleanliness - minutes).clamp(0, 100),
 
       education: _pou!.isLearning
-          ? (_pou!.education + minutes).clamp(0, ModelConfig.maxEducation)
-          : (_pou!.education - minutes).clamp(0,ModelConfig.maxEducation),
+          ? (_pou!.education + minutes).clamp(0,100)
+          : (_pou!.education - minutes).clamp(0,100),
 
-      isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
+      isSleeping: _pou!.energy >= 100 ? false : _pou!.isSleeping,
       lastUpdated: now,
     );
 
-    await savePou(updatedPou);
-  }
-
-  Future<void> receiveGameRewards(int money, int experience) async {
-    if (_pou == null) return;
-
-    applyTimeDecay();
-
-    final (finalExperience, currentLevel) = handleExperienceGain(experience);
-
-    final updatedPou = _pou!.copyWith(
-      money: _pou!.money + money,
-      level: currentLevel,
-      experience: finalExperience,
-      lastUpdated: DateTime.now(),
-    );
-    
     await savePou(updatedPou);
   }
 
@@ -185,6 +168,10 @@ class PouController extends ChangeNotifier {
     if (_pou == null) return;
 
     shower ??= !_pou!.isTakingShower;
+
+    if (!shower) {
+      hasBubbles = false;
+    }
 
     applyTimeDecay();
 
