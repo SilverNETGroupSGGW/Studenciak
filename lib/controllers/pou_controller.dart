@@ -1,5 +1,5 @@
 import 'package:flutter/cupertino.dart';
-import 'package:pou_student/models/consumable_item.dart';
+import 'package:pou_student/models/item/consumable_item.dart';
 import 'dart:math';
 
 import '../models/pou.dart';

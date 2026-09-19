@@ -1,8 +1,8 @@
-import 'items/burger.dart';
-import 'items/apple.dart';
-import 'items/monster_zielony.dart';
-import 'items/zwykly_energol.dart';
-import 'items/zabka_box.dart';
+import 'item/consumable/burger.dart';
+import 'item/consumable/apple.dart';
+import 'item/consumable/monster_zielony.dart';
+import 'item/consumable/zwykly_energol.dart';
+import 'item/consumable/zabka_box.dart';
 
 final foodItems = [
   const Burger(),

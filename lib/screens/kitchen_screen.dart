@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/consumable_item.dart';
+import 'package:pou_student/models/item/consumable_item.dart';
 
 import '../widgets/item_swipe_widget.dart';
 import '../widgets/room/room_bottom_bar.dart';

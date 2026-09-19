@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../models/inventory_item.dart';
-import '../models/consumable_item.dart';
+import '../models/inventory/inventory_item.dart';
+import '../models/item/consumable_item.dart';
 
 class ItemSwipeWidget extends StatefulWidget {
   final List<InventoryItem> items;
