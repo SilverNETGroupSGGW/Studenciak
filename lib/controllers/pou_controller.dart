@@ -95,21 +95,21 @@ class PouController extends ChangeNotifier {
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
       // TODO: Dodać grafikę nakofeinowanego studenta
       layers.add(
-          Image.asset('lib/assets/icons/placeholder.png')
+          Image.asset('lib/assets/images/student/student_caffeinated.png')
       );
     }
 
     if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
       // TODO: Dodać grafikę pijanego studenta
       layers.add(
-          Image.asset('lib/assets/icons/placeholder.png')
+          Image.asset('lib/assets/images/student/student_drunk.png')
       );
     }
 
     if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
       // TODO: Dodać grafikę za mało pijanego studenta
       layers.add(
-          Image.asset('lib/assets/icons/placeholder.png')
+          Image.asset('lib/assets/images/student/student_sober.png')
       );
     }
 
