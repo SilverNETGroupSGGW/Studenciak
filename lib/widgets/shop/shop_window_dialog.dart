@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
 import '../../models/clothes_item.dart';
-import '../../models/category_tile.dart';
+import '../category_tile.dart';
 import '../../constants/app_dimensions.dart';
 import 'shop_category_dialog.dart';
 
