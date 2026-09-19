@@ -33,6 +33,7 @@ class UpperBar extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.4),
           padding: const EdgeInsets.all(16),
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () {
               showDialog(
                 context: context,
