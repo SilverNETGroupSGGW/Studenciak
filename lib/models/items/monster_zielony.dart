@@ -1,7 +1,7 @@
 import '../item_effect.dart';
-import '../game_item.dart';
+import '../consumable_item.dart';
 
-class MonsterZielony extends GameItem {
+class MonsterZielony extends ConsumableItem  {
   const MonsterZielony()
       : super(
           id: 'monter_zielony',

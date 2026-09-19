@@ -1,7 +1,7 @@
 import '../item_effect.dart';
-import '../game_item.dart';
+import '../consumable_item.dart';
 
-class Apple extends GameItem {
+class Apple extends ConsumableItem {
   const Apple()
       : super(
           id: 'apple',

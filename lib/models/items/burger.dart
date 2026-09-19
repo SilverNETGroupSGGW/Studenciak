@@ -1,13 +1,14 @@
 import '../item_effect.dart';
-import '../game_item.dart';
+import '../consumable_item.dart';
 
-class Burger extends GameItem {
+class Burger extends ConsumableItem {
   const Burger()
       : super(
           id: 'burger',
           name: 'Burger',
           imagePath: 'lib/assets/icons/food/burger.png',
-          price: 20,
+          price: 20, 
+          levelRequirement: 1,
           effect: const ItemEffect(
             hunger: 30,
             energy: 10,
@@ -15,6 +16,5 @@ class Burger extends GameItem {
             weight: 5,
             experience: 7,
           ),
-          levelRequirement: 1,
         );
 }

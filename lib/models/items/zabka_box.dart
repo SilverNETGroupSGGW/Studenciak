@@ -1,7 +1,7 @@
 import '../item_effect.dart';
-import '../game_item.dart';
+import '../consumable_item.dart';
 
-class ZabkaBox extends GameItem {
+class ZabkaBox extends ConsumableItem  {
   const ZabkaBox()
       : super(
           id: 'zabka_box',
