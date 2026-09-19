@@ -1,9 +1,9 @@
 import 'package:flutter/cupertino.dart';
+import 'package:pou_student/models/consumable_item.dart';
 import 'dart:math';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
-import '../models/inventory_item.dart';
 import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
 import '../config/model_config.dart';
@@ -91,10 +91,9 @@ class PouController extends ChangeNotifier {
     return (finalExperience, currentLevel);
   }
 
-  Future<void> useItem(InventoryItem inventoryItem) async {
+  Future<void> consumeItem(ConsumableItem item) async {
     if (_pou == null) return;
 
-    final item = inventoryItem.item;
     final effect = item.effect;
 
     final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
