@@ -13,6 +13,7 @@ class ZwyklyEnergol extends ConsumableItem  {
             energy: 20,
             happiness: 5,
             weight: 10,
+            caffeine: 20,
             experience: 7,
           ),
           levelRequirement: 2,

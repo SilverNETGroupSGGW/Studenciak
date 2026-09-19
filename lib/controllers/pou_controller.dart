@@ -6,6 +6,7 @@ import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
 import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
+import 'package:pou_student/widgets/student/shake_widget.dart';
 import '../config/model_config.dart';
 
 class PouController extends ChangeNotifier {
@@ -56,35 +57,73 @@ class PouController extends ChangeNotifier {
       ),
     ];
 
-    if (_pou!.hp < 50) {
+    if (_pou!.hp < ModelConfig.layerHpThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_sick.png')
       );
     }
 
-    if (_pou!.hunger < 30) {
+    if (_pou!.hunger < ModelConfig.layerHungerThreshold) {
       layers.add(const HungerAnimation());
     }
 
-    if (_pou!.energy < 20) {
+    if (_pou!.energy < ModelConfig.layerEnergyThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_tired.png')
       );
     }
 
-    if (_pou!.cleanliness < 30) {
+    if (_pou!.cleanliness < ModelConfig.layerCleanlinessThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_dirty.png')
       );
     }
 
-    if (_pou!.happiness < 40) {
+    if (_pou!.happiness < ModelConfig.layerHappinessThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_sad.png')
       );
     }
 
-    return layers;
+    if (_pou!.stress > ModelConfig.layerStressThreshold) {
+      // TODO: Dodać dedykowaną grafikę zestresowanego studenta
+      layers.add(
+          Image.asset('lib/assets/icons/placeholder.png')
+      );
+    }
+
+    if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
+      // TODO: Dodać grafikę nakofeinowanego studenta
+      layers.add(
+          Image.asset('lib/assets/icons/placeholder.png')
+      );
+    }
+
+    if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
+      // TODO: Dodać grafikę pijanego studenta
+      layers.add(
+          Image.asset('lib/assets/icons/placeholder.png')
+      );
+    }
+
+    if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
+      // TODO: Dodać grafikę za mało pijanego studenta
+      layers.add(
+          Image.asset('lib/assets/icons/placeholder.png')
+      );
+    }
+
+    final bool isHighlyStressed = _pou!.stress > ModelConfig.layerStressThreshold;
+
+    return [
+      ShakeWidget(
+        isShaking: isHighlyStressed,
+        child: Stack(
+          alignment: Alignment.center,
+          children: layers,
+        ),
+      )
+    ];
   }
 
   (int, int) handleExperienceGain(int experience) {
@@ -103,6 +142,8 @@ class PouController extends ChangeNotifier {
   Future<void> consumeItem(ConsumableItem item) async {
     if (_pou == null) return;
 
+    await applyTimeDecay();
+
     final effect = item.effect;
 
     final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
@@ -113,6 +154,9 @@ class PouController extends ChangeNotifier {
       energy: (_pou!.energy + effect.energy).clamp(0, ModelConfig.maxEnergy),
       happiness: (_pou!.happiness + effect.happiness).clamp(0, ModelConfig.maxHappiness),
       weight: (_pou!.weight + effect.weight).clamp(0, ModelConfig.maxWeight),
+      stress: (_pou!.stress + effect.stress).clamp(0, ModelConfig.maxStress),
+      caffeine: (_pou!.caffeine + effect.caffeine).clamp(0, ModelConfig.maxCaffeine),
+      beer: (_pou!.beer + effect.beer).clamp(0, ModelConfig.maxBeer),
 
       experience: finalExperience,
       level: currentLevel,
@@ -150,6 +194,19 @@ class PouController extends ChangeNotifier {
           ? (_pou!.education + minutes).clamp(0, ModelConfig.maxEducation)
           : (_pou!.education - minutes).clamp(0,ModelConfig.maxEducation),
 
+      stress: () {
+        final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
+        final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
+        final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
+        final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
+        return isRelaxing
+            ? (_pou!.stress - minutes ~/ ModelConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
+            : (_pou!.stress + (minutes * stressMultiplier) ~/ ModelConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
+      }(),
+
+      caffeine: (_pou!.caffeine - minutes).clamp(0, ModelConfig.maxCaffeine),
+      beer: (_pou!.beer - minutes * ModelConfig.beerDecayMultiplier ~/ ModelConfig.beerDecayDivisor).clamp(0, ModelConfig.maxBeer),
+
       isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
     );
@@ -160,7 +217,7 @@ class PouController extends ChangeNotifier {
   Future<void> receiveGameRewards(int money, int experience) async {
     if (_pou == null) return;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final (finalExperience, currentLevel) = handleExperienceGain(experience);
 
@@ -179,7 +236,7 @@ class PouController extends ChangeNotifier {
 
     sleeps ??= !_pou!.isSleeping;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isSleeping: sleeps,
@@ -213,7 +270,7 @@ class PouController extends ChangeNotifier {
 
     learn ??= !_pou!.isLearning;
 
-    applyTimeDecay();
+    await applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isLearning: learn,

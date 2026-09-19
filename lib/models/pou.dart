@@ -9,6 +9,9 @@ class Pou {
   final int weight;
   final int cleanliness;
   final int education;
+  final int stress;
+  final int caffeine;
+  final int beer;
   final int level;
   final int experience;
 
@@ -29,6 +32,9 @@ class Pou {
     required this.weight,
     required this.cleanliness,
     required this.education,
+    required this.stress,
+    required this.caffeine,
+    required this.beer,
     required this.level,
     required this.experience,
 
@@ -50,6 +56,9 @@ class Pou {
     int? weight,
     int? cleanliness,
     int? education,
+    int? stress,
+    int? caffeine,
+    int? beer,
     int? level,
     int? experience,
 
@@ -70,6 +79,9 @@ class Pou {
       weight: weight ?? this.weight,
       cleanliness: cleanliness ?? this.cleanliness,
       education: education ?? this.education,
+      stress: stress ?? this.stress,
+      caffeine: caffeine ?? this.caffeine,
+      beer: beer ?? this.beer,
       level: level ?? this.level,
       experience: experience ?? this.experience,
       isSleeping: isSleeping ?? this.isSleeping,
