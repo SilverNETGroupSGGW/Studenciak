@@ -10,7 +10,7 @@ import 'mocks/pou_repository_mock.dart';
 import 'package:pou_student/screens/app_shell.dart';
 import 'mocks/item_repository_mock.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
-import 'package:pou_student/widgets/feature/feature_bar.dart';
+import 'package:pou_student/widgets/status/status_bar.dart';
 
 import 'package:pou_student/models/initial/initial_inventory.dart';
 import 'package:pou_student/controllers/room_controller.dart';
