@@ -1,7 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/pou_controller.dart';
-import '../../controllers/minigames/typing_game_contoller.dart';
+import '../../controllers/minigames/typing_game_controller.dart';
 import '../../widgets/money_widget.dart';
 import '../../widgets/experience_widget.dart';
 
