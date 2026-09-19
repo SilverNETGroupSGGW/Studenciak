@@ -1,10 +1,12 @@
+import 'dart:async';
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
+import 'package:pou_student/constants/app_dimensions.dart';
 
-class BathroomScreen extends StatelessWidget {
+class BathroomScreen extends StatefulWidget {
   final PouController pouController;
   final InventoryController inventoryController;
   final RoomType roomType = RoomType.bathroom;
@@ -16,11 +18,49 @@ class BathroomScreen extends StatelessWidget {
   });
 
   @override
+  State<BathroomScreen> createState() => _BathroomScreenState();
+}
+
+class _BathroomScreenState extends State<BathroomScreen> {
+  final List<BubbleData> _bubbles = [];
+
+  void _addBubble(Offset globalPosition) {
+    if (_bubbles.isNotEmpty) {
+      final lastBubblePos = _bubbles.last.position;
+      final distance = (lastBubblePos - globalPosition).distance;
+      if (distance < 25) return;
+    }
+
+    final newBubble = BubbleData(
+      id: DateTime.now().microsecondsSinceEpoch.toString(),
+      position: Offset(globalPosition.dx + 15, globalPosition.dy + 15),
+    );
+
+    setState(() {
+      _bubbles.add(newBubble);
+      if (_bubbles.length == 1) {
+        widget.pouController.setBubblesState(true);
+      }
+    });
+
+    Timer(const Duration(seconds: 10), () {
+      if (mounted) {
+        setState(() {
+          _bubbles.removeWhere((b) => b.id == newBubble.id);
+          if (_bubbles.isEmpty) {
+            widget.pouController.setBubblesState(false);
+          }
+        });
+      }
+    });
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: pouController,
+      listenable: widget.pouController,
       builder: (context, _) {
-        final isTakingShower = pouController.pou!.isTakingShower;
+        final isTakingShower = widget.pouController.pou!.isTakingShower;
 
         return Stack(
           fit: StackFit.expand,
@@ -33,12 +73,14 @@ class BathroomScreen extends StatelessWidget {
             ),
 
             if (isTakingShower)
-              IgnorePointer(
-                child: Image.asset(
-                  'lib/assets/images/student/placeholder.png',
-                  fit: BoxFit.cover,
-                  alignment: Alignment.center,
-                  filterQuality: FilterQuality.high,
+              Positioned.fill(
+                child: IgnorePointer(
+                  child: Image.asset(
+                    'lib/assets/images/student/student_bathtub.png',
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                    filterQuality: FilterQuality.high,
+                  ),
                 ),
               ),
 
@@ -48,12 +90,15 @@ class BathroomScreen extends StatelessWidget {
                   child: DragTarget<String>(
                     onAcceptWithDetails: (details) {
                       if (details.data == 'soap') {
-                        pouController.switchShowerState(null);
+                        widget.pouController.switchShowerState(false);
+                      }
+                    },
+                    onMove: (details) {
+                      if (details.data == 'soap' && !isTakingShower) {
+                        _addBubble(details.offset);
                       }
                     },
                     builder: (context, candidateData, rejectedData) {
-                      final isSoapHovered = candidateData.contains('soap');
-
                       return Center(
                         child: SizedBox(
                           width: 200,
@@ -62,17 +107,8 @@ class BathroomScreen extends StatelessWidget {
                             alignment: Alignment.center,
                             fit: StackFit.expand,
                             children: [
-                              ...pouController.getStudentLayers(),
-
-                              if (isTakingShower && !isSoapHovered)
-                                IgnorePointer(
-                                  child: Image.asset(
-                                      'lib/assets/images/student/placeholder.png',
-                                      fit: BoxFit.contain,
-                                      alignment: Alignment.center,
-                                      filterQuality: FilterQuality.high,
-                                  ),
-                                ),
+                              if (!isTakingShower)
+                                ...widget.pouController.getStudentLayers(),
                             ],
                           ),
                         ),
@@ -84,7 +120,7 @@ class BathroomScreen extends StatelessWidget {
                 RoomBottomBar(
                   left: IconButton(
                     onPressed: () {
-                      pouController.switchShowerState(null);
+                      widget.pouController.switchShowerState(null);
                     },
                     icon: Image.asset(
                       'lib/assets/icons/room/shower.png',
@@ -92,7 +128,8 @@ class BathroomScreen extends StatelessWidget {
                       height: 50,
                     ),
                   ),
-                  center: Draggable<String>(
+                  center: const SizedBox(),
+                  right: Draggable<String>(
                     data: 'soap',
                     feedback: Image.asset(
                       'lib/assets/icons/room/soap.png',
@@ -100,38 +137,57 @@ class BathroomScreen extends StatelessWidget {
                       height: 60,
                     ),
                     childWhenDragging: Opacity(
-                      opacity: 0.3,
+                      opacity: 0.0,
+                      child: Padding(
+                        padding: const EdgeInsets.all(AppDimensions.iconsPadding),
+                        child: Image.asset(
+                          'lib/assets/icons/room/soap.png',
+                          width: 50,
+                          height: 50,
+                        ),
+                      ),
+                    ),
+                    child: Padding(
+                      padding: const EdgeInsets.all(AppDimensions.iconsPadding),
                       child: Image.asset(
                         'lib/assets/icons/room/soap.png',
                         width: 50,
                         height: 50,
                       ),
                     ),
-                    child: IconButton(
-                      onPressed: () {
-                        pouController.switchShowerState(null);
-                      },
-                      icon: Image.asset(
-                        'lib/assets/icons/room/soap.png',
-                        width: 50,
-                        height: 50,
-                      ),
-                    ),
-                  ),
-                  right: IconButton(
-                    onPressed: () {},
-                    icon: Image.asset(
-                      'lib/assets/icons/room/shop.png',
-                      width: 50,
-                      height: 50,
-                    ),
                   ),
                 ),
               ],
             ),
+
+            if (!isTakingShower)
+              ..._bubbles.map((bubble) {
+                return Positioned(
+                  left: bubble.position.dx,
+                  top: bubble.position.dy,
+                  child: IgnorePointer(
+                    child: Image.asset(
+                      'lib/assets/images/student/bubble.png',
+                      width: 30,
+                      height: 30,
+                    ),
+                  ),
+                );
+              }),
           ],
         );
       },
     );
   }
+}
+
+//bubble class
+class BubbleData {
+  final String id;
+  final Offset position;
+
+  BubbleData({
+    required this.id,
+    required this.position,
+  });
 }
