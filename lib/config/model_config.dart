@@ -6,6 +6,12 @@ class ModelConfig {
   static const int maxWeight = 200;
   static const int maxCleanliness = 100;
   static const int maxEducation = 100;
+  static const int maxStress = 100;
+  static const int maxCaffeine = 100;
+  static const int maxBeer = 100;
+
+  static const int stressLowBeerThreshold = 20;
+  static const int stressHighCaffeineThreshold = 70;
 }
 
 class DefaultModelConfig {
@@ -17,6 +23,9 @@ class DefaultModelConfig {
   static const int weight = 100;
   static const int cleanliness = 50;
   static const int education = 0;
+  static const int stress = 20;
+  static const int caffeine = 0;
+  static const int beer = 0;
 }
 
 class TestModelConfig {
@@ -28,4 +37,7 @@ class TestModelConfig {
   static const int weight = 100;
   static const int cleanliness = 40;
   static const int education = 50;
+  static const int stress = 40;
+  static const int caffeine = 30;
+  static const int beer = 20;
 }

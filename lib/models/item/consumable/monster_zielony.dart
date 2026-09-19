@@ -13,6 +13,7 @@ class MonsterZielony extends ConsumableItem  {
             energy: 30,
             happiness: 5,
             weight: 10,
+            caffeine: 30,
             experience: 10,
           ),
           levelRequirement: 2,

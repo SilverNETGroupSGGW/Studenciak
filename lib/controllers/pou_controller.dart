@@ -75,6 +75,30 @@ class PouController extends ChangeNotifier {
       );
     }
 
+    if (_pou!.stress > 70) {
+      layers.add(
+          Image.asset('lib/assets/images/student/zestresowany_student_placeholder.png')
+      );
+    }
+
+    if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
+      layers.add(
+          Image.asset('lib/assets/images/student/nakofeinowany_student_placeholder.png')
+      );
+    }
+
+    if (_pou!.beer > 60) {
+      layers.add(
+          Image.asset('lib/assets/images/student/pijany_student_placeholder.png')
+      );
+    }
+
+    if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
+      layers.add(
+          Image.asset('lib/assets/images/student/niedopity_student_placeholder.png')
+      );
+    }
+
     return layers;
   }
 
@@ -104,6 +128,9 @@ class PouController extends ChangeNotifier {
       energy: (_pou!.energy + effect.energy).clamp(0, ModelConfig.maxEnergy),
       happiness: (_pou!.happiness + effect.happiness).clamp(0, ModelConfig.maxHappiness),
       weight: (_pou!.weight + effect.weight).clamp(0, ModelConfig.maxWeight),
+      stress: (_pou!.stress + effect.stress).clamp(0, ModelConfig.maxStress),
+      caffeine: (_pou!.caffeine + effect.caffeine).clamp(0, ModelConfig.maxCaffeine),
+      beer: (_pou!.beer + effect.beer).clamp(0, ModelConfig.maxBeer),
 
       experience: finalExperience,
       level: currentLevel,
@@ -140,6 +167,19 @@ class PouController extends ChangeNotifier {
       education: _pou!.isLearning
           ? (_pou!.education + minutes).clamp(0, ModelConfig.maxEducation)
           : (_pou!.education - minutes).clamp(0,ModelConfig.maxEducation),
+
+      stress: () {
+        final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > 60;
+        final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
+        final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
+        final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
+        return isRelaxing
+            ? (_pou!.stress - minutes ~/ 4).clamp(0, ModelConfig.maxStress)
+            : (_pou!.stress + (minutes * stressMultiplier) ~/ 4).clamp(0, ModelConfig.maxStress);
+      }(),
+
+      caffeine: (_pou!.caffeine - minutes).clamp(0, ModelConfig.maxCaffeine),
+      beer: (_pou!.beer - minutes * 2 ~/ 3).clamp(0, ModelConfig.maxBeer),
 
       isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
