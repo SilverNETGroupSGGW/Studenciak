@@ -6,7 +6,7 @@ class Beer extends ConsumableItem {
       : super(
           id: 'beer',
           name: 'PIWO',
-          imagePath: 'lib/assets/icons/beer_img_placeholder.png',
+          imagePath: 'lib/assets/icons/placeholder.png',
           price: 10,
           effect: const ItemEffect(
             beer: 30,

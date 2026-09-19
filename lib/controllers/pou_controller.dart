@@ -47,55 +47,55 @@ class PouController extends ChangeNotifier {
       ),
     ];
 
-    if (_pou!.hp < 50) {
+    if (_pou!.hp < ModelConfig.layerHpThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_sick.png')
       );
     }
 
-    if (_pou!.hunger < 30) {
+    if (_pou!.hunger < ModelConfig.layerHungerThreshold) {
       layers.add(const HungerAnimation());
     }
 
-    if (_pou!.energy < 20) {
+    if (_pou!.energy < ModelConfig.layerEnergyThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_tired.png')
       );
     }
 
-    if (_pou!.cleanliness < 30) {
+    if (_pou!.cleanliness < ModelConfig.layerCleanlinessThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_dirty.png')
       );
     }
 
-    if (_pou!.happiness < 40) {
+    if (_pou!.happiness < ModelConfig.layerHappinessThreshold) {
       layers.add(
           Image.asset('lib/assets/images/student/student_sad.png')
       );
     }
 
-    if (_pou!.stress > 70) {
+    if (_pou!.stress > ModelConfig.layerStressThreshold) {
       layers.add(
-          Image.asset('lib/assets/images/student/zestresowany_student_placeholder.png')
+          Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
       layers.add(
-          Image.asset('lib/assets/images/student/nakofeinowany_student_placeholder.png')
+          Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
-    if (_pou!.beer > 60) {
+    if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
       layers.add(
-          Image.asset('lib/assets/images/student/pijany_student_placeholder.png')
+          Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
     if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
       layers.add(
-          Image.asset('lib/assets/images/student/niedopity_student_placeholder.png')
+          Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
@@ -174,12 +174,12 @@ class PouController extends ChangeNotifier {
         final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
         final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
         return isRelaxing
-            ? (_pou!.stress - minutes ~/ 4).clamp(0, ModelConfig.maxStress)
-            : (_pou!.stress + (minutes * stressMultiplier) ~/ 4).clamp(0, ModelConfig.maxStress);
+            ? (_pou!.stress - minutes ~/ ModelConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
+            : (_pou!.stress + (minutes * stressMultiplier) ~/ ModelConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
       }(),
 
       caffeine: (_pou!.caffeine - minutes).clamp(0, ModelConfig.maxCaffeine),
-      beer: (_pou!.beer - minutes * 2 ~/ 3).clamp(0, ModelConfig.maxBeer),
+      beer: (_pou!.beer - minutes * ModelConfig.beerDecayMultiplier ~/ ModelConfig.beerDecayDivisor).clamp(0, ModelConfig.maxBeer),
 
       isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
