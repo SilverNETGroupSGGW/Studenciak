@@ -53,6 +53,15 @@ class FeatureBar extends StatelessWidget {
               height: 32,
             ),
           ),
+          TextButton(
+            onPressed: () {
+              showDialog(
+                context: context,
+                builder: (_) => Dialog(child: Container()),
+              );
+            },
+            child: const Text('More'),
+          ),
         ],
       );
   }

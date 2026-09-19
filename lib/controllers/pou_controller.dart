@@ -6,6 +6,7 @@ import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
 import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
+import 'package:pou_student/widgets/student/shake_widget.dart';
 import '../config/model_config.dart';
 
 class PouController extends ChangeNotifier {
@@ -76,30 +77,44 @@ class PouController extends ChangeNotifier {
     }
 
     if (_pou!.stress > ModelConfig.layerStressThreshold) {
+      // TODO: Dodać dedykowaną grafikę zestresowanego studenta
       layers.add(
           Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
+      // TODO: Dodać grafikę nakofeinowanego studenta
       layers.add(
           Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
     if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
+      // TODO: Dodać grafikę pijanego studenta
       layers.add(
           Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
     if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
+      // TODO: Dodać grafikę za mało pijanego studenta
       layers.add(
           Image.asset('lib/assets/icons/placeholder.png')
       );
     }
 
-    return layers;
+    final bool isHighlyStressed = _pou!.stress > ModelConfig.layerStressThreshold;
+
+    return [
+      ShakeWidget(
+        isShaking: isHighlyStressed,
+        child: Stack(
+          alignment: Alignment.center,
+          children: layers,
+        ),
+      )
+    ];
   }
 
   (int, int) handleExperienceGain(int experience) {
