@@ -190,9 +190,7 @@ class PouController extends ChangeNotifier {
           ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
           : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
 
-      education: _pou!.isLearning
-          ? (_pou!.education + minutes).clamp(0, ModelConfig.maxEducation)
-          : (_pou!.education - minutes).clamp(0,ModelConfig.maxEducation),
+      education: (_pou!.education - minutes).clamp(0, ModelConfig.maxEducation),
 
       stress: () {
         final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
@@ -214,7 +212,7 @@ class PouController extends ChangeNotifier {
     await savePou(updatedPou);
   }
 
-  Future<void> receiveGameRewards(int money, int experience) async {
+  Future<void> receiveGameRewards(int money, int experience, {int educationGain = 0}) async {
     if (_pou == null) return;
 
     await applyTimeDecay();
@@ -223,6 +221,7 @@ class PouController extends ChangeNotifier {
 
     final updatedPou = _pou!.copyWith(
       money: _pou!.money + money,
+      education: (_pou!.education + educationGain).clamp(0, ModelConfig.maxEducation),
       level: currentLevel,
       experience: finalExperience,
       lastUpdated: DateTime.now(),
@@ -259,21 +258,6 @@ class PouController extends ChangeNotifier {
 
     final updatedPou = _pou!.copyWith(
       isTakingShower: shower,
-      lastUpdated: DateTime.now(),
-    );
-
-    await savePou(updatedPou);
-  }
-
-  Future<void> switchLearnState(bool? learn) async {
-    if (_pou == null) return;
-
-    learn ??= !_pou!.isLearning;
-
-    await applyTimeDecay();
-
-    final updatedPou = _pou!.copyWith(
-      isLearning: learn,
       lastUpdated: DateTime.now(),
     );
 

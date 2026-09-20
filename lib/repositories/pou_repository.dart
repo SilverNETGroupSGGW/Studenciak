@@ -39,7 +39,6 @@ class PouRepository {
       experience: data['experience'] as int,
       isSleeping: (data['isSleeping'] as int) == 1,
       isTakingShower: (data['isTakingShower'] as int) == 1,
-      isLearning: (data['isLearning'] as int) == 1,
       lastUpdated: data['lastUpdated'] != null
           ? DateTime.fromMillisecondsSinceEpoch(data['lastUpdated'] as int)
           : DateTime.now(),
@@ -65,7 +64,6 @@ class PouRepository {
       'experience': pou.experience,
       'isSleeping': pou.isSleeping ? 1 : 0,
       'isTakingShower': pou.isTakingShower ? 1 : 0,
-      'isLearning': pou.isLearning ? 1 : 0,
       'lastUpdated': DateTime.now().millisecondsSinceEpoch,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
@@ -95,7 +93,6 @@ class PouRepository {
       experience: 0,
       isSleeping: false,
       isTakingShower: false,
-      isLearning: false,
       lastUpdated: DateTime.now(),
     );
 
@@ -123,7 +120,6 @@ class PouRepository {
       experience: 0,
       isSleeping: false,
       isTakingShower: false,
-      isLearning: false,
       lastUpdated: DateTime.now(),
     );
 
