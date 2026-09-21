@@ -15,5 +15,5 @@ final Shop zabkaShop = Shop(
     ZabkaBox(),
     Beer(),
   ],
-  iconPath: 'lib/assets/icons/placeholder.png',
+  iconPath: 'lib/assets/icons/zabka_logo.png',
 );

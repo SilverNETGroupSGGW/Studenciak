@@ -7,5 +7,5 @@ final Shop szopikShop = Shop(
   items: [
     Apple(),
   ],
-  iconPath: 'lib/assets/icons/placeholder.png',
+  iconPath: 'lib/assets/icons/biedronka_logo.png',
 );
