@@ -78,18 +78,20 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
     _ticker.start();
   }
 
-  void _gameOver() {
+  void _gameOver() async {
     _ticker.stop();
 
     if (_gameStartTime != null) {
       final int secondsSurvived = DateTime.now().difference(_gameStartTime!).inSeconds;
-      widget.pouController.receiveGameRewards(0, 0, educationGain: secondsSurvived);
+      await widget.pouController.receiveGameRewards(0, 0, educationGain: secondsSurvived);
     }
 
-    setState(() {
-      _isPlaying = false;
-      _isGameOver = true;
-    });
+    if (mounted) {
+      setState(() {
+        _isPlaying = false;
+        _isGameOver = true;
+      });
+    }
   }
 
   void _gameLoop(Duration elapsed) {
@@ -218,30 +220,58 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                           color: Colors.black87,
                           borderRadius: BorderRadius.circular(15),
                         ),
-                        child: Column(
-                          mainAxisSize: MainAxisSize.min,
-                          children: [
-                            Text(
-                              _isGameOver ? 'Koniec\nWynik: $_score' : 'Twój głaz spada, Syzyfie',
-                              textAlign: TextAlign.center,
-                              style: const TextStyle(color: Colors.white, fontSize: 24),
-                            ),
+                        child: Builder(
+                            builder: (context) {
+                              bool noEnergy = (widget.pouController.pou?.energy ?? 0) <= 0;
 
-                            if (!_isGameOver) ...[
-                              const SizedBox(height: 10),
-                              const Text(
-                                'Przesuń studenta palcem,\naby balansować głazem i nie dać mu spaść albo wypaść poza ekran',
-                                textAlign: TextAlign.center,
-                                style: TextStyle(color: Colors.white70, fontSize: 14),
-                              ),
-                            ],
+                              if (noEnergy) {
+                                return Column(
+                                  mainAxisSize: MainAxisSize.min,
+                                  children: [
+                                    const Text(
+                                      'Nie samą nauką człowiek żyje, student nie ma siły grać dalej',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(
+                                          color: Colors.redAccent,
+                                          fontSize: 24,
+                                          fontWeight: FontWeight.bold
+                                      ),
+                                    ),
+                                    const SizedBox(height: 20),
+                                    ElevatedButton(
+                                      onPressed: () => Navigator.pop(context),
+                                      child: const Text('Wróć'),
+                                    )
+                                  ],
+                                );
+                              }
 
-                            const SizedBox(height: 20),
-                            ElevatedButton(
-                              onPressed: _startGame,
-                              child: Text(_isGameOver ? 'Zacznij od nowa' : 'Start'),
-                            )
-                          ],
+                              return Column(
+                                mainAxisSize: MainAxisSize.min,
+                                children: [
+                                  Text(
+                                    _isGameOver ? 'Koniec\nWynik: $_score' : 'Twój głaz spada, Syzyfie',
+                                    textAlign: TextAlign.center,
+                                    style: const TextStyle(color: Colors.white, fontSize: 24),
+                                  ),
+
+                                  if (!_isGameOver) ...[
+                                    const SizedBox(height: 10),
+                                    const Text(
+                                      'Przesuń studenta palcem,\naby balansować głazem i nie dać mu spaść albo wypaść poza ekran',
+                                      textAlign: TextAlign.center,
+                                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                                    ),
+                                  ],
+
+                                  const SizedBox(height: 20),
+                                  ElevatedButton(
+                                    onPressed: _startGame,
+                                    child: Text(_isGameOver ? 'Zacznij od nowa' : 'Start'),
+                                  )
+                                ],
+                              );
+                            }
                         ),
                       ),
                     ),

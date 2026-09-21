@@ -219,14 +219,23 @@ class PouController extends ChangeNotifier {
 
     final (finalExperience, currentLevel) = handleExperienceGain(experience);
 
+    int totalEducation = _pou!.education + educationGain;
+    int excessEducation = 0;
+
+    if (totalEducation > ModelConfig.maxEducation) {
+      excessEducation = totalEducation - ModelConfig.maxEducation;
+    }
+
     final updatedPou = _pou!.copyWith(
       money: _pou!.money + money,
-      education: (_pou!.education + educationGain).clamp(0, ModelConfig.maxEducation),
+      education: totalEducation.clamp(0, ModelConfig.maxEducation),
+      energy: (_pou!.energy - excessEducation).clamp(0, ModelConfig.maxEnergy),
+
       level: currentLevel,
       experience: finalExperience,
       lastUpdated: DateTime.now(),
     );
-    
+
     await savePou(updatedPou);
   }
 
