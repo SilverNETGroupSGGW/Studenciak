@@ -56,6 +56,14 @@ class _BathroomScreenState extends State<BathroomScreen> {
   }
 
   @override
+  void dispose(){
+    if (widget.pouController.pou?.isTakingShower == true){
+      widget.pouController.switchShowerState(false);
+    }
+    super.dispose();
+  }
+
+  @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
       listenable: widget.pouController,

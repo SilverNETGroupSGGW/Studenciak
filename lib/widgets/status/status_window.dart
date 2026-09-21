@@ -44,7 +44,6 @@ class StatusScreen extends StatelessWidget {
 
             Text('Is sleeping: ${pou.isSleeping ? "Yes" : "No"}'),
             Text('Is taking shower: ${pou.isTakingShower ? "Yes" : "No"}'),
-            Text('Is learning: ${pou.isLearning ? "Yes" : "No"}'),
 
 
             const SizedBox(height: 20),

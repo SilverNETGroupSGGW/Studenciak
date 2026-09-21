@@ -78,8 +78,6 @@ class AppShell extends StatelessWidget {
           inventoryController: inventoryController,
         );
 
-      case RoomType.laboratory:
-        return const SizedBox.shrink();
       case RoomType.games:
         return GameScreen(
           pouController: pouController,
