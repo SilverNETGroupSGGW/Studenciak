@@ -8,6 +8,7 @@ import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
 import 'package:pou_student/widgets/student/shake_widget.dart';
 import '../config/model_config.dart';
+import 'package:pou_student/helpers/daily_task_generator.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -145,8 +146,15 @@ class PouController extends ChangeNotifier {
     await applyTimeDecay();
 
     final effect = item.effect;
-
     final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
+
+    int newTaskProgress = _pou!.taskProgress;
+    bool newTaskFailed = _pou!.taskFailed;
+
+    if (_pou!.taskType == 0 && effect.beer > 0) {
+      newTaskProgress += 1;
+      if (newTaskProgress > _pou!.taskTarget2) newTaskFailed = true;
+    }
 
     final updatedPou = _pou!.copyWith(
       hp: (_pou!.hp + effect.hp).clamp(0, ModelConfig.maxHp),
@@ -160,6 +168,8 @@ class PouController extends ChangeNotifier {
 
       experience: finalExperience,
       level: currentLevel,
+      taskProgress: newTaskProgress,
+      taskFailed: newTaskFailed,
     );
 
     await savePou(updatedPou);
@@ -176,7 +186,58 @@ class PouController extends ChangeNotifier {
     final elapsed = now.difference(_pou!.lastUpdated);
     final minutes = elapsed.inMinutes;
 
+    if (_pou!.taskDate != null && now.day != _pou!.taskDate!.day) {
+      bool passed = false;
+      if (!_pou!.taskFailed) {
+        if (_pou!.taskType == 0 && _pou!.taskThresholdReached) passed = true;
+        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) passed = true;
+        if (_pou!.taskType == 2 && _pou!.taskThresholdReached) passed = true;
+        if (_pou!.taskType == 3) passed = true;
+      }
+
+      int newStress = _pou!.stress;
+      int finalExp = _pou!.experience;
+      int currentLevel = _pou!.level;
+
+      if (passed) {
+        final res = handleExperienceGain(80);
+        finalExp = res.$1;
+        currentLevel = res.$2;
+        newStress = 0;
+      } else {
+        newStress = (newStress + 40).clamp(0, ModelConfig.maxStress);
+      }
+
+      _pou = _pou!.copyWith(
+        experience: finalExp,
+        level: currentLevel,
+        stress: newStress,
+        taskDate: null,
+        taskType: -1,
+        taskDescription: "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
+      );
+      await savePou(_pou!);
+    }
+
     if (minutes <= 0) return;
+
+    int newEducation = (_pou!.education - minutes).clamp(0, ModelConfig.maxEducation);
+    int newCleanliness = _pou!.isTakingShower
+        ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
+        : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness);
+
+    bool thresholdReached = _pou!.taskThresholdReached;
+    bool failed = _pou!.taskFailed;
+
+    if (!failed) {
+      if (_pou!.taskType == 0) {
+        if (!thresholdReached && newEducation >= _pou!.taskTarget1) thresholdReached = true;
+        if (thresholdReached && newEducation < _pou!.taskTarget1) failed = true;
+      } else if (_pou!.taskType == 2) {
+        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) thresholdReached = true;
+        if (thresholdReached && newCleanliness < _pou!.taskTarget1) failed = true;
+      }
+    }
 
     final updatedPou = _pou!.copyWith(
       hunger: (_pou!.hunger - minutes).clamp(0, ModelConfig.maxHunger),
@@ -207,6 +268,9 @@ class PouController extends ChangeNotifier {
 
       isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
+
+      taskThresholdReached: thresholdReached,
+      taskFailed: failed,
     );
 
     await savePou(updatedPou);
@@ -226,6 +290,11 @@ class PouController extends ChangeNotifier {
       excessEducation = totalEducation - ModelConfig.maxEducation;
     }
 
+    int newTaskProgress = _pou!.taskProgress;
+    if (_pou!.taskType == 1 && money > 0) {
+      newTaskProgress += money;
+    }
+
     final updatedPou = _pou!.copyWith(
       money: _pou!.money + money,
       education: totalEducation.clamp(0, ModelConfig.maxEducation),
@@ -234,6 +303,7 @@ class PouController extends ChangeNotifier {
       level: currentLevel,
       experience: finalExperience,
       lastUpdated: DateTime.now(),
+      taskProgress: newTaskProgress,
     );
 
     await savePou(updatedPou);
@@ -270,6 +340,28 @@ class PouController extends ChangeNotifier {
       lastUpdated: DateTime.now(),
     );
 
+    await savePou(updatedPou);
+  }
+
+  Future<void> assignNewDailyTask() async {
+    if (_pou == null || (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day)) return;
+
+    final taskData = DailyTaskGenerator.generateTask();
+    bool thresholdReached = false;
+
+    if (taskData.type == 0 && _pou!.education >= taskData.target1) thresholdReached = true;
+    if (taskData.type == 2 && _pou!.cleanliness >= taskData.target1) thresholdReached = true;
+
+    final updatedPou = _pou!.copyWith(
+      taskDate: DateTime.now(),
+      taskType: taskData.type,
+      taskTarget1: taskData.target1,
+      taskTarget2: taskData.target2,
+      taskDescription: taskData.description,
+      taskProgress: 0,
+      taskThresholdReached: thresholdReached,
+      taskFailed: false,
+    );
     await savePou(updatedPou);
   }
 }

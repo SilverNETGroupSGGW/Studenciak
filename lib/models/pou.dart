@@ -17,8 +17,16 @@ class Pou {
 
   final bool isSleeping;
   final bool isTakingShower;
-
   final DateTime lastUpdated;
+
+  final DateTime? taskDate;
+  final int taskType;
+  final int taskTarget1;
+  final int taskTarget2;
+  final int taskProgress;
+  final bool taskThresholdReached;
+  final bool taskFailed;
+  final String taskDescription;
 
   Pou({
     required this.id,
@@ -39,8 +47,16 @@ class Pou {
 
     this.isSleeping = false,
     this.isTakingShower = false,
-
     required this.lastUpdated,
+
+    this.taskDate,
+    this.taskType = -1,
+    this.taskTarget1 = 0,
+    this.taskTarget2 = 0,
+    this.taskProgress = 0,
+    this.taskThresholdReached = false,
+    this.taskFailed = false,
+    this.taskDescription = "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
   });
 
   Pou copyWith({
@@ -62,8 +78,16 @@ class Pou {
 
     bool? isSleeping,
     bool? isTakingShower,
-
     DateTime? lastUpdated,
+
+    DateTime? taskDate,
+    int? taskType,
+    int? taskTarget1,
+    int? taskTarget2,
+    int? taskProgress,
+    bool? taskThresholdReached,
+    bool? taskFailed,
+    String? taskDescription,
   }) {
     return Pou(
       id: id ?? this.id,
@@ -84,6 +108,14 @@ class Pou {
       isSleeping: isSleeping ?? this.isSleeping,
       isTakingShower: isTakingShower ?? this.isTakingShower,
       lastUpdated: lastUpdated ?? this.lastUpdated,
+      taskDate: taskDate ?? this.taskDate,
+      taskType: taskType ?? this.taskType,
+      taskTarget1: taskTarget1 ?? this.taskTarget1,
+      taskTarget2: taskTarget2 ?? this.taskTarget2,
+      taskProgress: taskProgress ?? this.taskProgress,
+      taskThresholdReached: taskThresholdReached ?? this.taskThresholdReached,
+      taskFailed: taskFailed ?? this.taskFailed,
+      taskDescription: taskDescription ?? this.taskDescription,
     );
   }
 
