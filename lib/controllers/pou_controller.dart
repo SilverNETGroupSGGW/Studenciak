@@ -346,6 +346,23 @@ class PouController extends ChangeNotifier {
   Future<void> assignNewDailyTask() async {
     if (_pou == null || (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day)) return;
 
+    final now = DateTime.now();
+
+    if (now.hour >= 16) {
+      final updatedPou = _pou!.copyWith(
+        taskDate: now,
+        taskType: -1,
+        taskTarget1: 0,
+        taskTarget2: 0,
+        taskDescription: "Jest już po 16:00, zadanie nie jest dostępne",
+        taskProgress: 0,
+        taskThresholdReached: false,
+        taskFailed: true,
+      );
+      await savePou(updatedPou);
+      return;
+    }
+
     final taskData = DailyTaskGenerator.generateTask();
     bool thresholdReached = false;
 
@@ -353,7 +370,7 @@ class PouController extends ChangeNotifier {
     if (taskData.type == 2 && _pou!.cleanliness >= taskData.target1) thresholdReached = true;
 
     final updatedPou = _pou!.copyWith(
-      taskDate: DateTime.now(),
+      taskDate: now,
       taskType: taskData.type,
       taskTarget1: taskData.target1,
       taskTarget2: taskData.target2,

@@ -4,7 +4,6 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
 import 'package:pou_student/controllers/minigames/learning_controller.dart';
-import 'package:pou_student/helpers/daily_task_generator.dart';
 
 class UniScreen extends StatelessWidget {
   final PouController pouController;
@@ -74,7 +73,7 @@ class UniScreen extends StatelessWidget {
                       String taskStatus = "";
 
                       if (pou.taskFailed) {
-                        taskStatus = "\n\nZadanie zakończone";
+                        taskStatus = "\n\nZadanie zakończone, poziom stresu wzrasta";
                       } else if (pou.taskThresholdReached || (pou.taskType == 1 && pou.taskProgress >= pou.taskTarget1) || pou.taskType == 3) {
                         taskStatus = "\n\nWymagania spełnione, utrzymaj je";
                       }
@@ -113,9 +112,9 @@ class UniScreen extends StatelessWidget {
                                       child: Container(
                                         padding: const EdgeInsets.all(20),
                                         decoration: BoxDecoration(
-                                          color: Colors.white.withOpacity(0.85),
+                                          color: Colors.white.withValues(alpha: 0.85),
                                           borderRadius: BorderRadius.circular(16),
-                                          border: Border.all(color: Colors.grey.withOpacity(0.5)),
+                                          border: Border.all(color: Colors.grey.withValues(alpha: 0.5)),
                                         ),
                                         child: Column(
                                           mainAxisSize: MainAxisSize.min,
