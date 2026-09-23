@@ -5,10 +5,7 @@ import '../models/item/consumable_item.dart';
 class ItemSwipeWidget extends StatefulWidget {
   final List<InventoryItem> items;
 
-  const ItemSwipeWidget({
-    super.key,
-    required this.items,
-  });
+  const ItemSwipeWidget({super.key, required this.items});
 
   @override
   State<ItemSwipeWidget> createState() => _ItemSwipeWidgetState();
@@ -26,8 +23,7 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
 
   void nextItem() {
     setState(() {
-      currentIndex =
-          (currentIndex + 1) % widget.items.length;
+      currentIndex = (currentIndex + 1) % widget.items.length;
     });
   }
 
@@ -58,19 +54,17 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
       return const SizedBox();
     }
 
-    return  SizedBox(
+    return SizedBox(
       height: 80,
       child: Center(
         child: Row(
-          mainAxisSize: MainAxisSize.min, // Row zajmuje tylko tyle miejsca, ile potrzeba
+          mainAxisSize:
+              MainAxisSize.min, // Row zajmuje tylko tyle miejsca, ile potrzeba
           children: [
             // LEWA STRZAŁKA
             IconButton(
               onPressed: previousItem,
-              icon: const Icon(
-                Icons.chevron_left,
-                size: 40,
-              ),
+              icon: const Icon(Icons.chevron_left, size: 40),
             ),
 
             // oddzielnie dragable jako child, żeby nie było problemów z drag and drop
@@ -102,23 +96,17 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
             // QUANTITY
             Text(
               "x${inventoryItem.quantity}",
-              style: const TextStyle(
-                fontSize: 18,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
 
             // PRAWA STRZAŁKA
             IconButton(
               onPressed: nextItem,
-              icon: const Icon(
-                Icons.chevron_right,
-                size: 40,
-              ),
+              icon: const Icon(Icons.chevron_right, size: 40),
             ),
           ],
         ),
       ),
-);
+    );
   }
 }

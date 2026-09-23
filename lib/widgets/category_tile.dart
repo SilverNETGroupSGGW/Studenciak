@@ -3,11 +3,7 @@ import '../models/clothes_item.dart';
 import '../constants/app_dimensions.dart';
 
 class CategoryTile extends StatelessWidget {
-  const CategoryTile({
-    super.key,
-    required this.item,
-    required this.onTap,
-  });
+  const CategoryTile({super.key, required this.item, required this.onTap});
 
   final ClothesItem item;
   final VoidCallback onTap;
@@ -18,10 +14,7 @@ class CategoryTile extends StatelessWidget {
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(28),
-        side: const BorderSide(
-          color: Colors.black,
-          width: 1.5,
-        ),
+        side: const BorderSide(color: Colors.black, width: 1.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

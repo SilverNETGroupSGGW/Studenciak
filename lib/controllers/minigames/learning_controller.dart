@@ -6,10 +6,7 @@ import 'package:pou_student/controllers/pou_controller.dart';
 class Learning extends StatefulWidget {
   final PouController pouController;
 
-  const Learning({
-    super.key,
-    required this.pouController
-  });
+  const Learning({super.key, required this.pouController});
 
   @override
   State<Learning> createState() => _LearningState();
@@ -17,7 +14,8 @@ class Learning extends StatefulWidget {
 
 DateTime? _gameStartTime;
 
-class _LearningState extends State<Learning> with SingleTickerProviderStateMixin {
+class _LearningState extends State<Learning>
+    with SingleTickerProviderStateMixin {
   late Ticker _ticker;
   bool _isPlaying = false;
   bool _isGameOver = false;
@@ -65,9 +63,13 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
       _rockX = _screenWidth / 2;
       _rockY = 100.0;
 
-      _playerX = random.nextDouble() * (_screenWidth - _playerRadius * 2) + _playerRadius;
+      _playerX =
+          random.nextDouble() * (_screenWidth - _playerRadius * 2) +
+          _playerRadius;
       double lowerHalf = _screenHeight / 2;
-      _playerY = lowerHalf + random.nextDouble() * (lowerHalf - _playerRadius * 2 - 20);
+      _playerY =
+          lowerHalf +
+          random.nextDouble() * (lowerHalf - _playerRadius * 2 - 20);
 
       _rockVelocityX = 0;
       _rockVelocityY = 0;
@@ -82,8 +84,14 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
     _ticker.stop();
 
     if (_gameStartTime != null) {
-      final int secondsSurvived = DateTime.now().difference(_gameStartTime!).inSeconds;
-      await widget.pouController.receiveGameRewards(0, 0, educationGain: secondsSurvived);
+      final int secondsSurvived = DateTime.now()
+          .difference(_gameStartTime!)
+          .inSeconds;
+      await widget.pouController.receiveGameRewards(
+        0,
+        0,
+        educationGain: secondsSurvived,
+      );
     }
 
     if (mounted) {
@@ -121,7 +129,8 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
 
       if (_rockY > _screenHeight) {
         _gameOver();
-      } else if (_rockX - _rockRadius < 0 || _rockX + _rockRadius > _screenWidth) {
+      } else if (_rockX - _rockRadius < 0 ||
+          _rockX + _rockRadius > _screenWidth) {
         _gameOver();
       } else {
         _score++;
@@ -152,8 +161,14 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                   setState(() {
                     _playerX += details.delta.dx;
                     _playerY += details.delta.dy;
-                    _playerX = _playerX.clamp(_playerRadius, _screenWidth - _playerRadius);
-                    _playerY = _playerY.clamp(_screenHeight / 2, _screenHeight - _playerRadius);
+                    _playerX = _playerX.clamp(
+                      _playerRadius,
+                      _screenWidth - _playerRadius,
+                    );
+                    _playerY = _playerY.clamp(
+                      _screenHeight / 2,
+                      _screenHeight - _playerRadius,
+                    );
                   });
                 }
               },
@@ -173,7 +188,7 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                       width: _rockRadius * 2,
                       height: _rockRadius * 2,
                       decoration: const BoxDecoration(
-                      shape: BoxShape.circle,
+                        shape: BoxShape.circle,
                         image: DecorationImage(
                           image: AssetImage('lib/assets/icons/rock.png'),
                           fit: BoxFit.cover,
@@ -183,16 +198,16 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                   ),
 
                   Positioned(
-                      left: _playerX - 30,
-                      top: _playerY - 30,
-                      child: SizedBox(
-                        width: 60,
-                        height: 60,
-                        child: Image.asset(
-                          'lib/assets/images/student/sisyphus.png',
-                          fit: BoxFit.contain,
-                        ),
+                    left: _playerX - 30,
+                    top: _playerY - 30,
+                    child: SizedBox(
+                      width: 60,
+                      height: 60,
+                      child: Image.asset(
+                        'lib/assets/images/student/sisyphus.png',
+                        fit: BoxFit.contain,
                       ),
+                    ),
                   ),
 
                   Positioned(
@@ -200,14 +215,22 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                     left: 20,
                     child: Text(
                       'Wynik: $_score',
-                      style: const TextStyle(color: Colors.white, fontSize: 24, fontWeight: FontWeight.bold),
+                      style: const TextStyle(
+                        color: Colors.white,
+                        fontSize: 24,
+                        fontWeight: FontWeight.bold,
+                      ),
                     ),
                   ),
                   Positioned(
                     top: 20,
                     right: 20,
                     child: IconButton(
-                      icon: const Icon(Icons.close, color: Colors.white, size: 32),
+                      icon: const Icon(
+                        Icons.close,
+                        color: Colors.white,
+                        size: 32,
+                      ),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
@@ -221,57 +244,68 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                           borderRadius: BorderRadius.circular(15),
                         ),
                         child: Builder(
-                            builder: (context) {
-                              bool noEnergy = (widget.pouController.pou?.energy ?? 0) <= 0;
+                          builder: (context) {
+                            bool noEnergy =
+                                (widget.pouController.pou?.energy ?? 0) <= 0;
 
-                              if (noEnergy) {
-                                return Column(
-                                  mainAxisSize: MainAxisSize.min,
-                                  children: [
-                                    const Text(
-                                      'Nie samą nauką człowiek żyje, student nie ma siły grać dalej',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(
-                                          color: Colors.redAccent,
-                                          fontSize: 24,
-                                          fontWeight: FontWeight.bold
-                                      ),
-                                    ),
-                                    const SizedBox(height: 20),
-                                    ElevatedButton(
-                                      onPressed: () => Navigator.pop(context),
-                                      child: const Text('Wróć'),
-                                    )
-                                  ],
-                                );
-                              }
-
+                            if (noEnergy) {
                               return Column(
                                 mainAxisSize: MainAxisSize.min,
                                 children: [
-                                  Text(
-                                    _isGameOver ? 'Koniec\nWynik: $_score' : 'Twój głaz spada, Syzyfie',
+                                  const Text(
+                                    'Nie samą nauką człowiek żyje, student nie ma siły grać dalej',
                                     textAlign: TextAlign.center,
-                                    style: const TextStyle(color: Colors.white, fontSize: 24),
-                                  ),
-
-                                  if (!_isGameOver) ...[
-                                    const SizedBox(height: 10),
-                                    const Text(
-                                      'Przesuń studenta palcem,\naby balansować głazem i nie dać mu spaść albo wypaść poza ekran',
-                                      textAlign: TextAlign.center,
-                                      style: TextStyle(color: Colors.white70, fontSize: 14),
+                                    style: TextStyle(
+                                      color: Colors.redAccent,
+                                      fontSize: 24,
+                                      fontWeight: FontWeight.bold,
                                     ),
-                                  ],
-
+                                  ),
                                   const SizedBox(height: 20),
                                   ElevatedButton(
-                                    onPressed: _startGame,
-                                    child: Text(_isGameOver ? 'Zacznij od nowa' : 'Start'),
-                                  )
+                                    onPressed: () => Navigator.pop(context),
+                                    child: const Text('Wróć'),
+                                  ),
                                 ],
                               );
                             }
+
+                            return Column(
+                              mainAxisSize: MainAxisSize.min,
+                              children: [
+                                Text(
+                                  _isGameOver
+                                      ? 'Koniec\nWynik: $_score'
+                                      : 'Twój głaz spada, Syzyfie',
+                                  textAlign: TextAlign.center,
+                                  style: const TextStyle(
+                                    color: Colors.white,
+                                    fontSize: 24,
+                                  ),
+                                ),
+
+                                if (!_isGameOver) ...[
+                                  const SizedBox(height: 10),
+                                  const Text(
+                                    'Przesuń studenta palcem,\naby balansować głazem i nie dać mu spaść albo wypaść poza ekran',
+                                    textAlign: TextAlign.center,
+                                    style: TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 14,
+                                    ),
+                                  ),
+                                ],
+
+                                const SizedBox(height: 20),
+                                ElevatedButton(
+                                  onPressed: _startGame,
+                                  child: Text(
+                                    _isGameOver ? 'Zacznij od nowa' : 'Start',
+                                  ),
+                                ),
+                              ],
+                            );
+                          },
                         ),
                       ),
                     ),

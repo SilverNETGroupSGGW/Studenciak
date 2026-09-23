@@ -8,8 +8,7 @@ class ShopWindowDialog extends StatefulWidget {
   const ShopWindowDialog({super.key});
 
   @override
-  State<ShopWindowDialog> createState() =>
-      _ShopWindowDialogState();
+  State<ShopWindowDialog> createState() => _ShopWindowDialogState();
 }
 
 class _ShopWindowDialogState extends State<ShopWindowDialog> {
@@ -49,12 +48,12 @@ class _ShopWindowDialogState extends State<ShopWindowDialog> {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(32),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       child: Container(
         width: AppDimensions.dialogWidth,
-        height: MediaQuery.sizeOf(context).height * AppDimensions.dialogHeightFactor,
+        height:
+            MediaQuery.sizeOf(context).height *
+            AppDimensions.dialogHeightFactor,
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
@@ -104,4 +103,3 @@ class _ShopWindowDialogState extends State<ShopWindowDialog> {
     );
   }
 }
-

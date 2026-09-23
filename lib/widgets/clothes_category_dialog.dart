@@ -4,10 +4,7 @@ import '../widgets/clothes_slot.dart';
 import '../constants/app_dimensions.dart';
 
 class ClothesCategoryDialog extends StatelessWidget {
-  const ClothesCategoryDialog({
-    super.key,
-    required this.category,
-  });
+  const ClothesCategoryDialog({super.key, required this.category});
 
   final ClothesCategory category;
 
@@ -31,53 +28,52 @@ class ClothesCategoryDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-        shape: RoundedRectangleBorder(
-          borderRadius: BorderRadius.circular(32),
-        ),
-        child: SizedBox(
-            width: AppDimensions.dialogWidth,
-            height: MediaQuery.sizeOf(context).height * AppDimensions.dialogHeightFactor,
-            child: Padding(
-              padding: const EdgeInsets.all(24),
-              child: Column(
-                children: [
-                  Text(
-                    title,
-                    style: const TextStyle(
-                      fontSize: 28,
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                  const SizedBox(height: 24),
-
-                  Expanded(
-                    child: GridView.builder(
-                      itemCount: 6,
-                      gridDelegate:
-                      const SliverGridDelegateWithFixedCrossAxisCount(
-                        crossAxisCount: AppDimensions.nColumns,
-                        crossAxisSpacing: AppDimensions.columnsSpacing,
-                        mainAxisSpacing: AppDimensions.lineSpacing,
-                        childAspectRatio: AppDimensions.shape,
-                      ),
-                      itemBuilder: (context, index) {
-                        return ClothesSlot(
-                          onTap: () {
-                            // ...
-                          },
-                        );
-                      },
-                    ),
-                  ),
-
-                  FilledButton.tonal(
-                    onPressed: () => Navigator.of(context).pop(),
-                    child: const Text('Close'),
-                  ),
-                ],
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
+      child: SizedBox(
+        width: AppDimensions.dialogWidth,
+        height:
+            MediaQuery.sizeOf(context).height *
+            AppDimensions.dialogHeightFactor,
+        child: Padding(
+          padding: const EdgeInsets.all(24),
+          child: Column(
+            children: [
+              Text(
+                title,
+                style: const TextStyle(
+                  fontSize: 28,
+                  fontWeight: FontWeight.bold,
+                ),
               ),
-            ),
+              const SizedBox(height: 24),
+
+              Expanded(
+                child: GridView.builder(
+                  itemCount: 6,
+                  gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                    crossAxisCount: AppDimensions.nColumns,
+                    crossAxisSpacing: AppDimensions.columnsSpacing,
+                    mainAxisSpacing: AppDimensions.lineSpacing,
+                    childAspectRatio: AppDimensions.shape,
+                  ),
+                  itemBuilder: (context, index) {
+                    return ClothesSlot(
+                      onTap: () {
+                        // ...
+                      },
+                    );
+                  },
+                ),
+              ),
+
+              FilledButton.tonal(
+                onPressed: () => Navigator.of(context).pop(),
+                child: const Text('Close'),
+              ),
+            ],
+          ),
         ),
+      ),
     );
   }
 }

@@ -8,12 +8,6 @@ import '../item/consumable/beer.dart';
 final Shop zabkaShop = Shop(
   id: 'zabka',
   name: 'Zabka',
-  items: [
-    Burger(),
-    MonsterZielony(),
-    ZwyklyEnergol(),
-    ZabkaBox(),
-    Beer(),
-  ],
+  items: [Burger(), MonsterZielony(), ZwyklyEnergol(), ZabkaBox(), Beer()],
   iconPath: 'lib/assets/icons/zabka_logo.png',
 );

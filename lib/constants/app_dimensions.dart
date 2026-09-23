@@ -1,4 +1,4 @@
-final class AppDimensions{
+final class AppDimensions {
   const AppDimensions._();
 
   //button icons

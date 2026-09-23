@@ -42,6 +42,19 @@ class PouRepository {
       lastUpdated: data['lastUpdated'] != null
           ? DateTime.fromMillisecondsSinceEpoch(data['lastUpdated'] as int)
           : DateTime.now(),
+
+      taskDate: data['taskDate'] != null
+          ? DateTime.fromMillisecondsSinceEpoch(data['taskDate'] as int)
+          : null,
+      taskType: data['taskType'] as int? ?? -1,
+      taskTarget1: data['taskTarget1'] as int? ?? 0,
+      taskTarget2: data['taskTarget2'] as int? ?? 0,
+      taskProgress: data['taskProgress'] as int? ?? 0,
+      taskThresholdReached: (data['taskThresholdReached'] as int? ?? 0) == 1,
+      taskFailed: (data['taskFailed'] as int? ?? 0) == 1,
+      taskDescription:
+          data['taskDescription'] as String? ??
+          "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
     );
   }
 
@@ -65,6 +78,15 @@ class PouRepository {
       'isSleeping': pou.isSleeping ? 1 : 0,
       'isTakingShower': pou.isTakingShower ? 1 : 0,
       'lastUpdated': DateTime.now().millisecondsSinceEpoch,
+
+      'taskDate': pou.taskDate?.millisecondsSinceEpoch,
+      'taskType': pou.taskType,
+      'taskTarget1': pou.taskTarget1,
+      'taskTarget2': pou.taskTarget2,
+      'taskProgress': pou.taskProgress,
+      'taskThresholdReached': pou.taskThresholdReached ? 1 : 0,
+      'taskFailed': pou.taskFailed ? 1 : 0,
+      'taskDescription': pou.taskDescription,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
@@ -94,6 +116,15 @@ class PouRepository {
       isSleeping: false,
       isTakingShower: false,
       lastUpdated: DateTime.now(),
+
+      taskDate: null,
+      taskType: -1,
+      taskTarget1: 0,
+      taskTarget2: 0,
+      taskProgress: 0,
+      taskThresholdReached: false,
+      taskFailed: false,
+      taskDescription: "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
     );
 
     await savePou(newPou);
@@ -121,6 +152,15 @@ class PouRepository {
       isSleeping: false,
       isTakingShower: false,
       lastUpdated: DateTime.now(),
+
+      taskDate: null,
+      taskType: -1,
+      taskTarget1: 0,
+      taskTarget2: 0,
+      taskProgress: 0,
+      taskThresholdReached: false,
+      taskFailed: false,
+      taskDescription: "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
     );
 
     return testPou;

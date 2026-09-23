@@ -13,7 +13,6 @@ class GameScreen extends StatelessWidget {
     return ListenableBuilder(
       listenable: pouController,
       builder: (context, _) {
-
         return Stack(
           fit: StackFit.expand,
           children: [
@@ -27,16 +26,16 @@ class GameScreen extends StatelessWidget {
             Column(
               children: [
                 Expanded(
-                      child: Center(
-                        child: SizedBox(
-                          width: 200,
-                          height: 300,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            fit: StackFit.expand,
-                            children: pouController.getStudentLayers(),
-                          ),
-                        ),
+                  child: Center(
+                    child: SizedBox(
+                      width: 200,
+                      height: 300,
+                      child: Stack(
+                        alignment: Alignment.center,
+                        fit: StackFit.expand,
+                        children: pouController.getStudentLayers(),
+                      ),
+                    ),
                   ),
                 ),
 
@@ -45,9 +44,8 @@ class GameScreen extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => GameSelectionWidget(
-                          pouController: pouController,
-                        ),
+                        builder: (context) =>
+                            GameSelectionWidget(pouController: pouController),
                       );
                     },
                     icon: const Icon(Icons.games),
@@ -58,7 +56,7 @@ class GameScreen extends StatelessWidget {
                     },
                     child: const Text('Center'),
                   ),
-                  right : TextButton(
+                  right: TextButton(
                     onPressed: () {
                       // Handle right button action
                     },
@@ -68,10 +66,8 @@ class GameScreen extends StatelessWidget {
               ],
             ),
           ],
-        ); 
-        
-          },
-          );
-    
+        );
+      },
+    );
   }
 }

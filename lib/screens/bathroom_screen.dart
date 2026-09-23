@@ -56,8 +56,8 @@ class _BathroomScreenState extends State<BathroomScreen> {
   }
 
   @override
-  void dispose(){
-    if (widget.pouController.pou?.isTakingShower == true){
+  void dispose() {
+    if (widget.pouController.pou?.isTakingShower == true) {
       widget.pouController.switchShowerState(false);
     }
     super.dispose();
@@ -147,7 +147,9 @@ class _BathroomScreenState extends State<BathroomScreen> {
                     childWhenDragging: Opacity(
                       opacity: 0.0,
                       child: Padding(
-                        padding: const EdgeInsets.all(AppDimensions.iconsPadding),
+                        padding: const EdgeInsets.all(
+                          AppDimensions.iconsPadding,
+                        ),
                         child: Image.asset(
                           'lib/assets/icons/room/soap.png',
                           width: 50,
@@ -194,8 +196,5 @@ class BubbleData {
   final String id;
   final Offset position;
 
-  BubbleData({
-    required this.id,
-    required this.position,
-  });
+  BubbleData({required this.id, required this.position});
 }

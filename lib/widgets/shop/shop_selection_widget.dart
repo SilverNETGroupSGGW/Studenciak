@@ -46,11 +46,7 @@ class ShopSelectionWidget extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset(
-                    shop.iconPath,
-                    width: 80,
-                    height: 80,
-                  ),
+                  Image.asset(shop.iconPath, width: 80, height: 80),
                   const SizedBox(height: 8),
                   Text(shop.name),
                 ],

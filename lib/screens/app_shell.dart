@@ -34,15 +34,13 @@ class AppShell extends StatelessWidget {
       body: SafeArea(
         child: Column(
           children: [
-            UpperBar(
-              pouController: pouController,
-            ),
-            
+            UpperBar(pouController: pouController),
+
             RoomSwitcher(
               roomController: roomController,
               pouController: pouController,
             ),
-            
+
             Expanded(
               child: ListenableBuilder(
                 listenable: roomController,
@@ -79,9 +77,7 @@ class AppShell extends StatelessWidget {
         );
 
       case RoomType.games:
-        return GameScreen(
-          pouController: pouController,
-        );
+        return GameScreen(pouController: pouController);
 
       case RoomType.university:
         return UniScreen(

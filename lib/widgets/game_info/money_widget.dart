@@ -3,12 +3,9 @@ import 'package:flutter/material.dart';
 class MoneyWidget extends StatelessWidget {
   final int money;
 
-  const MoneyWidget({
-    super.key, 
-    required this.money,
-  });
+  const MoneyWidget({super.key, required this.money});
 
-  String moneyDisplayHandler(int value){
+  String moneyDisplayHandler(int value) {
     if (value >= 1000000) {
       return '${(value / 1000000).toStringAsFixed(1)}M';
     } else if (value >= 1000) {
@@ -23,18 +20,11 @@ class MoneyWidget extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset(
-          'lib/assets/icons/money.png',
-          width: 32,
-          height: 32,
-        ),
+        Image.asset('lib/assets/icons/money.png', width: 32, height: 32),
         const SizedBox(width: 4),
         Text(
           moneyDisplayHandler(money),
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.bold,
-          ),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
         ),
       ],
     );

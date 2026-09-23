@@ -6,11 +6,7 @@ class ShakeWidget extends StatefulWidget {
   final Widget child;
   final bool isShaking;
 
-  const ShakeWidget({
-    super.key,
-    required this.child,
-    this.isShaking = false,
-  });
+  const ShakeWidget({super.key, required this.child, this.isShaking = false});
 
   @override
   State<ShakeWidget> createState() => _ShakeWidgetState();
@@ -80,9 +76,6 @@ class _ShakeWidgetState extends State<ShakeWidget> {
       return widget.child;
     }
 
-    return Transform.translate(
-      offset: Offset(dx, dy),
-      child: widget.child,
-    );
+    return Transform.translate(offset: Offset(dx, dy), child: widget.child);
   }
 }

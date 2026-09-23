@@ -58,18 +58,19 @@ class BedroomScreen extends StatelessWidget {
             Column(
               children: [
                 Expanded(
-                  child: isSleeping ? const SizedBox.shrink()
+                  child: isSleeping
+                      ? const SizedBox.shrink()
                       : Center(
-                        child: SizedBox(
-                          width: 200,
-                          height: 300,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            fit: StackFit.expand,
-                            children: pouController.getStudentLayers(),
+                          child: SizedBox(
+                            width: 200,
+                            height: 300,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              fit: StackFit.expand,
+                              children: pouController.getStudentLayers(),
+                            ),
                           ),
                         ),
-                  ),
                 ),
 
                 RoomBottomBar(
@@ -80,14 +81,15 @@ class BedroomScreen extends StatelessWidget {
                         builder: (dialogContext) => Dialog(
                           child: SizedBox(
                             width: AppDimensions.dialogWidth,
-                            height: MediaQuery.sizeOf(dialogContext).height * AppDimensions.dialogHeightFactor,
+                            height:
+                                MediaQuery.sizeOf(dialogContext).height *
+                                AppDimensions.dialogHeightFactor,
                             child: ClothesListWidget(
                               onCategorySelected: (category) {
                                 showDialog(
                                   context: dialogContext,
-                                  builder: (context) => ClothesCategoryDialog(
-                                    category: category,
-                                  ),
+                                  builder: (context) =>
+                                      ClothesCategoryDialog(category: category),
                                 );
                               },
                             ),
@@ -115,8 +117,7 @@ class BedroomScreen extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) =>
-                            const ShopWindowDialog(),
+                        builder: (context) => const ShopWindowDialog(),
                       );
                     },
                     icon: Image.asset(
