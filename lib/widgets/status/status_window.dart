@@ -1,14 +1,10 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/models/pou.dart';
 
-
 class StatusScreen extends StatelessWidget {
   final Pou pou;
 
-  const StatusScreen({
-    super.key,
-    required this.pou,
-  });
+  const StatusScreen({super.key, required this.pou});
 
   @override
   Widget build(BuildContext context) {
@@ -25,10 +21,7 @@ class StatusScreen extends StatelessWidget {
           children: [
             const Text(
               'Student Status',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 20),
@@ -45,7 +38,6 @@ class StatusScreen extends StatelessWidget {
             Text('Is sleeping: ${pou.isSleeping ? "Yes" : "No"}'),
             Text('Is taking shower: ${pou.isTakingShower ? "Yes" : "No"}'),
 
-
             const SizedBox(height: 20),
 
             ElevatedButton(
@@ -57,6 +49,6 @@ class StatusScreen extends StatelessWidget {
           ],
         ),
       ),
-    ); 
+    );
   }
 }

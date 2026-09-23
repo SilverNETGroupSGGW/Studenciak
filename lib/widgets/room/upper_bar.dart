@@ -5,7 +5,6 @@ import '../game_info/money_widget.dart';
 import '../status/status_bar.dart';
 import '../game_info/level_widget.dart';
 
-
 class UpperBar extends StatelessWidget {
   final PouController pouController;
   //final GameTimeController gametimeController;
@@ -13,7 +12,7 @@ class UpperBar extends StatelessWidget {
   const UpperBar({
     super.key,
     required this.pouController,
-  //  required this.gametimeController,
+    //  required this.gametimeController,
   });
 
   @override
@@ -52,7 +51,10 @@ class UpperBar extends StatelessWidget {
                   ),
 
                   // Staty
-                  Align(alignment: Alignment.center, child: FeatureBar(pouController: pouController)),
+                  Align(
+                    alignment: Alignment.center,
+                    child: FeatureBar(pouController: pouController),
+                  ),
 
                   // Level - maksymalnie z prawej
                   Align(

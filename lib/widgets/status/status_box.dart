@@ -4,29 +4,17 @@ class FeatureBox extends StatelessWidget {
   final double value; // 0.0 - 1.0
   final Widget icon;
 
-  const FeatureBox({
-    super.key,
-    required this.value,
-    required this.icon,
-  });
+  const FeatureBox({super.key, required this.value, required this.icon});
 
   Color get fillColor {
     final value = this.value.clamp(0.0, 1.0);
 
     if (value >= 0.5) {
       // 50% -> żółty, 100% -> zielony
-      return Color.lerp(
-        Colors.yellow,
-        Colors.green,
-        (value - 0.5) * 2,
-      )!;
+      return Color.lerp(Colors.yellow, Colors.green, (value - 0.5) * 2)!;
     } else {
       // 0% -> czerwony, 50% -> żółty
-      return Color.lerp(
-        Colors.red,
-        Colors.yellow,
-        value * 2,
-      )!;
+      return Color.lerp(Colors.red, Colors.yellow, value * 2)!;
     }
   }
 
@@ -38,10 +26,7 @@ class FeatureBox extends StatelessWidget {
       width: 50,
       height: 50,
       decoration: BoxDecoration(
-        border: Border.all(
-          color: Colors.black,
-          width: 1.5,
-        ),
+        border: Border.all(color: Colors.black, width: 1.5),
         borderRadius: BorderRadius.circular(10),
       ),
       child: ClipRRect(
@@ -49,9 +34,7 @@ class FeatureBox extends StatelessWidget {
         child: Stack(
           children: [
             // Tło
-            Container(
-              color: Colors.grey.shade300,
-            ),
+            Container(color: Colors.grey.shade300),
 
             // Wypełnienie
             Align(
@@ -59,16 +42,12 @@ class FeatureBox extends StatelessWidget {
               child: FractionallySizedBox(
                 heightFactor: normalizedValue,
                 widthFactor: 1,
-                child: Container(
-                  color: fillColor,
-                ),
+                child: Container(color: fillColor),
               ),
             ),
 
             // Ikona
-            Center(
-              child: icon,
-            ),
+            Center(child: icon),
           ],
         ),
       ),

@@ -42,14 +42,11 @@ class ItemRepository {
         final room = entry.key;
 
         for (final inventoryItem in entry.value) {
-          await txn.insert(
-            'inventory',
-            {
-              'room': room.name,
-              'item_id': inventoryItem.item.id,
-              'quantity': inventoryItem.quantity,
-            },
-          );
+          await txn.insert('inventory', {
+            'room': room.name,
+            'item_id': inventoryItem.item.id,
+            'quantity': inventoryItem.quantity,
+          });
         }
       }
     });

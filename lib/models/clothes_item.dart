@@ -1,11 +1,4 @@
-enum ClothesCategory{
-  hats,
-  tShirts,
-  hoodies,
-  jackets,
-  pants,
-  shoes,
-}
+enum ClothesCategory { hats, tShirts, hoodies, jackets, pants, shoes }
 
 class ClothesItem {
   const ClothesItem({

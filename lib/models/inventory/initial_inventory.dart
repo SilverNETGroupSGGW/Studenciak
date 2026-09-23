@@ -8,14 +8,8 @@ import 'inventory.dart';
 const Inventory initialInventory = Inventory(
   items: {
     RoomType.kitchen: [
-      InventoryItem(
-        item: Burger(),
-        quantity: 3,
-      ),
-      InventoryItem(
-        item: Apple(),
-        quantity: 3,
-      ),
+      InventoryItem(item: Burger(), quantity: 3),
+      InventoryItem(item: Apple(), quantity: 3),
     ],
   },
 );

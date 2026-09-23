@@ -71,9 +71,7 @@ void main() {
     );
   });
 
-  testWidgets('Tapping UpperBar opens StatusScreen dialog', (
-    tester,
-  ) async {
+  testWidgets('Tapping UpperBar opens StatusScreen dialog', (tester) async {
     final pouRepository = MockPouRepository();
 
     when(() => pouRepository.getOrCreatePou()).thenAnswer(

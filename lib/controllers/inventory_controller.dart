@@ -22,7 +22,7 @@ class InventoryController extends ChangeNotifier {
     // but for now it will reinitalize inventory every time when its empty (on app start)
 
     if (_inventory!.items.isEmpty) {
-      _inventory = createInitialInventory(); 
+      _inventory = createInitialInventory();
       await repository.saveInventory(_inventory!);
     }
 
@@ -35,30 +35,18 @@ class InventoryController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> removeItem(
-    RoomType room,
-    GameItem item,
-  ) async {
+  Future<void> removeItem(RoomType room, GameItem item) async {
     if (_inventory == null) return;
 
-    final newInventory = _inventory!.removeItem(
-      room,
-      item.id,
-    );
+    final newInventory = _inventory!.removeItem(room, item.id);
 
     await saveInventory(newInventory);
   }
 
-  Future<void> addItem(
-    RoomType room,
-    GameItem item,
-  ) async {
+  Future<void> addItem(RoomType room, GameItem item) async {
     if (_inventory == null) return;
 
-    final newInventory = _inventory!.addItem(
-      room,
-      item.id,
-    );
+    final newInventory = _inventory!.addItem(room, item.id);
 
     await saveInventory(newInventory);
   }
