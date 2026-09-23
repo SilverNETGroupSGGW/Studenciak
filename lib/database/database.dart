@@ -136,13 +136,24 @@ class AppDatabase {
 
         if (oldVersion < 12) {
           await db.execute('ALTER TABLE pou ADD COLUMN taskDate INTEGER');
-          await db.execute('ALTER TABLE pou ADD COLUMN taskType INTEGER DEFAULT -1');
-          await db.execute('ALTER TABLE pou ADD COLUMN taskTarget1 INTEGER DEFAULT 0');
-          await db.execute('ALTER TABLE pou ADD COLUMN taskTarget2 INTEGER DEFAULT 0');
-          await db.execute('ALTER TABLE pou ADD COLUMN taskProgress INTEGER DEFAULT 0');
           await db.execute(
-              'ALTER TABLE pou ADD COLUMN taskThresholdReached INTEGER DEFAULT 0');
-          await db.execute('ALTER TABLE pou ADD COLUMN taskFailed INTEGER DEFAULT 0');
+            'ALTER TABLE pou ADD COLUMN taskType INTEGER DEFAULT -1',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskTarget1 INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskTarget2 INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskProgress INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskThresholdReached INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskFailed INTEGER DEFAULT 0',
+          );
           await db.execute('ALTER TABLE pou ADD COLUMN taskDescription TEXT');
         }
       },

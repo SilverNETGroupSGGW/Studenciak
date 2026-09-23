@@ -21,9 +21,7 @@ class RoomBottomBar extends StatelessWidget {
         children: [
           left,
 
-          Expanded(
-            child: center,
-          ),
+          Expanded(child: center),
 
           right,
         ],

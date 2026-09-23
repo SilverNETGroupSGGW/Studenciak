@@ -14,9 +14,7 @@ class RoomController extends ChangeNotifier {
   }
 
   void previous() {
-    _currentIndex =
-        (_currentIndex - 1 + rooms.length) % rooms.length;
+    _currentIndex = (_currentIndex - 1 + rooms.length) % rooms.length;
     notifyListeners();
-
   }
 }

@@ -56,7 +56,8 @@ class Pou {
     this.taskProgress = 0,
     this.taskThresholdReached = false,
     this.taskFailed = false,
-    this.taskDescription = "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
+    this.taskDescription =
+        "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
   });
 
   Pou copyWith({
@@ -118,5 +119,4 @@ class Pou {
       taskDescription: taskDescription ?? this.taskDescription,
     );
   }
-
 }

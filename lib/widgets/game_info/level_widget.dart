@@ -18,23 +18,20 @@ class LevelWidget extends StatelessWidget {
         }
 
         return Stack(
-              alignment: Alignment.center,
-              children: [
-                Image.asset(
-                  'lib/assets/icons/student.png',
-                  fit: BoxFit.contain,
-                  width: 50,
-                  height: 50,
-                ),
-                Text(
-                  '${pou.level}',
-                  style: TextStyle(
-                    fontSize: 16,
-                    fontWeight: FontWeight.bold,
-                  ),
-                ),
-              ],
-            );
+          alignment: Alignment.center,
+          children: [
+            Image.asset(
+              'lib/assets/icons/student.png',
+              fit: BoxFit.contain,
+              width: 50,
+              height: 50,
+            ),
+            Text(
+              '${pou.level}',
+              style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+            ),
+          ],
+        );
       },
     );
   }

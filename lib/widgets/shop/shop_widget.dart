@@ -38,7 +38,7 @@ class ShopWidget extends StatelessWidget {
 
                 if (!success) {
                   // handle failure
-                } 
+                }
               },
               playerLevel: shopController.pouController.pou?.level ?? 1,
             );

@@ -4,8 +4,5 @@ class InventoryItem {
   final GameItem item;
   final int quantity;
 
-  const InventoryItem({
-    required this.item,
-    required this.quantity,
-  });
+  const InventoryItem({required this.item, required this.quantity});
 }

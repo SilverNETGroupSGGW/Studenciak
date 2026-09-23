@@ -16,21 +16,18 @@ class ShopCategoryDialog extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Dialog(
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(32),
-      ),
+      shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       child: Container(
         width: AppDimensions.dialogWidth,
-        height: MediaQuery.sizeOf(context).height * AppDimensions.dialogHeightFactor,
+        height:
+            MediaQuery.sizeOf(context).height *
+            AppDimensions.dialogHeightFactor,
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
             Text(
               label,
-              style: const TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
             const SizedBox(height: 24),
             Expanded(

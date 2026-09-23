@@ -3,15 +3,11 @@ import 'package:pou_student/models/inventory/inventory_item.dart';
 import 'package:pou_student/models/all_items.dart';
 
 class Inventory {
+  final Map<RoomType, List<InventoryItem>> items;
 
-  final Map<RoomType,List<InventoryItem>> items;
-
-  const Inventory({
-    this.items = const {},
-  });
+  const Inventory({this.items = const {}});
 
   Inventory removeItem(RoomType roomType, String itemId) {
-    
     if (!items.containsKey(roomType)) {
       return this;
     }
@@ -19,25 +15,20 @@ class Inventory {
     List<InventoryItem> updatedItems = [];
 
     for (InventoryItem inventoryItem in items[roomType]!) {
-      if (inventoryItem.item.id == itemId ) {
-
+      if (inventoryItem.item.id == itemId) {
         if (inventoryItem.quantity > 1) {
-          updatedItems.add(InventoryItem(
-            item: inventoryItem.item,
-            quantity: inventoryItem.quantity - 1,
-          ));
+          updatedItems.add(
+            InventoryItem(
+              item: inventoryItem.item,
+              quantity: inventoryItem.quantity - 1,
+            ),
+          );
         }
-      }
-      else{
+      } else {
         updatedItems.add(inventoryItem);
       }
     }
-    return Inventory(
-      items: {
-        ...items,
-        roomType: updatedItems,
-      },
-    );
+    return Inventory(items: {...items, roomType: updatedItems});
   }
 
   Inventory addItem(RoomType roomType, String itemId) {
@@ -47,10 +38,12 @@ class Inventory {
 
     for (final inventoryItem in items[roomType] ?? []) {
       if (inventoryItem.item.id == itemId) {
-        updatedItems.add(InventoryItem(
-          item: inventoryItem.item,
-          quantity: inventoryItem.quantity + 1,
-        ));
+        updatedItems.add(
+          InventoryItem(
+            item: inventoryItem.item,
+            quantity: inventoryItem.quantity + 1,
+          ),
+        );
         itemFound = true;
       } else {
         updatedItems.add(inventoryItem);
@@ -58,18 +51,9 @@ class Inventory {
     }
 
     if (!itemFound) {
-      updatedItems.add(InventoryItem(
-        item: itemCatalog[itemId]!,
-        quantity: 1,
-      ));
+      updatedItems.add(InventoryItem(item: itemCatalog[itemId]!, quantity: 1));
     }
 
-    return Inventory(
-      items: {
-        ...items,
-        roomType: updatedItems,
-      },
-    );
+    return Inventory(items: {...items, roomType: updatedItems});
   }
-
 }

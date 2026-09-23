@@ -1,10 +1,7 @@
 import 'package:flutter/material.dart';
 
 class ClothesSlot extends StatelessWidget {
-  const ClothesSlot({
-    super.key,
-    required this.onTap,
-  });
+  const ClothesSlot({super.key, required this.onTap});
 
   final VoidCallback onTap;
 
@@ -14,10 +11,7 @@ class ClothesSlot extends StatelessWidget {
       color: Colors.white,
       shape: RoundedRectangleBorder(
         borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(
-          color: Colors.black12,
-          width: 1.5,
-        ),
+        side: const BorderSide(color: Colors.black12, width: 1.5),
       ),
       clipBehavior: Clip.antiAlias,
       child: InkWell(

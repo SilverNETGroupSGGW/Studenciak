@@ -31,7 +31,7 @@ class PouController extends ChangeNotifier {
 
   Future<void> loadPou() async {
     _pou = await repository.getOrCreatePou();
-    
+
     await applyTimeDecay();
 
     notifyListeners();
@@ -59,9 +59,7 @@ class PouController extends ChangeNotifier {
     ];
 
     if (_pou!.hp < ModelConfig.layerHpThreshold) {
-      layers.add(
-          Image.asset('lib/assets/images/student/student_sick.png')
-      );
+      layers.add(Image.asset('lib/assets/images/student/student_sick.png'));
     }
 
     if (_pou!.hunger < ModelConfig.layerHungerThreshold) {
@@ -69,61 +67,47 @@ class PouController extends ChangeNotifier {
     }
 
     if (_pou!.energy < ModelConfig.layerEnergyThreshold) {
-      layers.add(
-          Image.asset('lib/assets/images/student/student_tired.png')
-      );
+      layers.add(Image.asset('lib/assets/images/student/student_tired.png'));
     }
 
     if (_pou!.cleanliness < ModelConfig.layerCleanlinessThreshold) {
-      layers.add(
-          Image.asset('lib/assets/images/student/student_dirty.png')
-      );
+      layers.add(Image.asset('lib/assets/images/student/student_dirty.png'));
     }
 
     if (_pou!.happiness < ModelConfig.layerHappinessThreshold) {
-      layers.add(
-          Image.asset('lib/assets/images/student/student_sad.png')
-      );
+      layers.add(Image.asset('lib/assets/images/student/student_sad.png'));
     }
 
     if (_pou!.stress > ModelConfig.layerStressThreshold) {
       // TODO: Dodać dedykowaną grafikę zestresowanego studenta
-      layers.add(
-          Image.asset('lib/assets/icons/placeholder.png')
-      );
+      layers.add(Image.asset('lib/assets/icons/placeholder.png'));
     }
 
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
       // TODO: Dodać grafikę nakofeinowanego studenta
       layers.add(
-          Image.asset('lib/assets/images/student/student_caffeinated.png')
+        Image.asset('lib/assets/images/student/student_caffeinated.png'),
       );
     }
 
     if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
       // TODO: Dodać grafikę pijanego studenta
-      layers.add(
-          Image.asset('lib/assets/images/student/student_drunk.png')
-      );
+      layers.add(Image.asset('lib/assets/images/student/student_drunk.png'));
     }
 
     if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
       // TODO: Dodać grafikę za mało pijanego studenta
-      layers.add(
-          Image.asset('lib/assets/images/student/student_sober.png')
-      );
+      layers.add(Image.asset('lib/assets/images/student/student_sober.png'));
     }
 
-    final bool isHighlyStressed = _pou!.stress > ModelConfig.layerStressThreshold;
+    final bool isHighlyStressed =
+        _pou!.stress > ModelConfig.layerStressThreshold;
 
     return [
       ShakeWidget(
         isShaking: isHighlyStressed,
-        child: Stack(
-          alignment: Alignment.center,
-          children: layers,
-        ),
-      )
+        child: Stack(alignment: Alignment.center, children: layers),
+      ),
     ];
   }
 
@@ -146,7 +130,9 @@ class PouController extends ChangeNotifier {
     await applyTimeDecay();
 
     final effect = item.effect;
-    final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
+    final (finalExperience, currentLevel) = handleExperienceGain(
+      effect.experience,
+    );
 
     int newTaskProgress = _pou!.taskProgress;
     bool newTaskFailed = _pou!.taskFailed;
@@ -160,10 +146,16 @@ class PouController extends ChangeNotifier {
       hp: (_pou!.hp + effect.hp).clamp(0, ModelConfig.maxHp),
       hunger: (_pou!.hunger + effect.hunger).clamp(0, ModelConfig.maxHunger),
       energy: (_pou!.energy + effect.energy).clamp(0, ModelConfig.maxEnergy),
-      happiness: (_pou!.happiness + effect.happiness).clamp(0, ModelConfig.maxHappiness),
+      happiness: (_pou!.happiness + effect.happiness).clamp(
+        0,
+        ModelConfig.maxHappiness,
+      ),
       weight: (_pou!.weight + effect.weight).clamp(0, ModelConfig.maxWeight),
       stress: (_pou!.stress + effect.stress).clamp(0, ModelConfig.maxStress),
-      caffeine: (_pou!.caffeine + effect.caffeine).clamp(0, ModelConfig.maxCaffeine),
+      caffeine: (_pou!.caffeine + effect.caffeine).clamp(
+        0,
+        ModelConfig.maxCaffeine,
+      ),
       beer: (_pou!.beer + effect.beer).clamp(0, ModelConfig.maxBeer),
 
       experience: finalExperience,
@@ -190,7 +182,8 @@ class PouController extends ChangeNotifier {
       bool passed = false;
       if (!_pou!.taskFailed) {
         if (_pou!.taskType == 0 && _pou!.taskThresholdReached) passed = true;
-        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) passed = true;
+        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1)
+          passed = true;
         if (_pou!.taskType == 2 && _pou!.taskThresholdReached) passed = true;
         if (_pou!.taskType == 3) passed = true;
       }
@@ -221,9 +214,15 @@ class PouController extends ChangeNotifier {
 
     if (minutes <= 0) return;
 
-    int newEducation = (_pou!.education - minutes).clamp(0, ModelConfig.maxEducation);
+    int newEducation = (_pou!.education - minutes).clamp(
+      0,
+      ModelConfig.maxEducation,
+    );
     int newCleanliness = _pou!.isTakingShower
-        ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
+        ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(
+            0,
+            ModelConfig.maxCleanliness,
+          )
         : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness);
 
     bool thresholdReached = _pou!.taskThresholdReached;
@@ -231,11 +230,14 @@ class PouController extends ChangeNotifier {
 
     if (!failed) {
       if (_pou!.taskType == 0) {
-        if (!thresholdReached && newEducation >= _pou!.taskTarget1) thresholdReached = true;
+        if (!thresholdReached && newEducation >= _pou!.taskTarget1)
+          thresholdReached = true;
         if (thresholdReached && newEducation < _pou!.taskTarget1) failed = true;
       } else if (_pou!.taskType == 2) {
-        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) thresholdReached = true;
-        if (thresholdReached && newCleanliness < _pou!.taskTarget1) failed = true;
+        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1)
+          thresholdReached = true;
+        if (thresholdReached && newCleanliness < _pou!.taskTarget1)
+          failed = true;
       }
     }
 
@@ -248,25 +250,45 @@ class PouController extends ChangeNotifier {
           : (_pou!.energy - minutes).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
+          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(
+              0,
+              ModelConfig.maxCleanliness,
+            )
           : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
 
       education: (_pou!.education - minutes).clamp(0, ModelConfig.maxEducation),
 
       stress: () {
-        final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
-        final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
+        final bool isRelaxing =
+            _pou!.isSleeping ||
+            _pou!.happiness > ModelConfig.relaxHappinessThreshold;
+        final bool highCaffeine =
+            _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
         final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
-        final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
+        final int stressMultiplier =
+            1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
         return isRelaxing
-            ? (_pou!.stress - minutes ~/ ModelConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
-            : (_pou!.stress + (minutes * stressMultiplier) ~/ ModelConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
+            ? (_pou!.stress - minutes ~/ ModelConfig.stressDecayDivisor).clamp(
+                0,
+                ModelConfig.maxStress,
+              )
+            : (_pou!.stress +
+                      (minutes * stressMultiplier) ~/
+                          ModelConfig.stressDecayDivisor)
+                  .clamp(0, ModelConfig.maxStress);
       }(),
 
       caffeine: (_pou!.caffeine - minutes).clamp(0, ModelConfig.maxCaffeine),
-      beer: (_pou!.beer - minutes * ModelConfig.beerDecayMultiplier ~/ ModelConfig.beerDecayDivisor).clamp(0, ModelConfig.maxBeer),
+      beer:
+          (_pou!.beer -
+                  minutes *
+                      ModelConfig.beerDecayMultiplier ~/
+                      ModelConfig.beerDecayDivisor)
+              .clamp(0, ModelConfig.maxBeer),
 
-      isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
+      isSleeping: _pou!.energy >= ModelConfig.maxEnergy
+          ? false
+          : _pou!.isSleeping,
       lastUpdated: now,
 
       taskThresholdReached: thresholdReached,
@@ -276,7 +298,11 @@ class PouController extends ChangeNotifier {
     await savePou(updatedPou);
   }
 
-  Future<void> receiveGameRewards(int money, int experience, {int educationGain = 0}) async {
+  Future<void> receiveGameRewards(
+    int money,
+    int experience, {
+    int educationGain = 0,
+  }) async {
     if (_pou == null) return;
 
     await applyTimeDecay();
@@ -344,7 +370,9 @@ class PouController extends ChangeNotifier {
   }
 
   Future<void> assignNewDailyTask() async {
-    if (_pou == null || (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day)) return;
+    if (_pou == null ||
+        (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day))
+      return;
 
     final now = DateTime.now();
 
@@ -366,8 +394,10 @@ class PouController extends ChangeNotifier {
     final taskData = DailyTaskGenerator.generateTask();
     bool thresholdReached = false;
 
-    if (taskData.type == 0 && _pou!.education >= taskData.target1) thresholdReached = true;
-    if (taskData.type == 2 && _pou!.cleanliness >= taskData.target1) thresholdReached = true;
+    if (taskData.type == 0 && _pou!.education >= taskData.target1)
+      thresholdReached = true;
+    if (taskData.type == 2 && _pou!.cleanliness >= taskData.target1)
+      thresholdReached = true;
 
     final updatedPou = _pou!.copyWith(
       taskDate: now,

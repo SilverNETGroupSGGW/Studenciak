@@ -114,14 +114,15 @@ class _TapGameScreenState extends State<TapGameScreen> {
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-
                     // display money and experience rewards
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
                         MoneyWidget(money: gameController.moneyReward),
                         const SizedBox(width: 16),
-                        ExperienceWidget(experience: gameController.experienceReward),
+                        ExperienceWidget(
+                          experience: gameController.experienceReward,
+                        ),
                       ],
                     ),
 

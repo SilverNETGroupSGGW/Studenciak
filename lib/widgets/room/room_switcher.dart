@@ -30,14 +30,11 @@ class RoomSwitcher extends StatelessWidget {
 
             Text(
               roomController.currentRoom.name.toUpperCase(),
-              style: const TextStyle(
-                fontSize: 24,
-                fontWeight: FontWeight.bold,
-              ),
+              style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
             ),
 
             IconButton(
-              onPressed: () async { 
+              onPressed: () async {
                 await pouController.switchSleepState(false);
                 roomController.next();
               },
@@ -45,7 +42,7 @@ class RoomSwitcher extends StatelessWidget {
             ),
           ],
         );
-      }
+      },
     );
   }
 }

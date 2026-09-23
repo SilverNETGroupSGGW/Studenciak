@@ -25,16 +25,11 @@ class ShopController {
       return false;
     }
 
-    final updatedPou = pou.copyWith(
-      money: pou.money - item.price,
-    );
+    final updatedPou = pou.copyWith(money: pou.money - item.price);
 
     await pouController.savePou(updatedPou);
 
-    await inventoryController.addItem(
-      roomType,
-      item,
-    );
+    await inventoryController.addItem(roomType, item);
 
     return true;
   }
