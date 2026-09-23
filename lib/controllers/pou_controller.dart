@@ -182,8 +182,9 @@ class PouController extends ChangeNotifier {
       bool passed = false;
       if (!_pou!.taskFailed) {
         if (_pou!.taskType == 0 && _pou!.taskThresholdReached) passed = true;
-        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1)
+        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) {
           passed = true;
+        }
         if (_pou!.taskType == 2 && _pou!.taskThresholdReached) passed = true;
         if (_pou!.taskType == 3) passed = true;
       }
@@ -230,14 +231,17 @@ class PouController extends ChangeNotifier {
 
     if (!failed) {
       if (_pou!.taskType == 0) {
-        if (!thresholdReached && newEducation >= _pou!.taskTarget1)
+        if (!thresholdReached && newEducation >= _pou!.taskTarget1) {
           thresholdReached = true;
+        }
         if (thresholdReached && newEducation < _pou!.taskTarget1) failed = true;
       } else if (_pou!.taskType == 2) {
-        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1)
+        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {
           thresholdReached = true;
-        if (thresholdReached && newCleanliness < _pou!.taskTarget1)
+        }
+        if (thresholdReached && newCleanliness < _pou!.taskTarget1) {
           failed = true;
+        }
       }
     }
 
@@ -371,8 +375,9 @@ class PouController extends ChangeNotifier {
 
   Future<void> assignNewDailyTask() async {
     if (_pou == null ||
-        (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day))
+        (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day)) {
       return;
+    }
 
     final now = DateTime.now();
 
@@ -394,10 +399,12 @@ class PouController extends ChangeNotifier {
     final taskData = DailyTaskGenerator.generateTask();
     bool thresholdReached = false;
 
-    if (taskData.type == 0 && _pou!.education >= taskData.target1)
+    if (taskData.type == 0 && _pou!.education >= taskData.target1) {
       thresholdReached = true;
-    if (taskData.type == 2 && _pou!.cleanliness >= taskData.target1)
+    }
+    if (taskData.type == 2 && _pou!.cleanliness >= taskData.target1) {
       thresholdReached = true;
+    }
 
     final updatedPou = _pou!.copyWith(
       taskDate: now,
