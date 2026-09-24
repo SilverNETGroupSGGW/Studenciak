@@ -78,11 +78,6 @@ class PouController extends ChangeNotifier {
       layers.add(Image.asset('lib/assets/images/student/student_sad.png'));
     }
 
-    if (_pou!.stress > ModelConfig.layerStressThreshold) {
-      // TODO: Dodać dedykowaną grafikę zestresowanego studenta
-      layers.add(Image.asset('lib/assets/icons/placeholder.png'));
-    }
-
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
       // TODO: Dodać grafikę nakofeinowanego studenta
       layers.add(
