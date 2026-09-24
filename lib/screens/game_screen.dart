@@ -52,11 +52,29 @@ class GameScreen extends StatelessWidget {
                   ),
                   center: IconButton(
                     onPressed: () {
-                      showDialog(
+
+                      if ( pouController.pou?.energy == 0 ) {
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('Brak energii!', textAlign: TextAlign.center),
+                            content: const Text('Student nie ma energii, aby zagrać w grę (zdarzenie niemal niemożliwe w prawdziwym życiu).', textAlign: TextAlign.center),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.of(context).pop(),
+                                child: const Text('OK'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      else { 
+                        showDialog(
                         context: context,
                         builder: (context) =>
                             GameSelectionWidget(pouController: pouController),
-                      );
+                        );
+                      }
                     },
                     icon: Image.asset(
                         'lib/assets/icons/room/joystick.png',
