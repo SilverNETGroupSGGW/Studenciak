@@ -42,31 +42,44 @@ class GameScreen extends StatelessWidget {
                 RoomBottomBar(
                   left: IconButton(
                     onPressed: () {
+                      
+                    },
+                    icon: Image.asset(
+                        'lib/assets/icons/placeholder.png',
+                        width: 50,
+                        height: 50,
+                      ),
+                  ),
+                  center: IconButton(
+                    onPressed: () {
                       showDialog(
                         context: context,
                         builder: (context) =>
                             GameSelectionWidget(pouController: pouController),
                       );
                     },
-                    icon: const Icon(Icons.games),
+                    icon: Image.asset(
+                        'lib/assets/icons/room/joystick.png',
+                        width: 50,
+                        height: 50,
+                      ),
                   ),
-                  center: TextButton(
+                  right: IconButton(
                     onPressed: () {
-                      // Handle center button action
+                      
                     },
-                    child: const Text('Center'),
+                    icon: Image.asset(
+                        'lib/assets/icons/placeholder.png',
+                        width: 50,
+                        height: 50,
+                      ),
                   ),
-                  right: TextButton(
-                    onPressed: () {
-                      // Handle right button action
-                    },
-                    child: const Text('Right'),
+                    
                   ),
-                ),
               ],
             ),
           ],
-        );
+      );
       },
     );
   }

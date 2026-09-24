@@ -28,7 +28,10 @@ class GameSelectionWidget extends StatelessWidget {
               child: ListView(
                 children: [
                   ListTile(
-                    leading: const Icon(Icons.touch_app),
+                    leading: const ImageIcon(
+                      AssetImage('lib/assets/icons/minigames/tap_game.png'),
+                      size: 40,
+                    ),
                     title: const Text('Tap Game'),
                     onTap: () {
                       Navigator.pop(context);
@@ -44,7 +47,10 @@ class GameSelectionWidget extends StatelessWidget {
                   ),
 
                   ListTile(
-                    leading: const Icon(Icons.text_fields),
+                    leading: const ImageIcon(
+                      AssetImage('lib/assets/icons/minigames/typing_game.png'),
+                      size: 40,
+                    ),
                     title: const Text('Typing Game'),
                     onTap: () {
                       Navigator.pop(context);
