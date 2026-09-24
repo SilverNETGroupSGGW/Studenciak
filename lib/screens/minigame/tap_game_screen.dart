@@ -117,7 +117,7 @@ class _TapGameScreenState extends State<TapGameScreen> {
 
                     if (!gameController.isRunning) ...[
                       const Text(
-                        'Time is up!',
+                        'Koniec czasu!',
                         style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
                       ),
                       const SizedBox(height: 16),

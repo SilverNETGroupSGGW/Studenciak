@@ -82,7 +82,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                   children: [
                     if (gameController.isFinished) ...[
                       Text(
-                        gameController.success ? 'Success!' : 'Time is up!',
+                        gameController.success ? 'Sukces!' : 'Koniec czasu!',
                         style: const TextStyle(
                           fontSize: 30,
                           fontWeight: FontWeight.bold,
@@ -121,7 +121,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                         enabled: gameController.isRunning,
                         decoration: const InputDecoration(
                           border: OutlineInputBorder(),
-                          hintText: 'Type the phrase...',
+                          hintText: 'Wpisz frazę...',
                         ),
                       ),
                     ),
