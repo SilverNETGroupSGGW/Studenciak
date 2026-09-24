@@ -9,7 +9,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 9,
+      version: 12,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -24,12 +24,23 @@ class AppDatabase {
             weight INTEGER NOT NULL,
             cleanliness INTEGER NOT NULL DEFAULT 100,
             education INTEGER NOT NULL DEFAULT 50,
+            stress INTEGER NOT NULL DEFAULT 20,
+            caffeine INTEGER NOT NULL DEFAULT 0,
+            beer INTEGER NOT NULL DEFAULT 0,
             level INTEGER NOT NULL DEFAULT 1,
             experience INTEGER NOT NULL DEFAULT 0,
             isSleeping INTEGER NOT NULL DEFAULT 0,
             isTakingShower INTEGER NOT NULL DEFAULT 0,
             isLearning INTEGER NOT NULL DEFAULT 0,
-            lastUpdated INTEGER NOT NULL DEFAULT 0
+            lastUpdated INTEGER NOT NULL DEFAULT 0,
+            taskDate INTEGER,
+            taskType INTEGER,
+            taskTarget1 INTEGER,
+            taskTarget2 INTEGER,
+            taskProgress INTEGER,
+            taskThresholdReached INTEGER,
+            taskFailed INTEGER,
+            taskDescription TEXT
           )
         ''');
 
@@ -106,6 +117,44 @@ class AppDatabase {
           await db.execute('''
             ALTER TABLE pou ADD COLUMN experience INTEGER NOT NULL DEFAULT 0
           ''');
+        }
+
+        if (oldVersion < 10) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN stress INTEGER NOT NULL DEFAULT 20
+          ''');
+        }
+
+        if (oldVersion < 11) {
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN caffeine INTEGER NOT NULL DEFAULT 0
+          ''');
+          await db.execute('''
+            ALTER TABLE pou ADD COLUMN beer INTEGER NOT NULL DEFAULT 0
+          ''');
+        }
+
+        if (oldVersion < 12) {
+          await db.execute('ALTER TABLE pou ADD COLUMN taskDate INTEGER');
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskType INTEGER DEFAULT -1',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskTarget1 INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskTarget2 INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskProgress INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskThresholdReached INTEGER DEFAULT 0',
+          );
+          await db.execute(
+            'ALTER TABLE pou ADD COLUMN taskFailed INTEGER DEFAULT 0',
+          );
+          await db.execute('ALTER TABLE pou ADD COLUMN taskDescription TEXT');
         }
       },
     );

@@ -1,10 +1,9 @@
-import 'package:flutter/material.dart';
 import '../models/enums/room_type.dart';
-import '../models/game_item.dart';
+import '../models/item/game_item.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
 
-class ShopController extends ChangeNotifier {
+class ShopController {
   final PouController pouController;
   final InventoryController inventoryController;
 
@@ -26,16 +25,11 @@ class ShopController extends ChangeNotifier {
       return false;
     }
 
-    final updatedPou = pou.copyWith(
-      money: pou.money - item.price,
-    );
+    final updatedPou = pou.copyWith(money: pou.money - item.price);
 
     await pouController.savePou(updatedPou);
 
-    await inventoryController.addItem(
-      roomType,
-      item,
-    );
+    await inventoryController.addItem(roomType, item);
 
     return true;
   }

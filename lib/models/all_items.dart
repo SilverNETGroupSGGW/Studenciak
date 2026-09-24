@@ -1,6 +1,5 @@
-import 'game_item.dart';
+import 'item/game_item.dart';
 import 'item_groups.dart';
-
 
 final List<GameItem> allItems = [
   ...foodItems,
@@ -8,6 +7,5 @@ final List<GameItem> allItems = [
 ];
 
 final Map<String, GameItem> itemCatalog = {
-    for (final item in allItems)
-      item.id: item,
-  };
+  for (final item in allItems) item.id: item,
+};

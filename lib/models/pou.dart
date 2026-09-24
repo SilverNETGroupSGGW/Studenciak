@@ -9,14 +9,24 @@ class Pou {
   final int weight;
   final int cleanliness;
   final int education;
+  final int stress;
+  final int caffeine;
+  final int beer;
   final int level;
   final int experience;
 
   final bool isSleeping;
   final bool isTakingShower;
-  final bool isLearning;
-
   final DateTime lastUpdated;
+
+  final DateTime? taskDate;
+  final int taskType;
+  final int taskTarget1;
+  final int taskTarget2;
+  final int taskProgress;
+  final bool taskThresholdReached;
+  final bool taskFailed;
+  final String taskDescription;
 
   Pou({
     required this.id,
@@ -29,14 +39,25 @@ class Pou {
     required this.weight,
     required this.cleanliness,
     required this.education,
+    required this.stress,
+    required this.caffeine,
+    required this.beer,
     required this.level,
     required this.experience,
 
     this.isSleeping = false,
     this.isTakingShower = false,
-    this.isLearning = false,
-
     required this.lastUpdated,
+
+    this.taskDate,
+    this.taskType = -1,
+    this.taskTarget1 = 0,
+    this.taskTarget2 = 0,
+    this.taskProgress = 0,
+    this.taskThresholdReached = false,
+    this.taskFailed = false,
+    this.taskDescription =
+        "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
   });
 
   Pou copyWith({
@@ -50,14 +71,24 @@ class Pou {
     int? weight,
     int? cleanliness,
     int? education,
+    int? stress,
+    int? caffeine,
+    int? beer,
     int? level,
     int? experience,
 
     bool? isSleeping,
     bool? isTakingShower,
-    bool? isLearning,
-
     DateTime? lastUpdated,
+
+    DateTime? taskDate,
+    int? taskType,
+    int? taskTarget1,
+    int? taskTarget2,
+    int? taskProgress,
+    bool? taskThresholdReached,
+    bool? taskFailed,
+    String? taskDescription,
   }) {
     return Pou(
       id: id ?? this.id,
@@ -70,13 +101,22 @@ class Pou {
       weight: weight ?? this.weight,
       cleanliness: cleanliness ?? this.cleanliness,
       education: education ?? this.education,
+      stress: stress ?? this.stress,
+      caffeine: caffeine ?? this.caffeine,
+      beer: beer ?? this.beer,
       level: level ?? this.level,
       experience: experience ?? this.experience,
       isSleeping: isSleeping ?? this.isSleeping,
       isTakingShower: isTakingShower ?? this.isTakingShower,
-      isLearning: isLearning ?? this.isLearning,
       lastUpdated: lastUpdated ?? this.lastUpdated,
+      taskDate: taskDate ?? this.taskDate,
+      taskType: taskType ?? this.taskType,
+      taskTarget1: taskTarget1 ?? this.taskTarget1,
+      taskTarget2: taskTarget2 ?? this.taskTarget2,
+      taskProgress: taskProgress ?? this.taskProgress,
+      taskThresholdReached: taskThresholdReached ?? this.taskThresholdReached,
+      taskFailed: taskFailed ?? this.taskFailed,
+      taskDescription: taskDescription ?? this.taskDescription,
     );
   }
-
 }

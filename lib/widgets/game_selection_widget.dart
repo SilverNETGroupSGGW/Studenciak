@@ -4,13 +4,9 @@ import '../screens/minigame/tap_game_screen.dart';
 import '../screens/minigame/typing_game_screen.dart';
 
 class GameSelectionWidget extends StatelessWidget {
-
   final PouController pouController;
 
-  const GameSelectionWidget({
-    super.key,
-    required this.pouController,
-  });
+  const GameSelectionWidget({super.key, required this.pouController});
 
   @override
   Widget build(BuildContext context) {
@@ -24,10 +20,7 @@ class GameSelectionWidget extends StatelessWidget {
               padding: EdgeInsets.all(16),
               child: Text(
                 'MINIGAMES',
-                style: TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
             ),
 
@@ -43,9 +36,8 @@ class GameSelectionWidget extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) => TapGameScreen(
-                            pouController: pouController,
-                          ),
+                          builder: (_) =>
+                              TapGameScreen(pouController: pouController),
                         ),
                       );
                     },

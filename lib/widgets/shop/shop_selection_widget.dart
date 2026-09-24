@@ -2,7 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../controllers/shop_controller.dart';
 import '../../models/enums/room_type.dart';
-import '../../models/shop.dart';
+import '../../models/shops/shop.dart';
 import 'shop_widget.dart';
 
 class ShopSelectionWidget extends StatelessWidget {
@@ -46,11 +46,7 @@ class ShopSelectionWidget extends StatelessWidget {
               child: Column(
                 mainAxisAlignment: MainAxisAlignment.center,
                 children: [
-                  Image.asset(
-                    shop.iconPath,
-                    width: 80,
-                    height: 80,
-                  ),
+                  Image.asset(shop.iconPath, width: 80, height: 80),
                   const SizedBox(height: 8),
                   Text(shop.name),
                 ],

@@ -1,8 +1,12 @@
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/room_type.dart';
+import 'package:pou_student/models/enums/room_type.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
+import '../widgets/clothes_list_widget.dart';
+import '../widgets/clothes_category_dialog.dart';
+import '../widgets/shop/shop_window_dialog.dart';
+import '../constants/app_dimensions.dart';
 
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
@@ -54,23 +58,45 @@ class BedroomScreen extends StatelessWidget {
             Column(
               children: [
                 Expanded(
-                  child: isSleeping ? const SizedBox.shrink()
+                  child: isSleeping
+                      ? const SizedBox.shrink()
                       : Center(
-                        child: SizedBox(
-                          width: 200,
-                          height: 300,
-                          child: Stack(
-                            alignment: Alignment.center,
-                            fit: StackFit.expand,
-                            children: pouController.getStudentLayers(),
+                          child: SizedBox(
+                            width: 200,
+                            height: 300,
+                            child: Stack(
+                              alignment: Alignment.center,
+                              fit: StackFit.expand,
+                              children: pouController.getStudentLayers(),
+                            ),
                           ),
                         ),
-                  ),
                 ),
 
                 RoomBottomBar(
                   left: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (dialogContext) => Dialog(
+                          child: SizedBox(
+                            width: AppDimensions.dialogWidth,
+                            height:
+                                MediaQuery.sizeOf(dialogContext).height *
+                                AppDimensions.dialogHeightFactor,
+                            child: ClothesListWidget(
+                              onCategorySelected: (category) {
+                                showDialog(
+                                  context: dialogContext,
+                                  builder: (context) =>
+                                      ClothesCategoryDialog(category: category),
+                                );
+                              },
+                            ),
+                          ),
+                        ),
+                      );
+                    },
                     icon: Image.asset(
                       'lib/assets/icons/room/wardrobe.png',
                       width: 50,
@@ -88,7 +114,12 @@ class BedroomScreen extends StatelessWidget {
                     ),
                   ),
                   right: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => const ShopWindowDialog(),
+                      );
+                    },
                     icon: Image.asset(
                       'lib/assets/icons/room/shop.png',
                       width: 50,

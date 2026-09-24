@@ -1,10 +1,9 @@
 import 'package:flutter/material.dart';
 import '../../controllers/pou_controller.dart';
-import '../status_window.dart';
-import '../money_widget.dart';
-import '../feature/feature_bar.dart';
-import '../level_widget.dart';
-
+import '../status/status_window.dart';
+import '../game_info/money_widget.dart';
+import '../status/status_bar.dart';
+import '../game_info/level_widget.dart';
 
 class UpperBar extends StatelessWidget {
   final PouController pouController;
@@ -13,7 +12,7 @@ class UpperBar extends StatelessWidget {
   const UpperBar({
     super.key,
     required this.pouController,
-  //  required this.gametimeController,
+    //  required this.gametimeController,
   });
 
   @override
@@ -33,6 +32,7 @@ class UpperBar extends StatelessWidget {
           color: Colors.white.withValues(alpha: 0.4),
           padding: const EdgeInsets.all(16),
           child: GestureDetector(
+            behavior: HitTestBehavior.opaque,
             onTap: () {
               showDialog(
                 context: context,
@@ -51,7 +51,10 @@ class UpperBar extends StatelessWidget {
                   ),
 
                   // Staty
-                  Align(alignment: Alignment.center, child: FeatureBar(pouController: pouController)),
+                  Align(
+                    alignment: Alignment.center,
+                    child: FeatureBar(pouController: pouController),
+                  ),
 
                   // Level - maksymalnie z prawej
                   Align(

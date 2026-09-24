@@ -1,8 +1,8 @@
 import 'package:flutter/material.dart';
 import '../../controllers/pou_controller.dart';
 import '../../controllers/minigames/tap_game_controller.dart';
-import '../../widgets/money_widget.dart';
-import '../../widgets/experience_widget.dart';
+import '../../widgets/game_info/money_widget.dart';
+import '../../widgets/game_info/experience_widget.dart';
 import 'dart:math';
 
 class TapGameScreen extends StatefulWidget {
@@ -128,7 +128,9 @@ class _TapGameScreenState extends State<TapGameScreen> {
                       children: [
                         MoneyWidget(money: gameController.moneyReward),
                         const SizedBox(width: 16),
-                        ExperienceWidget(experience: gameController.experienceReward),
+                        ExperienceWidget(
+                          experience: gameController.experienceReward,
+                        ),
                       ],
                     ),
 

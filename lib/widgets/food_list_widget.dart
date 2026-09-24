@@ -1,13 +1,10 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/inventory_item.dart';
+import 'package:pou_student/models/inventory/inventory_item.dart';
 
 class FoodListWidget extends StatelessWidget {
   final List<InventoryItem> foodItems;
 
-  const FoodListWidget({
-    super.key,
-    required this.foodItems,
-  });
+  const FoodListWidget({super.key, required this.foodItems});
 
   Widget _buildFoodList() {
     return ListView.builder(
@@ -42,17 +39,12 @@ class FoodListWidget extends StatelessWidget {
           children: [
             const Text(
               'Items',
-              style: TextStyle(
-                fontSize: 28,
-                fontWeight: FontWeight.bold,
-              ),
+              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 20),
 
-            Expanded(
-              child: _buildFoodList(),
-            ),
+            Expanded(child: _buildFoodList()),
 
             const SizedBox(height: 20),
 

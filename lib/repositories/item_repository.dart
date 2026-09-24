@@ -1,8 +1,8 @@
 import '../database/database.dart';
-import '../models/inventory.dart';
-import '../models/inventory_item.dart';
+import '../models/inventory/inventory.dart';
+import '../models/inventory/inventory_item.dart';
 import '../models/enums/room_type.dart';
-import '../models/game_item.dart';
+import '../models/item/game_item.dart';
 import '../models/all_items.dart';
 
 class ItemRepository {
@@ -42,14 +42,11 @@ class ItemRepository {
         final room = entry.key;
 
         for (final inventoryItem in entry.value) {
-          await txn.insert(
-            'inventory',
-            {
-              'room': room.name,
-              'item_id': inventoryItem.item.id,
-              'quantity': inventoryItem.quantity,
-            },
-          );
+          await txn.insert('inventory', {
+            'room': room.name,
+            'item_id': inventoryItem.item.id,
+            'quantity': inventoryItem.quantity,
+          });
         }
       }
     });
