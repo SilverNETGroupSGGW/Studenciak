@@ -6,7 +6,7 @@ import 'package:flutter/foundation.dart';
 class TypingGameController extends ChangeNotifier {
   static const int _maxTime = 15;
   static const int _maxErrors = 5;
-  static const int _baseCoins = 5;
+  static const int _baseCoins = 10;
   static const int _baseExperience = 5;
 
   static const List<String> _phrases = [
