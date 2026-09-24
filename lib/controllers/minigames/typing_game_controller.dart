@@ -62,7 +62,7 @@ class TypingGameController extends ChangeNotifier {
 
     _calculateErrors();
 
-    if (typedText.length >= phrase.length) {
+    if (typedText.length >= phrase.length && errors < _maxErrors) {
       _finishGame();
       return;
     }
