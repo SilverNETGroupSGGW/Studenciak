@@ -68,6 +68,7 @@ flutter:
     - lib/assets/icons/food/
     - lib/assets/icons/status/
     - lib/assets/icons/room/
+    - lib/assets/icons/minigames/
     - lib/assets/images/screens/
     - lib/assets/images/student/
     - lib/assets/icons/clothes_icons/
