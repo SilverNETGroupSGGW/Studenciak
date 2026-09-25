@@ -42,31 +42,62 @@ class GameScreen extends StatelessWidget {
                 RoomBottomBar(
                   left: IconButton(
                     onPressed: () {
-                      showDialog(
+                      
+                    },
+                    icon: Image.asset(
+                        'lib/assets/icons/placeholder.png',
+                        width: 50,
+                        height: 50,
+                      ),
+                  ),
+                  center: IconButton(
+                    onPressed: () {
+
+                      if ( pouController.pou?.energy == 0 ) {
+                        showDialog(
+                          context: context,
+                          builder: (context) => AlertDialog(
+                            title: const Text('Brak energii!', textAlign: TextAlign.center),
+                            content: const Text('Student nie ma energii, aby zagrać w grę (zdarzenie niemal niemożliwe w prawdziwym życiu).', textAlign: TextAlign.center),
+                            actions: [
+                              TextButton(
+                                onPressed: () => Navigator.of(context).pop(),
+                                child: const Text('OK'),
+                              ),
+                            ],
+                          ),
+                        );
+                      }
+                      else { 
+                        showDialog(
                         context: context,
                         builder: (context) =>
                             GameSelectionWidget(pouController: pouController),
-                      );
+                        );
+                      }
                     },
-                    icon: const Icon(Icons.games),
+                    icon: Image.asset(
+                        'lib/assets/icons/room/joystick.png',
+                        width: 50,
+                        height: 50,
+                      ),
                   ),
-                  center: TextButton(
+                  right: IconButton(
                     onPressed: () {
-                      // Handle center button action
+                      
                     },
-                    child: const Text('Center'),
+                    icon: Image.asset(
+                        'lib/assets/icons/placeholder.png',
+                        width: 50,
+                        height: 50,
+                      ),
                   ),
-                  right: TextButton(
-                    onPressed: () {
-                      // Handle right button action
-                    },
-                    child: const Text('Right'),
+                    
                   ),
-                ),
               ],
             ),
           ],
-        );
+      );
       },
     );
   }
