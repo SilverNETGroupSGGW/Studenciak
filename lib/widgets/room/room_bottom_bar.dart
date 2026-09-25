@@ -18,11 +18,10 @@ class RoomBottomBar extends StatelessWidget {
       height: 70,
       color: Colors.white.withValues(alpha: 0.4),
       child: Row(
+        mainAxisAlignment: MainAxisAlignment.spaceBetween,
         children: [
           left,
-
-          Expanded(child: center),
-
+          center,
           right,
         ],
       ),
