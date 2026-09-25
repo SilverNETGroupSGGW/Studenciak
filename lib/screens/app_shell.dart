@@ -38,15 +38,28 @@ class AppShell extends StatelessWidget {
 
             RoomSwitcher(
               roomController: roomController,
-              pouController: pouController,
             ),
 
             Expanded(
-              child: ListenableBuilder(
-                listenable: roomController,
-                builder: (context, _) {
-                  return _buildRoom();
+              child: GestureDetector(
+                behavior: HitTestBehavior.opaque,
+                onHorizontalDragEnd: (details) async {
+                  final velocity = details.primaryVelocity ?? 0;
+                  if (velocity == 0) return;
+
+                  await pouController.switchSleepState(false);
+                  if (velocity > 0) {
+                    roomController.previous();
+                  } else {
+                    roomController.next();
+                  }
                 },
+                child: ListenableBuilder(
+                  listenable: roomController,
+                  builder: (context, _) {
+                    return _buildRoom();
+                  },
+                ),
               ),
             ),
           ],
