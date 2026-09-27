@@ -31,38 +31,37 @@ class UpperBar extends StatelessWidget {
         return Container(
           color: Colors.white.withValues(alpha: 0.4),
           padding: const EdgeInsets.all(16),
-          child: GestureDetector(
-            behavior: HitTestBehavior.opaque,
-            onTap: () {
-              showDialog(
-                context: context,
-                builder: (context) => StatusScreen(pou: pou),
-              );
-            },
-            child: SizedBox(
-              height: 60,
-              child: Stack(
-                alignment: Alignment.center,
-                children: [
-                  // Money - maksymalnie z lewej
-                  Align(
-                    alignment: Alignment.centerLeft,
-                    child: MoneyWidget(money: pou.money),
-                  ),
+          child: SizedBox(
+            height: 60,
+            child: Stack(
+              alignment: Alignment.center,
+              children: [
+                // Money - maksymalnie z lewej
+                Align(
+                  alignment: Alignment.centerLeft,
+                  child: MoneyWidget(money: pou.money),
+                ),
 
-                  // Staty
-                  Align(
-                    alignment: Alignment.center,
+                // Staty
+                Align(
+                  alignment: Alignment.center,
+                  child: GestureDetector(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => StatusScreen(pou: pou),
+                      );
+                    },
                     child: FeatureBar(pouController: pouController),
                   ),
+                ),
 
-                  // Level - maksymalnie z prawej
-                  Align(
-                    alignment: Alignment.centerRight,
-                    child: LevelWidget(pouController: pouController),
-                  ),
-                ],
-              ),
+                // Level - maksymalnie z prawej
+                Align(
+                  alignment: Alignment.centerRight,
+                  child: LevelWidget(pouController: pouController),
+                ),
+              ],
             ),
           ),
         );
