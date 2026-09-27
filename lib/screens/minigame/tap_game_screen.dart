@@ -134,14 +134,16 @@ class _TapGameScreenState extends State<TapGameScreen> {
                       ],
                     ),
 
+                    const SizedBox(height: 32),
+
                     Text(
                       '${gameController.timeLeft}',
                       style: const TextStyle(fontSize: 30),
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 32),
                     _buildGrid(firstColor, secondColor),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 32),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
