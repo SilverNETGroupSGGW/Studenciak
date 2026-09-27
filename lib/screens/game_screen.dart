@@ -84,10 +84,10 @@ class GameScreen extends StatelessWidget {
                   ),
                   right: IconButton(
                     onPressed: () {
-                      
+                      // TODO: Implement achievements functionality 
                     },
                     icon: Image.asset(
-                        'lib/assets/icons/placeholder.png',
+                        'lib/assets/icons/room/trophy.png',
                         width: 50,
                         height: 50,
                       ),
