@@ -102,10 +102,10 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                       ],
                     ),
 
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 32),
 
                     Text(
-                      'Time: ${gameController.timeLeft}s',
+                      'Pozostało: ${gameController.timeLeft}s',
                       style: const TextStyle(fontSize: 30),
                     ),
                     const SizedBox(height: 16),
@@ -114,7 +114,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                     const SizedBox(height: 16),
 
                     ConstrainedBox(
-                      constraints: const BoxConstraints(maxWidth: 500),
+                      constraints: const BoxConstraints(maxWidth: 300),
                       child: TextField(
                         controller: textController,
                         onChanged: gameController.updateText,
@@ -125,13 +125,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                         ),
                       ),
                     ),
-                    const SizedBox(height: 16),
-
-                    Text(
-                      'Errors: ${gameController.errors}',
-                      style: const TextStyle(fontSize: 20),
-                    ),
-                    const SizedBox(height: 16),
+                    const SizedBox(height: 32),
 
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
