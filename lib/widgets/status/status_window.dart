@@ -20,23 +20,23 @@ class StatusScreen extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              'Student Status',
+              'Status studenta',
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
 
             const SizedBox(height: 20),
 
-            Text('HP: ${pou.hp}'),
-            Text('Energy: ${pou.energy}'),
-            Text('Hunger: ${pou.hunger}'),
-            Text('Happiness: ${pou.happiness}'),
-            Text('Weight: ${pou.weight}'),
-            Text('Cleanliness: ${pou.cleanliness}'),
-            Text('Education: ${pou.education}'),
-            Text('Experience: ${pou.experience}'),
+            Text('Zdrowie: ${pou.hp}'),
+            Text('Energia: ${pou.energy}'),
+            Text('Głód: ${pou.hunger}'),
+            Text('Szczęście: ${pou.happiness}'),
+            Text('Waga: ${pou.weight}'),
+            Text('Czystość: ${pou.cleanliness}'),
+            Text('Edukacja: ${pou.education}'),
+            Text('Doświadczenie: ${pou.experience}'),
 
-            Text('Is sleeping: ${pou.isSleeping ? "Yes" : "No"}'),
-            Text('Is taking shower: ${pou.isTakingShower ? "Yes" : "No"}'),
+            Text('Śpi: ${pou.isSleeping ? "Tak" : "Nie"}'),
+            Text('Bierze prysznic: ${pou.isTakingShower ? "Tak" : "Nie"}'),
 
             const SizedBox(height: 20),
 
@@ -44,7 +44,7 @@ class StatusScreen extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('Close'),
+              child: const Text('Zamknij'),
             ),
           ],
         ),

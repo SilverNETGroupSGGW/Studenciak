@@ -153,7 +153,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                             );
                             Navigator.pop(context);
                           },
-                          child: const Text('Quit'),
+                          child: const Text('Zamknij'),
                         ),
                       ],
                     ),

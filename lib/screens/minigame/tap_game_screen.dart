@@ -162,7 +162,7 @@ class _TapGameScreenState extends State<TapGameScreen> {
                             );
                             Navigator.pop(context);
                           },
-                          child: const Text('Quit'),
+                          child: const Text('Zamknij'),
                         ),
                       ],
                     ),

@@ -63,7 +63,7 @@ class ShopItemTile extends StatelessWidget {
                   ElevatedButton(
                     onPressed: unlocked ? onBuy : null,
                     child: Text(
-                      unlocked ? 'BUY' : 'LVL ${item.levelRequirement}',
+                      unlocked ? 'Kup' : 'LVL ${item.levelRequirement}',
                     ),
                   ),
                 ],
