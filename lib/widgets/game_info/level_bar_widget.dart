@@ -35,7 +35,7 @@ class LevelBarWidget {
         crossAxisAlignment: CrossAxisAlignment.center,
         children: [
           Text(
-            'Natępny poziom za: ${(nextLevelExperience - pou.experience).ceil()} XP',
+            'Następny poziom za: ${(nextLevelExperience - pou.experience).ceil()} XP',
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
