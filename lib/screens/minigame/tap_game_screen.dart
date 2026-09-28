@@ -107,14 +107,22 @@ class _TapGameScreenState extends State<TapGameScreen> {
 
         return Scaffold(
           body: Stack(
-            fit: // fill game screen size
+            fit:
                 StackFit.expand,
             children: [
               SafeArea(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-                    // display money and experience rewards
+
+                    if (!gameController.isRunning) ...[
+                      const Text(
+                        'Koniec czasu!',
+                        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                      ),
+                      const SizedBox(height: 16),
+                    ],
+
                     Row(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
@@ -134,16 +142,29 @@ class _TapGameScreenState extends State<TapGameScreen> {
                     const SizedBox(height: 16),
                     _buildGrid(firstColor, secondColor),
                     const SizedBox(height: 16),
-                    ElevatedButton(
-                      onPressed: () {
-                        gameController.stopGame();
-                        widget.pouController.receiveGameRewards(
-                          gameController.moneyReward,
-                          gameController.experienceReward,
-                        );
-                        Navigator.pop(context);
-                      },
-                      child: const Text('Quit'),
+
+                    Row(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        ElevatedButton(
+                          onPressed: () {
+                            gameController.startGame();
+                          },
+                          child: const Text('Restart'),
+                        ),
+                        const SizedBox(width: 16),
+                        ElevatedButton(
+                          onPressed: () {
+                            gameController.stopGame();
+                            widget.pouController.receiveGameRewards(
+                              gameController.moneyReward,
+                              gameController.experienceReward,
+                            );
+                            Navigator.pop(context);
+                          },
+                          child: const Text('Quit'),
+                        ),
+                      ],
                     ),
                   ],
                 ),

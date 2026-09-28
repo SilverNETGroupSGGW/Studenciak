@@ -61,14 +61,13 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
           mainAxisSize:
               MainAxisSize.min, // Row zajmuje tylko tyle miejsca, ile potrzeba
           children: [
-            // LEWA STRZAŁKA
-            IconButton(
-              onPressed: previousItem,
-              icon: const Icon(Icons.chevron_left, size: 40),
-            ),
+            if (widget.items.length > 1) ...[
+              IconButton(
+                onPressed: previousItem,
+                icon: const Icon(Icons.chevron_left, size: 40),
+              ),
+            ],
 
-            // oddzielnie dragable jako child, żeby nie było problemów z drag and drop
-            // ITEM
             Draggable<ConsumableItem>(
               data: consumableIitem,
 
@@ -93,17 +92,17 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
                 height: 50,
               ),
             ),
-            // QUANTITY
             Text(
               "x${inventoryItem.quantity}",
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
             ),
 
-            // PRAWA STRZAŁKA
-            IconButton(
-              onPressed: nextItem,
-              icon: const Icon(Icons.chevron_right, size: 40),
-            ),
+            if (widget.items.length > 1) ...[
+              IconButton(
+                onPressed: nextItem,
+                icon: const Icon(Icons.chevron_right, size: 40),
+              ),
+            ],
           ],
         ),
       ),
