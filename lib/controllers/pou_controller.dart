@@ -9,6 +9,7 @@ import 'package:pou_student/widgets/hunger_animation.dart';
 import 'package:pou_student/widgets/student/shake_widget.dart';
 import '../config/model_config.dart';
 import 'package:pou_student/helpers/daily_task_generator.dart';
+import 'package:pou_student/helpers/notification_service.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
@@ -40,6 +41,17 @@ class PouController extends ChangeNotifier {
   Future<void> savePou(Pou pou) async {
     _pou = pou;
     await repository.savePou(pou);
+
+    await NotificationService.cancelEnergyNotification();
+    await NotificationService.cancelHungerNotification();
+    await NotificationService.cancelHappinessNotification();
+
+    if (!_pou!.isSleeping) {
+      await NotificationService.scheduleEnergyNotification(_pou!.energy);
+      await NotificationService.scheduleHungerNotification(_pou!.hunger);
+      await NotificationService.scheduleHappinessNotification(_pou!.happiness);
+    }
+
     notifyListeners();
   }
 

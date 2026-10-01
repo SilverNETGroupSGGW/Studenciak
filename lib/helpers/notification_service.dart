@@ -13,7 +13,28 @@ class NotificationService {
     await _notificationsPlugin.initialize(
       settings: initSettings,
     );
+
+    final androidImplementation = _notificationsPlugin
+        .resolvePlatformSpecificImplementation<AndroidFlutterLocalNotificationsPlugin>();
+    await androidImplementation?.requestNotificationsPermission();
+    await androidImplementation?.requestExactAlarmsPermission();
   }
+
+  /*static Future<void> showTestNotification() async {
+    await _notificationsPlugin.show(
+      id: 999,
+      title: 'Test powiadomień',
+      body: 'OK',
+      notificationDetails: const NotificationDetails(
+        android: AndroidNotificationDetails(
+          'student_health_channel',
+          'Powiadomienia',
+          importance: Importance.max,
+          priority: Priority.high,
+        ),
+      ),
+    );
+  }*/
 
   static Future<void> _scheduleGenericNotification({
     required int id,
@@ -21,6 +42,7 @@ class NotificationService {
     required String body,
     required Duration delay,
   }) async {
+    if (delay.inSeconds <= 0) return;
     final scheduledDate = tz.TZDateTime.now(tz.local).add(delay);
 
     await _notificationsPlugin.zonedSchedule(
@@ -40,10 +62,10 @@ class NotificationService {
     );
   }
 
-
   static Future<void> scheduleEnergyNotification(int currentEnergy) async {
-    final delay = Duration(minutes: currentEnergy) + const Duration(hours: 24);
-
+    final delay = currentEnergy <= 0
+        ? const Duration(seconds: 30)
+        : Duration(minutes: currentEnergy) + const Duration(hours: 24);
     await _scheduleGenericNotification(
       id: 1,
       title: 'Zagrożenie',
@@ -53,7 +75,10 @@ class NotificationService {
   }
 
   static Future<void> scheduleHungerNotification(int currentHunger) async {
-    final delay = Duration(minutes: currentHunger);
+    final delay = currentHunger <= 0
+        ? const Duration(seconds: 30)
+        : Duration(minutes: currentHunger);
+
     await _scheduleGenericNotification(
       id: 2,
       title: 'Burczy w brzuchu',
@@ -63,7 +88,10 @@ class NotificationService {
   }
 
   static Future<void> scheduleHappinessNotification(int currentHappiness) async {
-    final delay = Duration(minutes: currentHappiness);
+    final delay = currentHappiness <= 0
+        ? const Duration(seconds: 30)
+        : Duration(minutes: currentHappiness);
+
     await _scheduleGenericNotification(
       id: 3,
       title: '"Nie, nie jest ok"',
@@ -77,5 +105,5 @@ class NotificationService {
   static Future<void> cancelEnergyNotification() async => await _notificationsPlugin.cancel(id: 1);
   static Future<void> cancelHungerNotification() async => await _notificationsPlugin.cancel(id: 2);
   static Future<void> cancelHappinessNotification() async => await _notificationsPlugin.cancel(id: 3);
-  //cancellation XYZNotification
+//cancellation XYZNotification
 }
