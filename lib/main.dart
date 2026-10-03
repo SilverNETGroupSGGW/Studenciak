@@ -7,9 +7,13 @@ import 'controllers/inventory_controller.dart';
 import 'repositories/item_repository.dart';
 import 'controllers/shop_controller.dart';
 import 'controllers/room_controller.dart';
+import 'helpers/notification_service.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  await NotificationService.init();
+  //await NotificationService.showTestNotification();
 
   final database = AppDatabase();
   await database.init();
