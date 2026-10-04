@@ -40,17 +40,7 @@ class GameScreen extends StatelessWidget {
                 ),
 
                 RoomBottomBar(
-                  left: IconButton(
-                    onPressed: () {
-                      
-                    },
-                    icon: Image.asset(
-                        'lib/assets/icons/placeholder.png',
-                        width: 50,
-                        height: 50,
-                      ),
-                  ),
-                  center: IconButton(
+                  left:  IconButton(
                     onPressed: () {
 
                       if ( pouController.pou?.energy == 0 ) {
@@ -60,9 +50,11 @@ class GameScreen extends StatelessWidget {
                             title: const Text('Brak energii!', textAlign: TextAlign.center),
                             content: const Text('Student nie ma energii, aby zagrać w grę (zdarzenie niemal niemożliwe w prawdziwym życiu).', textAlign: TextAlign.center),
                             actions: [
-                              TextButton(
-                                onPressed: () => Navigator.of(context).pop(),
-                                child: const Text('OK'),
+                              Center(
+                                child: ElevatedButton(   
+                                  onPressed: () => Navigator.of(context).pop(),
+                                  child: const Text('OK'),
+                                ),
                               ),
                             ],
                           ),
@@ -81,6 +73,8 @@ class GameScreen extends StatelessWidget {
                         width: 50,
                         height: 50,
                       ),
+                  ),
+                  center: SizedBox(
                   ),
                   right: IconButton(
                     onPressed: () {
