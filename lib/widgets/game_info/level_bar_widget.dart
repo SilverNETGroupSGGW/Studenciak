@@ -39,7 +39,7 @@ class LevelBarWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          LinearProgressIndicator(value: progress, minHeight: 10),
+          LinearProgressIndicator(value: progress, minHeight: 10, color: Color.fromARGB(255, 0, 50, 40)),
           const SizedBox(height: 8),
           Text(
             '${pou.experience} / ${nextLevelExperience.ceil()} XP',
@@ -54,7 +54,12 @@ class LevelBarWidget {
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: const Text('Zamknij'),
+            child: ElevatedButton(
+              onPressed: () {
+                Navigator.of(context).pop();
+              },
+              child: const Text('Zamknij'),
+            ),
           ),
         ),
       ]
