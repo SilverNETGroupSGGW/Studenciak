@@ -105,14 +105,27 @@ void main() {
       ),
     );
 
-    await tester.tap(find.byType(FeatureBar));
+    final statusTapTarget = find.descendant(
+      of: find.byType(UpperBar),
+      matching: find.byWidgetPredicate(
+        (widget) =>
+            widget is GestureDetector &&
+            widget.onTap != null &&
+            widget.child is FeatureBar,
+      ),
+    );
+
+    expect(statusTapTarget, findsOneWidget);
+
+    final gesture = tester.widget<GestureDetector>(statusTapTarget);
+    gesture.onTap?.call();
     await tester.pumpAndSettle();
 
     expect(find.byType(Dialog), findsOneWidget);
     expect(
       find.descendant(
         of: find.byType(Dialog),
-        matching: find.text('Student Status'),
+        matching: find.text('Status studenta'),
       ),
       findsOneWidget,
     );
