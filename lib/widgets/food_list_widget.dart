@@ -18,7 +18,7 @@ class FoodListWidget extends StatelessWidget {
             height: 50,
           ),
           title: Text(inventoryItem.item.name),
-          subtitle: Text('Quantity: ${inventoryItem.quantity}'),
+          subtitle: Text('Ilość: ${inventoryItem.quantity}'),
         );
       },
     );
@@ -38,7 +38,7 @@ class FoodListWidget extends StatelessWidget {
           mainAxisSize: MainAxisSize.min,
           children: [
             const Text(
-              'Items',
+              'Twoje jedzenie',
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
 
@@ -52,7 +52,7 @@ class FoodListWidget extends StatelessWidget {
               onPressed: () {
                 Navigator.pop(context);
               },
-              child: const Text('Close'),
+              child: const Text('Zamknij'),
             ),
           ],
         ),
