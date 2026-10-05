@@ -7,6 +7,8 @@ import 'controllers/inventory_controller.dart';
 import 'repositories/item_repository.dart';
 import 'controllers/shop_controller.dart';
 import 'controllers/room_controller.dart';
+import 'controllers/achievement_controller.dart';
+import 'repositories/achievement_repository.dart';
 import 'helpers/notification_service.dart';
 
 Future<void> main() async {
@@ -19,10 +21,14 @@ Future<void> main() async {
   await database.init();
 
   final pouRepository = PouRepository(database);
+  final itemRepository = ItemRepository(database);
+  final achievementRepository = AchievementRepository(database);
+
   final pouController = PouController(pouRepository);
 
-  final itemRepository = ItemRepository(database);
   final inventoryController = InventoryController(itemRepository);
+
+  final achievementController = AchievementController();
 
   final roomController = RoomController();
 
