@@ -28,7 +28,7 @@ Future<void> main() async {
 
   final inventoryController = InventoryController(itemRepository);
 
-  final achievementController = AchievementController();
+  final achievementController = AchievementController(repository: achievementRepository);
 
   final roomController = RoomController();
 
@@ -46,6 +46,7 @@ Future<void> main() async {
       inventoryController: inventoryController,
       shopController: shopController,
       roomController: roomController,
+      achievementController: achievementController,
     ),
   );
 }

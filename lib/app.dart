@@ -4,12 +4,14 @@ import 'package:pou_student/screens/app_shell.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
 import 'package:pou_student/controllers/room_controller.dart';
+import 'package:pou_student/controllers/achievement_controller.dart';
 
 class PouApp extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
   final ShopController shopController;
   final RoomController roomController;
+  final AchievementController achievementController;
 
   const PouApp({
     super.key,
@@ -17,6 +19,7 @@ class PouApp extends StatelessWidget {
     required this.inventoryController,
     required this.shopController,
     required this.roomController,
+    required this.achievementController,
   });
 
   @override
@@ -27,6 +30,7 @@ class PouApp extends StatelessWidget {
         inventoryController: inventoryController,
         shopController: shopController,
         roomController: roomController,
+        achievementController: achievementController,
       ),
     );
   }
