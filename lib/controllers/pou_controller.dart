@@ -279,6 +279,10 @@ class PouController extends ChangeNotifier {
       }
     }
 
+    if (newWeight > 110 || newWeight < 55) {
+      newHp = (newHp - minutes).clamp(0, ModelConfig.maxHp);
+    }
+
     final updatedPou = _pou!.copyWith(
       hunger: newHunger,
       happiness: newHappiness,
