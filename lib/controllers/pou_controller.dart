@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:pou_student/models/item/consumable_item.dart';
 import 'dart:math';
+import 'dart:async';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
@@ -20,6 +21,7 @@ class PouController extends ChangeNotifier {
   Pou? get pou => _pou;
 
   bool hasBubbles = false;
+  Timer? _gameTickTimer;
 
   PouController(this.repository, {this.inventoryController});
 
@@ -34,6 +36,13 @@ class PouController extends ChangeNotifier {
     _pou = await repository.getOrCreatePou();
 
     await applyTimeDecay();
+    _gameTickTimer?.cancel();
+
+    _gameTickTimer = Timer.periodic(const Duration(seconds: 30), (timer) async {
+      if (_pou != null) {
+        await applyTimeDecay();
+      }
+    });
 
     notifyListeners();
   }
@@ -424,5 +433,11 @@ class PouController extends ChangeNotifier {
       taskFailed: false,
     );
     await savePou(updatedPou);
+  }
+
+  @override
+  void dispose() {
+    _gameTickTimer?.cancel();
+    super.dispose();
   }
 }
