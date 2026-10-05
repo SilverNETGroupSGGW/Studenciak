@@ -11,6 +11,7 @@ import '../screens/game_screen.dart';
 import '../controllers/inventory_controller.dart';
 import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
+import '../controllers/achievement_controller.dart';
 import '../widgets/room/room_switcher.dart';
 
 class AppShell extends StatelessWidget {
@@ -18,6 +19,7 @@ class AppShell extends StatelessWidget {
   final InventoryController inventoryController;
   final ShopController shopController;
   final RoomController roomController;
+  final AchievementController achievementController;
 
   const AppShell({
     super.key,
@@ -25,6 +27,7 @@ class AppShell extends StatelessWidget {
     required this.inventoryController,
     required this.shopController,
     required this.roomController,
+    required this.achievementController,
   });
 
   @override
