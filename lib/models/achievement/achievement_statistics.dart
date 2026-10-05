@@ -13,8 +13,8 @@ class AchievementStatistics {
   final int level;
 
   // minigames
-  final int tapGamesPlayed;
-  final int typingGamesPlayed;
+  final int tapGamesWon;
+  final int typingGamesWon;
 
   // university
   final int completedTasks;
@@ -26,8 +26,8 @@ class AchievementStatistics {
     this.moneyEarned = 0,
     this.itemsBought = 0,
     this.level = 1,
-    this.tapGamesPlayed = 0,
-    this.typingGamesPlayed = 0,
+    this.tapGamesWon = 0,
+    this.typingGamesWon = 0,
     this.completedTasks = 0,
   });
 
@@ -38,8 +38,8 @@ class AchievementStatistics {
     int? moneyEarned,
     int? itemsBought,
     int? level,
-    int? tapGamesPlayed,
-    int? typingGamesPlayed,
+    int? tapGamesWon,
+    int? typingGamesWon,
     int? completedTasks,
   }) {
     return AchievementStatistics(
@@ -49,8 +49,8 @@ class AchievementStatistics {
       moneyEarned: moneyEarned ?? this.moneyEarned,
       itemsBought: itemsBought ?? this.itemsBought,
       level: level ?? this.level,
-      tapGamesPlayed: tapGamesPlayed ?? this.tapGamesPlayed,
-      typingGamesPlayed: typingGamesPlayed ?? this.typingGamesPlayed,
+      tapGamesWon: tapGamesWon ?? this.tapGamesWon,
+      typingGamesWon: typingGamesWon ?? this.typingGamesWon,
       completedTasks: completedTasks ?? this.completedTasks,
     );
   }
