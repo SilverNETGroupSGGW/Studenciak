@@ -5,7 +5,7 @@ class Achievement {
   final String description;
   final List<int> milestones;
 
-  Achievement({
+  const Achievement({
     required this.id,
     required this.title,
     required this.description,
