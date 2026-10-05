@@ -9,7 +9,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 12,
+      version: 13,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -52,6 +52,30 @@ class AppDatabase {
             PRIMARY KEY (room, item_id)
           )
         ''');
+
+        await db.execute('''
+          CREATE TABLE achievement_statistics (
+            id INTEGER PRIMARY KEY,
+            consumedPIWO INTEGER NOT NULL DEFAULT 0,
+            showersTaken INTEGER NOT NULL DEFAULT 0,
+            foodEaten INTEGER NOT NULL DEFAULT 0,
+            moneyEarned INTEGER NOT NULL DEFAULT 0,
+            itemsBought INTEGER NOT NULL DEFAULT 0,
+            level INTEGER NOT NULL DEFAULT 1,
+            tapGamesWon INTEGER NOT NULL DEFAULT 0,
+            typingGamesWon INTEGER NOT NULL DEFAULT 0,
+            completedTasks INTEGER NOT NULL DEFAULT 0
+          )
+        ''');
+
+        await db.execute('''
+          CREATE TABLE achievement_progress (
+            achievementId TEXT PRIMARY KEY,
+            value INTEGER NOT NULL DEFAULT 0,
+            completedMilestones INTEGER NOT NULL DEFAULT 0,
+            completedAt INTEGER
+          )'''
+        );
       },
 
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -156,7 +180,33 @@ class AppDatabase {
           );
           await db.execute('ALTER TABLE pou ADD COLUMN taskDescription TEXT');
         }
-      },
+      
+        if (oldVersion < 13) {
+          await db.execute('''
+            CREATE TABLE achievement_statistics (
+              id INTEGER PRIMARY KEY,
+              consumedPIWO INTEGER NOT NULL DEFAULT 0,
+              showersTaken INTEGER NOT NULL DEFAULT 0,
+              foodEaten INTEGER NOT NULL DEFAULT 0,
+              moneyEarned INTEGER NOT NULL DEFAULT 0,
+              itemsBought INTEGER NOT NULL DEFAULT 0,
+              level INTEGER NOT NULL DEFAULT 1,
+              tapGamesWon INTEGER NOT NULL DEFAULT 0,
+              typingGamesWon INTEGER NOT NULL DEFAULT 0,
+              completedTasks INTEGER NOT NULL DEFAULT 0
+            )
+          ''');
+
+        await db.execute('''
+          CREATE TABLE achievement_progress (
+            achievementId TEXT PRIMARY KEY,
+            value INTEGER NOT NULL DEFAULT 0,
+            completedMilestones INTEGER NOT NULL DEFAULT 0,
+            completedAt INTEGER
+          )'''
+        );
+      }
+    },
     );
   }
 }
