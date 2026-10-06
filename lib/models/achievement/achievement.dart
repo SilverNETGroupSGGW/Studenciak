@@ -2,12 +2,14 @@ class Achievement {
 
   final String id;
   final String title;
+  final AchievementType type;
   final String description;
   final List<int> milestones;
 
   const Achievement({
     required this.id,
     required this.title,
+    required this.type,
     required this.description,
     required this.milestones,
   });
@@ -28,3 +30,10 @@ class AchievementProgress {
   });
 }
 
+enum AchievementType {
+    lifestyle,
+    economy,
+    progression,
+    minigames,
+    university,
+}
