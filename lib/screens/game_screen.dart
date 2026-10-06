@@ -67,7 +67,10 @@ class GameScreen extends StatelessWidget {
                         showDialog(
                         context: context,
                         builder: (context) =>
-                            GameSelectionWidget(pouController: pouController),
+                            GameSelectionWidget(
+                              pouController: pouController,
+                              achievementController: achievementController,
+                            ),
                         );
                       }
                     },
