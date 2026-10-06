@@ -68,6 +68,7 @@ class GameSelectionWidget extends StatelessWidget {
                         MaterialPageRoute(
                           builder: (_) => TypingGameScreen(
                             pouController: pouController,
+                            achievementController: achievementController,
                           ),
                         ),
                       );
