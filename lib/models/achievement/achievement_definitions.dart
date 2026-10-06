@@ -16,6 +16,27 @@ const achievementDefinitions = <Achievement>[
     milestones: [5, 25, 100],
   ),
   Achievement(
+    id: 'food_eaten',
+    type: AchievementType.lifestyle,
+    title: 'Smacznego!',
+    description: 'Zjedz X produktów',
+    milestones: [5, 25, 100],
+  ),
+  Achievement(
+    id: 'consumed_piwo',
+    type: AchievementType.lifestyle,
+    title: 'Koneser',
+    description: 'Wypij X piw',
+    milestones: [1, 10, 50],
+  ),
+  Achievement(
+    id: 'items_bought',
+    type: AchievementType.economy,
+    title: 'Zakupy',
+    description: 'Kup X przedmiotów',
+    milestones: [1, 10, 50],
+  ),
+  Achievement(
     id: 'tap_games_won',
     type: AchievementType.minigames,
     title: 'Klik, klik, klik!',
@@ -42,5 +63,12 @@ const achievementDefinitions = <Achievement>[
     title: 'Student z doświadczeniem akademickim',
     description: 'Osiągnij poziom X',
     milestones: [2, 5, 10],
+  ),
+  Achievement(
+    id: 'completed_tasks',
+    type: AchievementType.university,
+    title: 'Sumienny student',
+    description: 'Ukończ X zadań dziennych',
+    milestones: [1, 5, 25],
   ),
 ];
