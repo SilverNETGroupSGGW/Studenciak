@@ -24,22 +24,33 @@ Future<void> main() async {
   final itemRepository = ItemRepository(database);
   final achievementRepository = AchievementRepository(database);
 
-  final pouController = PouController(pouRepository);
-
   final inventoryController = InventoryController(itemRepository);
 
-  final achievementController = AchievementController(repository: achievementRepository);
+  final achievementController = AchievementController(
+    repository: achievementRepository,
+  );
+
+  final pouController = PouController(
+    pouRepository,
+    achievementController,
+  );
 
   final roomController = RoomController();
 
   final shopController = ShopController(
     pouController: pouController,
     inventoryController: inventoryController,
+    achievementController: achievementController,
   );
 
   await pouController.loadPou();
   await inventoryController.loadInventory();
   await achievementController.load();
+
+  final pou = pouController.pou;
+  if (pou != null) {
+    await achievementController.syncLevel(pou.level);
+  }
 
   runApp(
     PouApp(
