@@ -1,16 +1,19 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/pou_controller.dart';
+import '../../controllers/achievement_controller.dart';
 import '../../controllers/minigames/typing_game_controller.dart';
 import '../../widgets/game_info/money_widget.dart';
 import '../../widgets/game_info/experience_widget.dart';
 
 class TypingGameScreen extends StatefulWidget {
   final PouController pouController;
+  final AchievementController achievementController;
 
   const TypingGameScreen({
     super.key,
     required this.pouController,
+    required this.achievementController,
   });
 
   @override
@@ -20,6 +23,7 @@ class TypingGameScreen extends StatefulWidget {
 class _TypingGameScreenState extends State<TypingGameScreen> {
   late final TypingGameController gameController;
   late final TextEditingController textController;
+  bool hasRecordedWin = false;
 
   @override
   void initState() {
@@ -42,28 +46,25 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
   Widget _buildPhrase() {
     return Wrap(
       alignment: WrapAlignment.center,
-      children: List.generate(
-        gameController.phrase.length,
-        (index) {
-          Color color = Colors.black;
+      children: List.generate(gameController.phrase.length, (index) {
+        Color color = Colors.black;
 
-          if (index < gameController.typedText.length) {
-            color = gameController.typedText[index] ==
-                    gameController.phrase[index]
-                ? Colors.green
-                : Colors.red;
-          }
+        if (index < gameController.typedText.length) {
+          color =
+              gameController.typedText[index] == gameController.phrase[index]
+              ? Colors.green
+              : Colors.red;
+        }
 
-          return Text(
-            gameController.phrase[index],
-            style: TextStyle(
-              fontSize: 28,
-              fontWeight: FontWeight.bold,
-              color: color,
-            ),
-          );
-        },
-      ),
+        return Text(
+          gameController.phrase[index],
+          style: TextStyle(
+            fontSize: 28,
+            fontWeight: FontWeight.bold,
+            color: color,
+          ),
+        );
+      }),
     );
   }
 
@@ -72,6 +73,16 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
     return ListenableBuilder(
       listenable: gameController,
       builder: (context, _) {
+        if (gameController.isFinished &&
+            gameController.success &&
+            !hasRecordedWin) {
+          widget.achievementController.updateStatistics(
+            typingGamesWonIncrement: 1,
+          );
+
+          hasRecordedWin = true;
+        }
+
         return Scaffold(
           body: SafeArea(
             child: Center(
@@ -133,9 +144,10 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                         ElevatedButton(
                           onPressed: () {
                             textController.clear();
+                            hasRecordedWin = false;
                             gameController.startGame();
                           },
-                          child: const Text('Restart'),
+                          child: const Text('Zagraj ponownie'),
                         ),
                         const SizedBox(width: 16),
                         ElevatedButton(

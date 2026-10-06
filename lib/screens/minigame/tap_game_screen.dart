@@ -3,12 +3,18 @@ import '../../controllers/pou_controller.dart';
 import '../../controllers/minigames/tap_game_controller.dart';
 import '../../widgets/game_info/money_widget.dart';
 import '../../widgets/game_info/experience_widget.dart';
+import '../../controllers/achievement_controller.dart';
 import 'dart:math';
 
 class TapGameScreen extends StatefulWidget {
   final PouController pouController;
+  final AchievementController achievementController;
 
-  const TapGameScreen({super.key, required this.pouController});
+  const TapGameScreen({
+    super.key,
+    required this.pouController,
+    required this.achievementController,
+  });
 
   @override
   State<TapGameScreen> createState() => _TapGameScreenState();
@@ -101,24 +107,33 @@ class _TapGameScreenState extends State<TapGameScreen> {
       listenable: gameController,
       builder: (context, _) {
         if (gameController.successfulRounds != lastSuccessfulRound) {
+          final newlyWonRounds =
+              gameController.successfulRounds - lastSuccessfulRound;
           lastSuccessfulRound = gameController.successfulRounds;
           _randomizeColors();
+
+          if (newlyWonRounds > 0) {
+            widget.achievementController.updateStatistics(
+              tapGamesWonIncrement: newlyWonRounds,
+            );
+          }
         }
 
         return Scaffold(
           body: Stack(
-            fit:
-                StackFit.expand,
+            fit: StackFit.expand,
             children: [
               SafeArea(
                 child: Column(
                   mainAxisAlignment: MainAxisAlignment.center,
                   children: [
-
                     if (!gameController.isRunning) ...[
                       const Text(
                         'Koniec czasu!',
-                        style: TextStyle(fontSize: 30, fontWeight: FontWeight.bold),
+                        style: TextStyle(
+                          fontSize: 30,
+                          fontWeight: FontWeight.bold,
+                        ),
                       ),
                       const SizedBox(height: 16),
                     ],
