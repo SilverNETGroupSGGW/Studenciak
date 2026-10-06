@@ -93,7 +93,9 @@ class AppShell extends StatelessWidget {
         );
 
       case RoomType.games:
-        return GameScreen(pouController: pouController);
+        return GameScreen(
+          pouController: pouController, 
+          achievementController: achievementController);
 
       case RoomType.university:
         return UniScreen(

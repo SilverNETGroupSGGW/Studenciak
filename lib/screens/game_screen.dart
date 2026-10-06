@@ -2,11 +2,14 @@ import 'package:flutter/material.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../controllers/pou_controller.dart';
 import '../widgets/game_selection_widget.dart';
+import '../widgets/game_info/achievements_widget.dart';
+import '../controllers/achievement_controller.dart';
 
 class GameScreen extends StatelessWidget {
   final PouController pouController;
+  final AchievementController achievementController;
 
-  const GameScreen({super.key, required this.pouController});
+  const GameScreen({super.key, required this.pouController, required this.achievementController});
 
   @override
   Widget build(BuildContext context) {
@@ -78,7 +81,18 @@ class GameScreen extends StatelessWidget {
                   ),
                   right: IconButton(
                     onPressed: () {
-                      // TODO: Implement achievements functionality 
+                      showDialog(
+                        context: context,
+                        builder: (context) => Dialog(
+                          child: SizedBox(
+                            width: 400,
+                            height: 600,
+                            child: AchievementsWidget(
+                              achievementController: achievementController,
+                            ),
+                          ),
+                        ),
+                      );
                     },
                     icon: Image.asset(
                         'lib/assets/icons/room/trophy.png',
