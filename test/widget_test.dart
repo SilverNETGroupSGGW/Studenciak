@@ -9,6 +9,7 @@ import 'package:pou_student/models/pou.dart';
 import 'mocks/pou_repository_mock.dart';
 import 'package:pou_student/screens/app_shell.dart';
 import 'mocks/item_repository_mock.dart';
+import 'mocks/achievement_repository_mock.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
 import 'package:pou_student/widgets/room/upper_bar.dart';
 import 'package:pou_student/widgets/status/status_bar.dart';
@@ -16,11 +17,13 @@ import 'package:pou_student/widgets/status/status_bar.dart';
 import 'package:pou_student/models/inventory/initial_inventory.dart';
 import 'package:pou_student/controllers/room_controller.dart';
 import 'package:pou_student/screens/bathroom_screen.dart';
+import 'package:pou_student/controllers/achievement_controller.dart';
 
 void main() {
   testWidgets('App is initalized successfully', (tester) async {
     final pouRepository = MockPouRepository();
     final itemRepository = MockItemRepository();
+    final achievementRepository = MockAchievementRepository();
 
     when(() => pouRepository.getOrCreatePou()).thenAnswer(
       (_) async => Pou(
@@ -48,11 +51,13 @@ void main() {
       () => itemRepository.getInventory(),
     ).thenAnswer((_) async => initialInventory);
 
-    final pouController = PouController(pouRepository);
+    final achievementController = AchievementController(repository: achievementRepository);
+    final pouController = PouController(pouRepository, achievementController);
     final inventoryController = InventoryController(itemRepository);
     final shopController = ShopController(
       pouController: pouController,
       inventoryController: inventoryController,
+      achievementController: AchievementController(repository: achievementRepository),
     );
     final roomController = RoomController();
 
@@ -66,6 +71,7 @@ void main() {
           inventoryController: inventoryController,
           shopController: shopController,
           roomController: roomController,
+          achievementController: achievementController,
         ),
       ),
     );
@@ -73,6 +79,7 @@ void main() {
 
   testWidgets('Tapping UpperBar opens StatusScreen dialog', (tester) async {
     final pouRepository = MockPouRepository();
+    final achievement = MockAchievementRepository();
 
     when(() => pouRepository.getOrCreatePou()).thenAnswer(
       (_) async => Pou(
@@ -96,7 +103,8 @@ void main() {
       ),
     );
 
-    final pouController = PouController(pouRepository);
+    final achievementController = AchievementController(repository: achievement);
+    final pouController = PouController(pouRepository, achievementController);
     await pouController.loadPou();
 
     await tester.pumpWidget(
@@ -134,6 +142,7 @@ void main() {
   testWidgets('Bathroom soap is draggable', (tester) async {
     final pouRepository = MockPouRepository();
     final itemRepository = MockItemRepository();
+    final achievementRepository = MockAchievementRepository();
 
     when(() => pouRepository.getOrCreatePou()).thenAnswer(
       (_) async => Pou(
@@ -161,7 +170,8 @@ void main() {
       () => itemRepository.getInventory(),
     ).thenAnswer((_) async => initialInventory);
 
-    final pouController = PouController(pouRepository);
+    final achievementController = AchievementController(repository: achievementRepository);
+    final pouController = PouController(pouRepository, achievementController);
     final inventoryController = InventoryController(itemRepository);
 
     await pouController.loadPou();
