@@ -1,12 +1,18 @@
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
+import '../controllers/achievement_controller.dart';
 import '../screens/minigame/tap_game_screen.dart';
 import '../screens/minigame/typing_game_screen.dart';
 
 class GameSelectionWidget extends StatelessWidget {
   final PouController pouController;
+  final AchievementController achievementController;
 
-  const GameSelectionWidget({super.key, required this.pouController});
+  const GameSelectionWidget({
+    super.key, 
+    required this.pouController, 
+    required this.achievementController}
+  );
 
   @override
   Widget build(BuildContext context) {
@@ -40,7 +46,9 @@ class GameSelectionWidget extends StatelessWidget {
                         context,
                         MaterialPageRoute(
                           builder: (_) =>
-                              TapGameScreen(pouController: pouController),
+                              TapGameScreen(
+                                pouController: pouController, 
+                                achievementController: achievementController),
                         ),
                       );
                     },

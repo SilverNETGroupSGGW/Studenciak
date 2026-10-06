@@ -24,6 +24,7 @@ class AchievementsWidget extends StatelessWidget {
                 ? '${progress.completedMilestones}/${achievement.milestones.length}'
                 : '0/${achievement.milestones.length}',
           ),
+          leading: Text(progress != null ? progress.value.toString() : '0'), 
         );
       },
     );  
