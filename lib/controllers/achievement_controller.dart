@@ -32,68 +32,6 @@ class AchievementController extends ChangeNotifier {
     notifyListeners();
   }
 
-  Future<void> recordBeerConsumed() async {
-    await _updateStatistics(
-      _statistics.copyWith(consumedPIWO: _statistics.consumedPIWO + 1),
-    );
-  }
-
-  Future<void> recordShowerTaken() async {
-    await _updateStatistics(
-      _statistics.copyWith(showersTaken: _statistics.showersTaken + 1),
-    );
-  }
-
-  Future<void> recordFoodEaten() async {
-    await _updateStatistics(
-      _statistics.copyWith(foodEaten: _statistics.foodEaten + 1),
-    );
-  }
-
-  Future<void> recordMoneyEarned(int amount) async {
-    if (amount <= 0) {
-      throw ArgumentError.value(amount, 'amount', 'Must be greater than zero.');
-    }
-
-    await _updateStatistics(
-      _statistics.copyWith(moneyEarned: _statistics.moneyEarned + amount),
-    );
-  }
-
-  Future<void> recordItemBought() async {
-    await _updateStatistics(
-      _statistics.copyWith(itemsBought: _statistics.itemsBought + 1),
-    );
-  }
-
-  Future<void> recordTapGamePlayed() async {
-    await _updateStatistics(
-      _statistics.copyWith(tapGamesWon: _statistics.tapGamesWon + 1),
-    );
-  }
-
-  Future<void> recordTypingGamePlayed() async {
-    await _updateStatistics(
-      _statistics.copyWith(typingGamesWon: _statistics.typingGamesWon + 1),
-    );
-  }
-
-  Future<void> recordTaskCompleted() async {
-    await _updateStatistics(
-      _statistics.copyWith(completedTasks: _statistics.completedTasks + 1),
-    );
-  }
-
-  Future<void> updateLevel(int level) async {
-    if (level < 1) {
-      throw ArgumentError.value(level, 'level', 'Must be at least one.');
-    }
-    if (level <= _statistics.level) {
-      return;
-    }
-
-    await _updateStatistics(_statistics.copyWith(level: level));
-  }
 
   Future<void> _updateStatistics(AchievementStatistics statistics) async {
     _statistics = statistics;
