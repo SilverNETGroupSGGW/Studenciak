@@ -32,22 +32,53 @@ class AchievementController extends ChangeNotifier {
     notifyListeners();
   }
 
+  Future<void> updateStatistics({
+    int? showersTakenIncrement,
+    int? consumedPIWOIncrement,
+    int? foodEatenIncrement,
+    int? itemsBoughtIncrement,
+    int? completedTasksIncrement,
+    int? tapGamesWonIncrement,
+    int? typingGamesWonIncrement,
+    int? moneyEarnedIncrement,
+    int? levelIncrement,
+  }) async {
+    _statistics = _statistics.copyWith(
+      showersTaken: _statistics.showersTaken + (showersTakenIncrement ?? 0),
+      consumedPIWO:
+          _statistics.consumedPIWO + (consumedPIWOIncrement ?? 0),
+      foodEaten: _statistics.foodEaten + (foodEatenIncrement ?? 0),
+      itemsBought: _statistics.itemsBought + (itemsBoughtIncrement ?? 0),
+      completedTasks:
+          _statistics.completedTasks + (completedTasksIncrement ?? 0),
+      tapGamesWon: _statistics.tapGamesWon + (tapGamesWonIncrement ?? 0),
+      typingGamesWon:
+          _statistics.typingGamesWon + (typingGamesWonIncrement ?? 0),
+      moneyEarned: _statistics.moneyEarned + (moneyEarnedIncrement ?? 0),
+      level: _statistics.level + (levelIncrement ?? 0),
+    );
 
-  Future<void> _updateStatistics(AchievementStatistics statistics) async {
-    _statistics = statistics;
+    await _persistStatistics();
+  }
+
+  Future<void> syncLevel(int level) async {
+    if (_statistics.level == level) return;
+
+    _statistics = _statistics.copyWith(level: level);
+    await _persistStatistics();
+  }
+
+  Future<void> _persistStatistics() async {
     await repository.saveStatistics(_statistics);
 
-    for (final achievement in achievements) {
+    for (final achievement in achievementDefinitions) {
       final value = _valueFor(achievement);
-      final previous = _progress[achievement.id];
-      final progress = _evaluate(achievement, value, previous);
+      final previousProgress = _progress[achievement.id];
+      final newProgress = _evaluate(achievement, value, previousProgress);
 
-      if (previous == null ||
-          previous.value != progress.value ||
-          previous.completedMilestones != progress.completedMilestones ||
-          previous.completedAt != progress.completedAt) {
-        _progress[achievement.id] = progress;
-        await repository.saveProgress(progress);
+      if (newProgress != previousProgress) {
+        _progress[achievement.id] = newProgress;
+        await repository.saveProgress(newProgress);
       }
     }
 
@@ -59,6 +90,14 @@ class AchievementController extends ChangeNotifier {
       case 'first_shower':
       case 'showers_taken':
         return _statistics.showersTaken;
+      case 'consumed_piwo':
+        return _statistics.consumedPIWO;
+      case 'food_eaten':
+        return _statistics.foodEaten;
+      case 'items_bought':
+        return _statistics.itemsBought;
+      case 'completed_tasks':
+        return _statistics.completedTasks;
       case 'tap_games_won':
         return _statistics.tapGamesWon;
       case 'typing_games_won':
