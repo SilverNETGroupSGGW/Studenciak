@@ -4,16 +4,16 @@ import 'dart:math';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
-import 'inventory_controller.dart';
 import 'package:pou_student/widgets/hunger_animation.dart';
 import 'package:pou_student/widgets/student/shake_widget.dart';
 import '../config/model_config.dart';
 import 'package:pou_student/helpers/daily_task_generator.dart';
 import 'package:pou_student/helpers/notification_service.dart';
+import 'achievement_controller.dart';
 
 class PouController extends ChangeNotifier {
   final PouRepository repository;
-  InventoryController? inventoryController;
+  final AchievementController? achievementController;
 
   Pou? _pou;
 
@@ -21,7 +21,7 @@ class PouController extends ChangeNotifier {
 
   bool hasBubbles = false;
 
-  PouController(this.repository, {this.inventoryController});
+  PouController(this.repository, this.achievementController);
 
   void setBubblesState(bool state) {
     if (hasBubbles != state) {
@@ -39,8 +39,22 @@ class PouController extends ChangeNotifier {
   }
 
   Future<void> savePou(Pou pou) async {
+    final previousPou = _pou;
     _pou = pou;
     await repository.savePou(pou);
+
+    if (previousPou != null) {
+      if (pou.level != previousPou.level) {
+        await achievementController?.syncLevel(pou.level);
+      }
+
+      final moneyEarned = pou.money - previousPou.money;
+      if (moneyEarned > 0) {
+        await achievementController?.updateStatistics(
+          moneyEarnedIncrement: moneyEarned,
+        );
+      }
+    }
 
     await NotificationService.cancelEnergyNotification();
     await NotificationService.cancelHungerNotification();
@@ -172,6 +186,10 @@ class PouController extends ChangeNotifier {
     );
 
     await savePou(updatedPou);
+    await achievementController?.updateStatistics(foodEatenIncrement: 1);
+    if (item.id == 'beer') {
+      await achievementController?.updateStatistics(consumedPIWOIncrement: 1);
+    }
   }
 
   double experienceForLevel(int level) {
@@ -218,6 +236,11 @@ class PouController extends ChangeNotifier {
         taskDescription: "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
       );
       await savePou(_pou!);
+      if (passed) {
+        await achievementController?.updateStatistics(
+          completedTasksIncrement: 1,
+        );
+      }
     }
 
     if (minutes <= 0) return;
@@ -370,7 +393,9 @@ class PouController extends ChangeNotifier {
       hasBubbles = false;
     }
 
-    applyTimeDecay();
+    final startedShower = shower && !_pou!.isTakingShower;
+
+    await applyTimeDecay();
 
     final updatedPou = _pou!.copyWith(
       isTakingShower: shower,
@@ -378,6 +403,9 @@ class PouController extends ChangeNotifier {
     );
 
     await savePou(updatedPou);
+    if (startedShower) {
+      await achievementController?.updateStatistics(showersTakenIncrement: 1);
+    }
   }
 
   Future<void> assignNewDailyTask() async {
