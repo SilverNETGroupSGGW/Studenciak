@@ -39,6 +39,7 @@ Future<void> main() async {
 
   await pouController.loadPou();
   await inventoryController.loadInventory();
+  await achievementController.load();
 
   runApp(
     PouApp(
