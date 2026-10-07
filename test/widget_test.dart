@@ -69,6 +69,8 @@ void main() {
         ),
       ),
     );
+
+    pouController.dispose();
   });
 
   testWidgets('Tapping UpperBar opens StatusScreen dialog', (tester) async {
@@ -129,6 +131,8 @@ void main() {
       ),
       findsOneWidget,
     );
+
+    pouController.dispose();
   });
 
   testWidgets('Bathroom soap is draggable', (tester) async {
@@ -180,5 +184,7 @@ void main() {
       find.byWidgetPredicate((widget) => widget is Draggable<String>),
       findsOneWidget,
     );
+
+    pouController.dispose();
   });
 }
