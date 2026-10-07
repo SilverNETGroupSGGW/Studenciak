@@ -1,8 +1,10 @@
+import 'package:flutter/foundation.dart';
+
 import '../models/achievement/achievement.dart';
 import '../models/achievement/achievement_statistics.dart';
-import '../repositories/achievement_repository.dart';
-import 'package:flutter/foundation.dart';
 import '../models/achievement/achievement_definitions.dart';
+
+import '../repositories/achievement_repository.dart';
 
 class AchievementController extends ChangeNotifier {
   final AchievementRepository repository;

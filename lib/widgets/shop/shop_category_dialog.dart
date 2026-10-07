@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+
 import '../../models/clothes_item.dart';
 import '../../constants/app_dimensions.dart';
 import '../clothes_slot.dart';

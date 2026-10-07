@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/achievement_controller.dart';
-import 'package:pou_student/models/achievement/achievement.dart';
+
+import '../../controllers/achievement_controller.dart';
+import '../../models/achievement/achievement.dart';
 
 class AchievementTiles extends StatelessWidget {
   final AchievementController achievementController;

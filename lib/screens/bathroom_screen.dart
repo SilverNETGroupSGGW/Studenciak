@@ -1,11 +1,14 @@
 import 'dart:async';
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/pou_controller.dart';
-import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/widgets/room/room_bottom_bar.dart';
-import '../models/enums/room_type.dart';
-import 'package:pou_student/constants/app_dimensions.dart';
+
+import '../controllers/pou_controller.dart';
+import '../controllers/inventory_controller.dart';
+
+import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/shop/medicine_cabinet_dialog.dart';
+
+import '../models/enums/room_type.dart';
+import '../constants/app_dimensions.dart';
 
 class BathroomScreen extends StatefulWidget {
   final PouController pouController;

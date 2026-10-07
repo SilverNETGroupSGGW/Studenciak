@@ -1,7 +1,7 @@
 import 'dart:math';
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
-import 'package:pou_student/controllers/pou_controller.dart';
+import '../../controllers/pou_controller.dart';
 
 class Learning extends StatefulWidget {
   final PouController pouController;
@@ -14,8 +14,7 @@ class Learning extends StatefulWidget {
 
 DateTime? _gameStartTime;
 
-class _LearningState extends State<Learning>
-    with SingleTickerProviderStateMixin {
+class _LearningState extends State<Learning> with SingleTickerProviderStateMixin {
   late Ticker _ticker;
   bool _isPlaying = false;
   bool _isGameOver = false;

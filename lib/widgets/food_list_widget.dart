@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/inventory/inventory_item.dart';
+import '../../models/inventory/inventory_item.dart';
 
 class FoodListWidget extends StatelessWidget {
   final List<InventoryItem> foodItems;

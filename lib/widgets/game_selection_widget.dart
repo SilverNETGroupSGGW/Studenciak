@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
+
 import '../controllers/pou_controller.dart';
 import '../controllers/achievement_controller.dart';
+
 import '../screens/minigame/tap_game_screen.dart';
 import '../screens/minigame/typing_game_screen.dart';
 

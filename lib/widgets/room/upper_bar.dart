@@ -1,8 +1,10 @@
 import 'package:flutter/material.dart';
 import '../../controllers/pou_controller.dart';
+
 import '../status/status_window.dart';
+import '../status/feature_bar.dart';
+
 import '../game_info/money_widget.dart';
-import '../status/status_bar.dart';
 import '../game_info/level_widget.dart';
 
 class UpperBar extends StatelessWidget {

@@ -1,14 +1,17 @@
 import 'package:flutter/material.dart';
 import 'app.dart';
-import 'repositories/pou_repository.dart';
 import 'database/database.dart';
+
+import 'repositories/pou_repository.dart';
+import 'repositories/achievement_repository.dart';
+import 'repositories/item_repository.dart';
+
 import 'controllers/pou_controller.dart';
 import 'controllers/inventory_controller.dart';
-import 'repositories/item_repository.dart';
 import 'controllers/shop_controller.dart';
 import 'controllers/room_controller.dart';
 import 'controllers/achievement_controller.dart';
-import 'repositories/achievement_repository.dart';
+
 import 'helpers/notification_service.dart';
 
 Future<void> main() async {

@@ -1,9 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/pou_controller.dart';
-import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/widgets/room/room_bottom_bar.dart';
+
+import '../controllers/pou_controller.dart';
+import '../controllers/inventory_controller.dart';
+import '../controllers/minigames/learning_controller.dart';
+
+import '../widgets/room/room_bottom_bar.dart';
+
 import '../models/enums/room_type.dart';
-import 'package:pou_student/controllers/minigames/learning_controller.dart';
 
 class UniScreen extends StatelessWidget {
   final PouController pouController;

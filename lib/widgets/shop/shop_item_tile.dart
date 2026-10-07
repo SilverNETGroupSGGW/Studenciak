@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/item/game_item.dart';
+import '../../models/item/game_item.dart';
 
 class ShopItemTile extends StatelessWidget {
   final GameItem item;
