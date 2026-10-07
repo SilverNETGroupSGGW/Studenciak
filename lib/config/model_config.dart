@@ -12,9 +12,6 @@ class ModelConfig {
 
   static const int stressLowBeerThreshold = 20;
   static const int stressHighCaffeineThreshold = 70;
-  static const int stressDecayDivisor = 4;
-  static const int beerDecayMultiplier = 2;
-  static const int beerDecayDivisor = 3;
 
   static const int layerHpThreshold = 50;
   static const int layerHungerThreshold = 30;
@@ -52,4 +49,16 @@ class TestModelConfig {
   static const int stress = 40;
   static const int caffeine = 30;
   static const int beer = 20;
+}
+
+class TimeDecayConfig {
+  static const int educationDecay = 1;
+  static const int cleanlinessDecay = 1;
+  static const int hungerDecay = 1;
+  static const int happinessDecay = 1;
+  static const int energyDecay = 1;
+  
+  static const int stressDecayDivisor = 4;
+  static const int beerDecayMultiplier = 2;
+  static const int beerDecayDivisor = 3;
 }
