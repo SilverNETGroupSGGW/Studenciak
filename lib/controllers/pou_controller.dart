@@ -220,10 +220,10 @@ class PouController extends ChangeNotifier {
       bool passed = false;
 
       if (!_pou!.taskFailed) {
-        if (_pou!.taskType == 0 && _pou!.taskThresholdReached) passed = true;
-        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) passed = true;
-        if (_pou!.taskType == 2 && _pou!.taskThresholdReached) passed = true;
-        if (_pou!.taskType == 3) passed = true;
+        if (_pou!.taskType == 0 && _pou!.taskThresholdReached) {passed = true;}
+        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) {passed = true;}
+        if (_pou!.taskType == 2 && _pou!.taskThresholdReached) {passed = true;}
+        if (_pou!.taskType == 3) {passed = true;}
       }
 
       int newStress = _pou!.stress;
@@ -268,12 +268,12 @@ class PouController extends ChangeNotifier {
     if (!failed) {
       if (_pou!.taskType == 0) {
 
-        if (!thresholdReached && newEducation >= _pou!.taskTarget1) thresholdReached = true;
-        if (thresholdReached && newEducation < _pou!.taskTarget1) failed = true;
+        if (!thresholdReached && newEducation >= _pou!.taskTarget1) {thresholdReached = true;}
+        if (thresholdReached && newEducation < _pou!.taskTarget1) {failed = true;}
 
       } else if (_pou!.taskType == 2) {
-        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) thresholdReached = true;
-        if (thresholdReached && newCleanliness < _pou!.taskTarget1) failed = true;
+        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {thresholdReached = true;}
+        if (thresholdReached && newCleanliness < _pou!.taskTarget1) {failed = true;}
       }
     }
 
