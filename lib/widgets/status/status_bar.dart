@@ -11,49 +11,55 @@ class FeatureBar extends StatelessWidget {
 
   @override
   Widget build(BuildContext context) {
-    final pou = pouController.pou;
+    return ListenableBuilder(
+        listenable: pouController,
+        builder: (context, child) {
 
-    if (pou == null) {
-      return const SizedBox.shrink();
-    }
+        final pou = pouController.pou;
 
-    return Row(
-      mainAxisSize: MainAxisSize.min,
-      spacing: 10,
-      children: [
-        FeatureBox(
-          value: pou.hp / ModelConfig.maxHp,
-          icon: SvgPicture.asset(
-            'lib/assets/icons/status/heart.svg',
-            width: 32,
-            height: 32,
-          ),
-        ),
-        FeatureBox(
-          value: pou.energy / ModelConfig.maxEnergy,
-          icon: SvgPicture.asset(
-            'lib/assets/icons/status/bolt.svg',
-            width: 32,
-            height: 32,
-          ),
-        ),
-        FeatureBox(
-          value: pou.hunger / ModelConfig.maxHunger,
-          icon: SvgPicture.asset(
-            'lib/assets/icons/status/plate.svg',
-            width: 32,
-            height: 32,
-          ),
-        ),
-        FeatureBox(
-          value: pou.happiness / ModelConfig.maxHappiness,
-          icon: SvgPicture.asset(
-            'lib/assets/icons/status/happiness.svg',
-            width: 32,
-            height: 32,
-          ),
-        ),
-      ],
+        if (pou == null) {
+          return const SizedBox.shrink();
+        }
+
+        return Row(
+          mainAxisSize: MainAxisSize.min,
+          spacing: 10,
+          children: [
+            FeatureBox(
+              value: pou.hp / ModelConfig.maxHp,
+              icon: SvgPicture.asset(
+                'lib/assets/icons/status/heart.svg',
+                width: 32,
+                height: 32,
+              ),
+            ),
+            FeatureBox(
+              value: pou.energy / ModelConfig.maxEnergy,
+              icon: SvgPicture.asset(
+                'lib/assets/icons/status/bolt.svg',
+                width: 32,
+                height: 32,
+              ),
+            ),
+            FeatureBox(
+              value: pou.hunger / ModelConfig.maxHunger,
+              icon: SvgPicture.asset(
+                'lib/assets/icons/status/plate.svg',
+                width: 32,
+                height: 32,
+              ),
+            ),
+            FeatureBox(
+              value: pou.happiness / ModelConfig.maxHappiness,
+              icon: SvgPicture.asset(
+                'lib/assets/icons/status/happiness.svg',
+                width: 32,
+                height: 32,
+              ),
+            ),
+          ],
+        );
+      },
     );
   }
 }

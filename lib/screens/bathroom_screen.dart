@@ -5,6 +5,7 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/widgets/room/room_bottom_bar.dart';
 import '../models/enums/room_type.dart';
 import 'package:pou_student/constants/app_dimensions.dart';
+import '../widgets/shop/medicine_cabinet_dialog.dart';
 
 class BathroomScreen extends StatefulWidget {
   final PouController pouController;
@@ -136,8 +137,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                       height: 50,
                     ),
                   ),
-                  center: const SizedBox(),
-                  right: Draggable<String>(
+                  center: Draggable<String>(
                     data: 'soap',
                     feedback: Image.asset(
                       'lib/assets/icons/room/soap.png',
@@ -164,6 +164,19 @@ class _BathroomScreenState extends State<BathroomScreen> {
                         width: 50,
                         height: 50,
                       ),
+                    ),
+                  ),
+                  right: IconButton(
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => MedicineCabinetDialog(pouController: widget.pouController), // (lub z context.read jeśli używasz providera)
+                      );
+                    },
+                    icon: Image.asset(
+                      'lib/assets/icons/room/first_aid.png',
+                      width: 50,
+                      height: 50,
                     ),
                   ),
                 ),

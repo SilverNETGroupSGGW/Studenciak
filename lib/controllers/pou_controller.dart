@@ -1,6 +1,7 @@
 import 'package:flutter/cupertino.dart';
 import 'package:pou_student/models/item/consumable_item.dart';
 import 'dart:math';
+import 'dart:async';
 
 import '../models/pou.dart';
 import '../repositories/pou_repository.dart';
@@ -20,6 +21,7 @@ class PouController extends ChangeNotifier {
   Pou? get pou => _pou;
 
   bool hasBubbles = false;
+  Timer? _gameTickTimer;
 
   PouController(this.repository, {this.inventoryController});
 
@@ -34,6 +36,13 @@ class PouController extends ChangeNotifier {
     _pou = await repository.getOrCreatePou();
 
     await applyTimeDecay();
+    _gameTickTimer?.cancel();
+
+    _gameTickTimer = Timer.periodic(const Duration(seconds: 30), (timer) async {
+      if (_pou != null) {
+        await applyTimeDecay();
+      }
+    });
 
     notifyListeners();
   }
@@ -252,9 +261,33 @@ class PouController extends ChangeNotifier {
       }
     }
 
+    int newHunger = (_pou!.hunger - minutes).clamp(0, ModelConfig.maxHunger);
+    int newWeight = _pou!.weight;
+    int newHp = _pou!.hp;
+    int newHappiness = (_pou!.happiness - minutes).clamp(0, ModelConfig.maxHappiness);
+
+    const int starvationThreshold = 30;
+
+    if (newHunger < starvationThreshold) {
+      double starvationSeverity = (starvationThreshold - newHunger) / starvationThreshold;
+      int weightLoss = (minutes * starvationSeverity).ceil();
+      newWeight = (newWeight - weightLoss).clamp(0, ModelConfig.maxWeight);
+
+      if (newHunger == 0) {
+        newHp = (newHp - (minutes * 2)).clamp(0, ModelConfig.maxHp);
+        newHappiness = (newHappiness - (minutes * 2)).clamp(0, ModelConfig.maxHappiness);
+      }
+    }
+
+    if (newWeight > 110 || newWeight < 55) {
+      newHp = (newHp - minutes).clamp(0, ModelConfig.maxHp);
+    }
+
     final updatedPou = _pou!.copyWith(
-      hunger: (_pou!.hunger - minutes).clamp(0, ModelConfig.maxHunger),
-      happiness: (_pou!.happiness - minutes).clamp(0, ModelConfig.maxHappiness),
+      hunger: newHunger,
+      happiness: newHappiness,
+      weight: newWeight,
+      hp: newHp,
 
       energy: _pou!.isSleeping
           ? (_pou!.energy + minutes).clamp(0, ModelConfig.maxEnergy)
@@ -262,9 +295,9 @@ class PouController extends ChangeNotifier {
 
       cleanliness: _pou!.isTakingShower
           ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(
-              0,
-              ModelConfig.maxCleanliness,
-            )
+        0,
+        ModelConfig.maxCleanliness,
+      )
           : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
 
       education: (_pou!.education - minutes).clamp(0, ModelConfig.maxEducation),
@@ -272,7 +305,7 @@ class PouController extends ChangeNotifier {
       stress: () {
         final bool isRelaxing =
             _pou!.isSleeping ||
-            _pou!.happiness > ModelConfig.relaxHappinessThreshold;
+                _pou!.happiness > ModelConfig.relaxHappinessThreshold;
         final bool highCaffeine =
             _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
         final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
@@ -280,22 +313,22 @@ class PouController extends ChangeNotifier {
             1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
         return isRelaxing
             ? (_pou!.stress - minutes ~/ ModelConfig.stressDecayDivisor).clamp(
-                0,
-                ModelConfig.maxStress,
-              )
+          0,
+          ModelConfig.maxStress,
+        )
             : (_pou!.stress +
-                      (minutes * stressMultiplier) ~/
-                          ModelConfig.stressDecayDivisor)
-                  .clamp(0, ModelConfig.maxStress);
+            (minutes * stressMultiplier) ~/
+                ModelConfig.stressDecayDivisor)
+            .clamp(0, ModelConfig.maxStress);
       }(),
 
       caffeine: (_pou!.caffeine - minutes).clamp(0, ModelConfig.maxCaffeine),
       beer:
-          (_pou!.beer -
-                  minutes *
-                      ModelConfig.beerDecayMultiplier ~/
-                      ModelConfig.beerDecayDivisor)
-              .clamp(0, ModelConfig.maxBeer),
+      (_pou!.beer -
+          minutes *
+              ModelConfig.beerDecayMultiplier ~/
+              ModelConfig.beerDecayDivisor)
+          .clamp(0, ModelConfig.maxBeer),
 
       isSleeping: _pou!.energy >= ModelConfig.maxEnergy
           ? false
@@ -424,5 +457,11 @@ class PouController extends ChangeNotifier {
       taskFailed: false,
     );
     await savePou(updatedPou);
+  }
+
+  @override
+  void dispose() {
+    _gameTickTimer?.cancel();
+    super.dispose();
   }
 }
