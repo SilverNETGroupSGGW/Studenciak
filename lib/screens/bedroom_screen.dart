@@ -1,11 +1,14 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/pou_controller.dart';
-import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/enums/room_type.dart';
-import 'package:pou_student/widgets/room/room_bottom_bar.dart';
+import '../controllers/pou_controller.dart';
+import '../controllers/inventory_controller.dart';
+
+import '../models/enums/room_type.dart';
+
+import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
 import '../widgets/clothes_category_dialog.dart';
 import '../widgets/shop/shop_window_dialog.dart';
+
 import '../constants/app_dimensions.dart';
 
 class BedroomScreen extends StatelessWidget {

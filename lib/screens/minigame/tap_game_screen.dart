@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
+import 'dart:math';
+
 import '../../controllers/pou_controller.dart';
 import '../../controllers/minigames/tap_game_controller.dart';
+import '../../controllers/achievement_controller.dart';
+
 import '../../widgets/game_info/money_widget.dart';
 import '../../widgets/game_info/experience_widget.dart';
-import '../../controllers/achievement_controller.dart';
-import 'dart:math';
 
 class TapGameScreen extends StatefulWidget {
   final PouController pouController;

@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/models/pou.dart';
+import '../../models/pou.dart';
 
 class StatusScreen extends StatelessWidget {
   final Pou pou;

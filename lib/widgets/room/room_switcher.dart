@@ -1,5 +1,5 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/room_controller.dart';
+import '../../controllers/room_controller.dart';
 
 class RoomSwitcher extends StatelessWidget {
   final RoomController roomController;

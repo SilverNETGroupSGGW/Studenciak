@@ -1,15 +1,16 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/pou_controller.dart';
-import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/models/item/consumable_item.dart';
 
+import '../controllers/pou_controller.dart';
+import '../controllers/inventory_controller.dart';
+import '../controllers/shop_controller.dart';
+
+import '../models/item/consumable_item.dart';
+import '../models/shops/shops.dart';
+import '../models/enums/room_type.dart';
+
+import '../widgets/food_list_widget.dart';
 import '../widgets/item_swipe_widget.dart';
 import '../widgets/room/room_bottom_bar.dart';
-import '../models/enums/room_type.dart';
-import '../widgets/food_list_widget.dart';
-import '../controllers/shop_controller.dart';
-import '../models/shops/shops.dart';
-
 import '../widgets/shop/shop_selection_widget.dart';
 
 class KitchenScreen extends StatelessWidget {

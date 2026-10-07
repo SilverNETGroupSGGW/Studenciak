@@ -1,10 +1,12 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/controllers/pou_controller.dart';
-import 'package:pou_student/screens/app_shell.dart';
-import 'package:pou_student/controllers/inventory_controller.dart';
-import 'package:pou_student/controllers/shop_controller.dart';
-import 'package:pou_student/controllers/room_controller.dart';
-import 'package:pou_student/controllers/achievement_controller.dart';
+
+import '../screens/app_shell.dart';
+
+import '../controllers/pou_controller.dart';
+import '../controllers/inventory_controller.dart';
+import '../controllers/shop_controller.dart';
+import '../controllers/room_controller.dart';
+import '../controllers/achievement_controller.dart';
 
 class PouApp extends StatelessWidget {
   final PouController pouController;

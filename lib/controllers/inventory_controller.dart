@@ -3,8 +3,9 @@ import 'package:flutter/foundation.dart';
 import '../models/inventory/inventory.dart';
 import '../models/item/game_item.dart';
 import '../models/enums/room_type.dart';
-import '../repositories/item_repository.dart';
 import '../models/inventory/initial_inventory.dart';
+
+import '../repositories/item_repository.dart';
 
 class InventoryController extends ChangeNotifier {
   final ItemRepository repository;

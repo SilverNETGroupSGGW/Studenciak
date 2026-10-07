@@ -1,9 +1,11 @@
 import 'package:flutter/material.dart';
-import 'package:pou_student/widgets/room/room_bottom_bar.dart';
+
 import '../controllers/pou_controller.dart';
+import '../controllers/achievement_controller.dart';
+
 import '../widgets/game_selection_widget.dart';
 import '../widgets/game_info/achievements_widget.dart';
-import '../controllers/achievement_controller.dart';
+import '../widgets/room/room_bottom_bar.dart';
 
 class GameScreen extends StatelessWidget {
   final PouController pouController;

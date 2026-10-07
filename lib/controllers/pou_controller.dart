@@ -1,15 +1,18 @@
 import 'package:flutter/cupertino.dart';
-import 'package:pou_student/models/item/consumable_item.dart';
 import 'dart:math';
 import 'dart:async';
 
 import '../models/pou.dart';
+import '../models/item/consumable_item.dart';
 import '../repositories/pou_repository.dart';
-import 'package:pou_student/widgets/hunger_animation.dart';
-import 'package:pou_student/widgets/student/shake_widget.dart';
+
 import '../config/model_config.dart';
-import 'package:pou_student/helpers/daily_task_generator.dart';
-import 'package:pou_student/helpers/notification_service.dart';
+
+import '../widgets/hunger_animation.dart';
+import '../widgets/student/shake_widget.dart';
+import '../helpers/daily_task_generator.dart';
+import '../helpers/notification_service.dart';
+
 import 'achievement_controller.dart';
 
 class PouController extends ChangeNotifier {
