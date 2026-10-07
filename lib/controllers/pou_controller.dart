@@ -216,12 +216,12 @@ class PouController extends ChangeNotifier {
     final minutes = elapsed.inMinutes;
 
     if (_pou!.taskDate != null && now.day != _pou!.taskDate!.day) {
+
       bool passed = false;
+
       if (!_pou!.taskFailed) {
         if (_pou!.taskType == 0 && _pou!.taskThresholdReached) passed = true;
-        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) {
-          passed = true;
-        }
+        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) passed = true;
         if (_pou!.taskType == 2 && _pou!.taskThresholdReached) passed = true;
         if (_pou!.taskType == 3) passed = true;
       }
@@ -257,44 +257,35 @@ class PouController extends ChangeNotifier {
 
     if (minutes <= 0) return;
 
-    int newEducation = (_pou!.education - minutes).clamp(
-      0,
-      ModelConfig.maxEducation,
-    );
+    int newEducation = (_pou!.education - TimeDecayConfig.educationDecay*minutes).clamp(0, ModelConfig.maxEducation);
     int newCleanliness = _pou!.isTakingShower
-        ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(
-            0,
-            ModelConfig.maxCleanliness,
-          )
-        : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness);
+        ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
+        : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutes).clamp(0, ModelConfig.maxCleanliness);
 
     bool thresholdReached = _pou!.taskThresholdReached;
     bool failed = _pou!.taskFailed;
 
     if (!failed) {
       if (_pou!.taskType == 0) {
-        if (!thresholdReached && newEducation >= _pou!.taskTarget1) {
-          thresholdReached = true;
-        }
+
+        if (!thresholdReached && newEducation >= _pou!.taskTarget1) thresholdReached = true;
         if (thresholdReached && newEducation < _pou!.taskTarget1) failed = true;
+
       } else if (_pou!.taskType == 2) {
-        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {
-          thresholdReached = true;
-        }
-        if (thresholdReached && newCleanliness < _pou!.taskTarget1) {
-          failed = true;
-        }
+        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) thresholdReached = true;
+        if (thresholdReached && newCleanliness < _pou!.taskTarget1) failed = true;
       }
     }
 
-    int newHunger = (_pou!.hunger - minutes).clamp(0, ModelConfig.maxHunger);
+    int newHunger = (_pou!.hunger - TimeDecayConfig.hungerDecay*minutes).clamp(0, ModelConfig.maxHunger);
     int newWeight = _pou!.weight;
     int newHp = _pou!.hp;
-    int newHappiness = (_pou!.happiness - minutes).clamp(0, ModelConfig.maxHappiness);
+    int newHappiness = (_pou!.happiness - TimeDecayConfig.happinessDecay*minutes).clamp(0, ModelConfig.maxHappiness);
 
     const int starvationThreshold = 30;
 
     if (newHunger < starvationThreshold) {
+      
       double starvationSeverity = (starvationThreshold - newHunger) / starvationThreshold;
       int weightLoss = (minutes * starvationSeverity).ceil();
       newWeight = (newWeight - weightLoss).clamp(0, ModelConfig.maxWeight);
@@ -316,51 +307,31 @@ class PouController extends ChangeNotifier {
       hp: newHp,
 
       energy: _pou!.isSleeping
-          ? (_pou!.energy + minutes).clamp(0, ModelConfig.maxEnergy)
-          : (_pou!.energy - minutes).clamp(0, ModelConfig.maxEnergy),
+          ? (_pou!.energy + TimeDecayConfig.energyDecay*minutes).clamp(0, ModelConfig.maxEnergy)
+          : (_pou!.energy - TimeDecayConfig.energyDecay*minutes).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(
-        0,
-        ModelConfig.maxCleanliness,
-      )
-          : (_pou!.cleanliness - minutes).clamp(0, ModelConfig.maxCleanliness),
+          ? (_pou!.cleanliness + (hasBubbles ? minutes * 2 : minutes)).clamp(0, ModelConfig.maxCleanliness)
+          : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutes).clamp(0, ModelConfig.maxCleanliness),
 
-      education: (_pou!.education - minutes).clamp(0, ModelConfig.maxEducation),
+      education: (_pou!.education - TimeDecayConfig.educationDecay*minutes).clamp(0, ModelConfig.maxEducation),
 
       stress: () {
-        final bool isRelaxing =
-            _pou!.isSleeping ||
-                _pou!.happiness > ModelConfig.relaxHappinessThreshold;
-        final bool highCaffeine =
-            _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
+        final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
+        final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
         final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
-        final int stressMultiplier =
-            1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
-        return isRelaxing
-            ? (_pou!.stress - minutes ~/ ModelConfig.stressDecayDivisor).clamp(
-          0,
-          ModelConfig.maxStress,
-        )
-            : (_pou!.stress +
-            (minutes * stressMultiplier) ~/
-                ModelConfig.stressDecayDivisor)
-            .clamp(0, ModelConfig.maxStress);
+
+        final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
+        return isRelaxing ? 
+            (_pou!.stress - minutes ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
+            : (_pou!.stress + (minutes * stressMultiplier) ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
       }(),
 
       caffeine: (_pou!.caffeine - minutes).clamp(0, ModelConfig.maxCaffeine),
-      beer:
-      (_pou!.beer -
-          minutes *
-              ModelConfig.beerDecayMultiplier ~/
-              ModelConfig.beerDecayDivisor)
-          .clamp(0, ModelConfig.maxBeer),
+      beer: (_pou!.beer - minutes*TimeDecayConfig.beerDecayMultiplier ~/ TimeDecayConfig.beerDecayDivisor).clamp(0, ModelConfig.maxBeer),
 
-      isSleeping: _pou!.energy >= ModelConfig.maxEnergy
-          ? false
-          : _pou!.isSleeping,
+      isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
       lastUpdated: now,
-
       taskThresholdReached: thresholdReached,
       taskFailed: failed,
     );
