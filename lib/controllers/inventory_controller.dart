@@ -3,7 +3,6 @@ import 'package:flutter/foundation.dart';
 import '../models/inventory/inventory.dart';
 import '../models/item/game_item.dart';
 import '../models/enums/room_type.dart';
-import '../models/inventory/initial_inventory.dart';
 
 import '../repositories/item_repository.dart';
 
@@ -18,14 +17,6 @@ class InventoryController extends ChangeNotifier {
 
   Future<void> loadInventory() async {
     _inventory = await repository.getInventory();
-
-    // should be initalized only once when the app is first launched
-    // but for now it will reinitalize inventory every time when its empty (on app start)
-
-    if (_inventory!.items.isEmpty) {
-      _inventory = createInitialInventory();
-      await repository.saveInventory(_inventory!);
-    }
 
     notifyListeners();
   }
@@ -50,9 +41,5 @@ class InventoryController extends ChangeNotifier {
     final newInventory = _inventory!.addItem(room, item.id);
 
     await saveInventory(newInventory);
-  }
-
-  Inventory createInitialInventory() {
-    return initialInventory;
   }
 }

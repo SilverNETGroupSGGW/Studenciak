@@ -9,7 +9,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 13,
+      version: 15,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -52,6 +52,17 @@ class AppDatabase {
             PRIMARY KEY (room, item_id)
           )
         ''');
+
+        await db.insert('inventory', {
+          'room': 'kitchen',
+          'item_id': 'burger',
+          'quantity': 3,
+        });
+        await db.insert('inventory', {
+          'room': 'kitchen',
+          'item_id': 'apple',
+          'quantity': 3,
+        });
 
         await db.execute('''
           CREATE TABLE achievement_statistics (
@@ -206,6 +217,7 @@ class AppDatabase {
           )'''
         );
       }
+
     },
     );
   }
