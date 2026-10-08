@@ -258,8 +258,9 @@ class PouController extends ChangeNotifier {
 
         if (!thresholdReached && newEducation >= _pou!.taskTarget1) {thresholdReached = true;}
         if (thresholdReached && newEducation < _pou!.taskTarget1) {failed = true;}
-
+        
       } else if (_pou!.taskType == 2) {
+
         if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {thresholdReached = true;}
         if (thresholdReached && newCleanliness < _pou!.taskTarget1) {failed = true;}
       }
