@@ -76,7 +76,7 @@ class NotificationService {
 
   static Future<void> scheduleHungerNotification(int currentHunger) async {
     final delay = currentHunger <= 10
-        ? const Duration(seconds: 30)
+        ? const Duration(minutes: 5)
         : Duration(minutes: currentHunger);
 
     await _scheduleGenericNotification(
@@ -89,7 +89,7 @@ class NotificationService {
 
   static Future<void> scheduleHappinessNotification(int currentHappiness) async {
     final delay = currentHappiness <= 5
-        ? const Duration(seconds: 30)
+        ? const Duration(minutes: 5)
         : Duration(minutes: currentHappiness);
 
     await _scheduleGenericNotification(
@@ -113,11 +113,32 @@ class NotificationService {
     );
   }
 
+static Future<void> scheduleWeightNotification(int currentWeight) async {
+  if (currentWeight >= 55) return;
+
+  final delay = currentWeight <= 30
+      ? const Duration(minutes: 1)
+      : const Duration(minutes: 5);
+
+  final title = currentWeight <= 30 ? 'Krytyczna masa ciała' : 'Student ma niedowagę';
+  final body = currentWeight <= 30
+      ? 'Student niedługo będzie ważyć mniej niż plecak licealisty. Zacznij go karmić'
+      : 'NAKARM GO';
+
+  await _scheduleGenericNotification(
+    id: 5,
+    title: title,
+    body: body,
+    delay: delay,
+  );
+}
+
   //static Future<void> scheduleXYZNotification() ...
 
   static Future<void> cancelEnergyNotification() async => await _notificationsPlugin.cancel(id: 1);
   static Future<void> cancelHungerNotification() async => await _notificationsPlugin.cancel(id: 2);
   static Future<void> cancelHappinessNotification() async => await _notificationsPlugin.cancel(id: 3);
   static Future<void> cancelHealthNotification() async => await _notificationsPlugin.cancel(id: 4);
+  static Future<void> cancelWeightNotification() async => await _notificationsPlugin.cancel(id: 5);
 //cancellation XYZNotification
 }

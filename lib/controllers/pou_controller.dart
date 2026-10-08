@@ -275,7 +275,7 @@ class PouController extends ChangeNotifier {
       
       double starvationSeverity = (ModelConfig.starvationThreshold - newHunger) / ModelConfig.starvationThreshold;
       int weightLoss = (minutesElapsed * starvationSeverity).ceil();
-      newWeight = (newWeight - weightLoss).clamp(0, ModelConfig.maxWeight);
+      newWeight = (newWeight - weightLoss).clamp(30, ModelConfig.maxWeight);
 
       if (newHunger == 0) {
         newHp = (newHp - (minutesElapsed * 2)).clamp(0, ModelConfig.maxHp);
@@ -298,7 +298,7 @@ class PouController extends ChangeNotifier {
           : (_pou!.energy - TimeDecayConfig.energyDecay*minutesElapsed).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + (hasBubbles ? minutesElapsed * 2 : minutesElapsed)).clamp(0, ModelConfig.maxCleanliness)
+          ? (_pou!.cleanliness + (hasBubbles ? minutesElapsed * 5 : minutesElapsed)).clamp(0, ModelConfig.maxCleanliness)
           : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutesElapsed).clamp(0, ModelConfig.maxCleanliness),
 
       education: (_pou!.education - TimeDecayConfig.educationDecay*minutesElapsed).clamp(0, ModelConfig.maxEducation),
