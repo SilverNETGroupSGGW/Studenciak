@@ -205,6 +205,8 @@ class PouController extends ChangeNotifier {
     final now = DateTime.now();
     final minutesElapsed = now.difference(_pou!.lastUpdated).inMinutes;
 
+    if (minutesElapsed <= 0) return;
+
     if (_pou!.taskDate != null && now.day != _pou!.taskDate!.day) {
 
       bool passed = false;
@@ -239,12 +241,9 @@ class PouController extends ChangeNotifier {
       );
       await savePou(_pou!);
       if (passed) {
-        await achievementController?.updateStatistics(completedTasksIncrement: 1,
-);
+        await achievementController?.updateStatistics(completedTasksIncrement: 1);
       }
     }
-
-    if (minutesElapsed <= 0) return;
 
     int newEducation = (_pou!.education - TimeDecayConfig.educationDecay*minutesElapsed).clamp(0, ModelConfig.maxEducation);
     int newCleanliness = _pou!.isTakingShower
@@ -271,11 +270,9 @@ class PouController extends ChangeNotifier {
     int newHp = _pou!.hp;
     int newHappiness = (_pou!.happiness - TimeDecayConfig.happinessDecay*minutesElapsed).clamp(0, ModelConfig.maxHappiness);
 
-    const int starvationThreshold = 30;
-
-    if (newHunger < starvationThreshold) {
+    if (newHunger < ModelConfig.starvationThreshold) {
       
-      double starvationSeverity = (starvationThreshold - newHunger) / starvationThreshold;
+      double starvationSeverity = (ModelConfig.starvationThreshold - newHunger) / ModelConfig.starvationThreshold;
       int weightLoss = (minutesElapsed * starvationSeverity).ceil();
       newWeight = (newWeight - weightLoss).clamp(0, ModelConfig.maxWeight);
 
