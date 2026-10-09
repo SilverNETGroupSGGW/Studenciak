@@ -193,7 +193,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                   top: bubble.position.dy,
                   child: IgnorePointer(
                     child: Image.asset(
-                      'lib/assets/images/student/bubble.png',
+                      'lib/assets/icons/bubble.png',
                       width: 30,
                       height: 30,
                     ),
