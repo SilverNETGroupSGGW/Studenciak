@@ -1,20 +1,16 @@
-import 'package:pou_student/models/enums/room_type.dart';
 import 'package:pou_student/models/inventory/inventory_item.dart';
 import 'package:pou_student/models/all_items.dart';
 
 class Inventory {
-  final Map<RoomType, List<InventoryItem>> items;
 
-  const Inventory({this.items = const {}});
+  final List<InventoryItem> items;
 
-  Inventory removeItem(RoomType roomType, String itemId) {
-    if (!items.containsKey(roomType)) {
-      return this;
-    }
+  const Inventory({this.items = const []});
 
+  Inventory removeItem(String itemId) {
     List<InventoryItem> updatedItems = [];
 
-    for (InventoryItem inventoryItem in items[roomType]!) {
+    for (InventoryItem inventoryItem in items) {
       if (inventoryItem.item.id == itemId) {
         if (inventoryItem.quantity > 1) {
           updatedItems.add(
@@ -28,15 +24,15 @@ class Inventory {
         updatedItems.add(inventoryItem);
       }
     }
-    return Inventory(items: {...items, roomType: updatedItems});
+    return Inventory(items: updatedItems);
   }
 
-  Inventory addItem(RoomType roomType, String itemId) {
+  Inventory addItem(String itemId) {
     final updatedItems = <InventoryItem>[];
 
     bool itemFound = false;
 
-    for (final inventoryItem in items[roomType] ?? []) {
+    for (final inventoryItem in items) {
       if (inventoryItem.item.id == itemId) {
         updatedItems.add(
           InventoryItem(
@@ -54,6 +50,6 @@ class Inventory {
       updatedItems.add(InventoryItem(item: itemCatalog[itemId]!, quantity: 1));
     }
 
-    return Inventory(items: {...items, roomType: updatedItems});
+    return Inventory(items: updatedItems);
   }
 }
