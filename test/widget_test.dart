@@ -14,10 +14,10 @@ import 'package:pou_student/controllers/shop_controller.dart';
 import 'package:pou_student/widgets/room/upper_bar.dart';
 import 'package:pou_student/widgets/status/feature_bar.dart';
 
-import 'package:pou_student/models/inventory/initial_inventory.dart';
 import 'package:pou_student/controllers/room_controller.dart';
 import 'package:pou_student/screens/bathroom_screen.dart';
 import 'package:pou_student/controllers/achievement_controller.dart';
+import 'package:pou_student/models/inventory/inventory.dart';
 
 void main() {
   testWidgets('App is initalized successfully', (tester) async {
@@ -49,7 +49,7 @@ void main() {
 
     when(
       () => itemRepository.getInventory(),
-    ).thenAnswer((_) async => initialInventory);
+    ).thenAnswer((_) async => Inventory(items: []));
 
     final achievementController = AchievementController(repository: achievementRepository);
     final pouController = PouController(pouRepository, achievementController);
@@ -172,7 +172,7 @@ void main() {
 
     when(
       () => itemRepository.getInventory(),
-    ).thenAnswer((_) async => initialInventory);
+    ).thenAnswer((_) async =>  Inventory(items: []));
 
     final achievementController = AchievementController(repository: achievementRepository);
     final pouController = PouController(pouRepository, achievementController);
