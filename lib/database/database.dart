@@ -9,7 +9,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 15,
+      version: 17,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -46,23 +46,14 @@ class AppDatabase {
 
         await db.execute('''
           CREATE TABLE inventory (
-            room TEXT NOT NULL,
             item_id TEXT NOT NULL,
             quantity INTEGER NOT NULL,
-            PRIMARY KEY (room, item_id)
+            PRIMARY KEY (item_id)
           )
         ''');
 
-        await db.insert('inventory', {
-          'room': 'kitchen',
-          'item_id': 'burger',
-          'quantity': 3,
-        });
-        await db.insert('inventory', {
-          'room': 'kitchen',
-          'item_id': 'apple',
-          'quantity': 3,
-        });
+        await db.insert('inventory', {'item_id': 'burger', 'quantity': 3});
+        await db.insert('inventory', {'item_id': 'apple', 'quantity': 3});
 
         await db.execute('''
           CREATE TABLE achievement_statistics (
@@ -85,8 +76,7 @@ class AppDatabase {
             value INTEGER NOT NULL DEFAULT 0,
             completedMilestones INTEGER NOT NULL DEFAULT 0,
             completedAt INTEGER
-          )'''
-        );
+          )''');
       },
 
       onUpgrade: (db, oldVersion, newVersion) async {
@@ -191,7 +181,7 @@ class AppDatabase {
           );
           await db.execute('ALTER TABLE pou ADD COLUMN taskDescription TEXT');
         }
-      
+
         if (oldVersion < 13) {
           await db.execute('''
             CREATE TABLE achievement_statistics (
@@ -208,17 +198,64 @@ class AppDatabase {
             )
           ''');
 
-        await db.execute('''
-          CREATE TABLE achievement_progress (
-            achievementId TEXT PRIMARY KEY,
-            value INTEGER NOT NULL DEFAULT 0,
-            completedMilestones INTEGER NOT NULL DEFAULT 0,
-            completedAt INTEGER
-          )'''
-        );
-      }
+          await db.execute('''
+            CREATE TABLE achievement_progress (
+              achievementId TEXT PRIMARY KEY,
+              value INTEGER NOT NULL DEFAULT 0,
+              completedMilestones INTEGER NOT NULL DEFAULT 0,
+              completedAt INTEGER
+            )''');
+        }
 
-    },
+        if (oldVersion < 16) {
+          await db.execute('''
+            CREATE TABLE inventory_new (
+              item_id TEXT NOT NULL,
+              quantity INTEGER NOT NULL,
+              PRIMARY KEY (item_id)
+            )
+          ''');
+
+          await db.execute('''
+            INSERT INTO inventory_new (item_id, quantity)
+            SELECT item_id, SUM(quantity)
+            FROM inventory
+            GROUP BY item_id
+          ''');
+
+          await db.execute('DROP TABLE inventory');
+          await db.execute('ALTER TABLE inventory_new RENAME TO inventory');
+        }
+
+        if (oldVersion < 17) {
+          final inventoryColumns = await db.rawQuery(
+            'PRAGMA table_info(inventory)',
+          );
+          final hasRoomColumn = inventoryColumns.any(
+            (column) => column['name'] == 'room',
+          );
+
+          if (hasRoomColumn) {
+            await db.execute('''
+              CREATE TABLE inventory_new (
+                item_id TEXT NOT NULL,
+                quantity INTEGER NOT NULL,
+                PRIMARY KEY (item_id)
+              )
+            ''');
+
+            await db.execute('''
+              INSERT INTO inventory_new (item_id, quantity)
+              SELECT item_id, SUM(quantity)
+              FROM inventory
+              GROUP BY item_id
+            ''');
+
+            await db.execute('DROP TABLE inventory');
+            await db.execute('ALTER TABLE inventory_new RENAME TO inventory');
+          }
+        }
+      },
     );
   }
 }
