@@ -62,13 +62,20 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
       _rockX = _screenWidth / 2;
       _rockY = 100.0;
 
-      _playerX =
-          random.nextDouble() * (_screenWidth - _playerRadius * 2) +
-          _playerRadius;
+      double center = _screenWidth / 2;
+      double offset = 40.0;
+      bool spawnLeft = random.nextBool();
+
+      if (spawnLeft) {
+        _playerX = _playerRadius +
+            random.nextDouble() * ((center - offset) - _playerRadius);
+      } else {
+        _playerX = (center + offset) +
+            random.nextDouble() * (_screenWidth - _playerRadius - (center + offset));
+      }
+
       double lowerHalf = _screenHeight / 2;
-      _playerY =
-          lowerHalf +
-          random.nextDouble() * (lowerHalf - _playerRadius * 2 - 20);
+      _playerY = lowerHalf + random.nextDouble() * (lowerHalf - _playerRadius * 2 - 20);
 
       _rockVelocityX = 0;
       _rockVelocityY = 0;
