@@ -245,10 +245,12 @@ class PouController extends ChangeNotifier {
       }
     }
 
-    int newEducation = (_pou!.education - TimeDecayConfig.educationDecay*minutesElapsed).clamp(0, ModelConfig.maxEducation);
+    const int timeModerator = 8;
+
+    int newEducation = (_pou!.education - (TimeDecayConfig.educationDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEducation);
     int newCleanliness = _pou!.isTakingShower
-        ? (_pou!.cleanliness + (hasBubbles ? minutesElapsed * 2 : minutesElapsed)).clamp(0, ModelConfig.maxCleanliness)
-        : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutesElapsed).clamp(0, ModelConfig.maxCleanliness);
+        ? (_pou!.cleanliness + (hasBubbles ? minutesElapsed * 5 : minutesElapsed)).clamp(0, ModelConfig.maxCleanliness)
+        : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutesElapsed ~/ timeModerator).clamp(0, ModelConfig.maxCleanliness);
 
     bool thresholdReached = _pou!.taskThresholdReached;
     bool failed = _pou!.taskFailed;
@@ -266,25 +268,25 @@ class PouController extends ChangeNotifier {
       }
     }
 
-    int newHunger = (_pou!.hunger - TimeDecayConfig.hungerDecay*minutesElapsed).clamp(0, ModelConfig.maxHunger);
+    int newHunger = (_pou!.hunger - (TimeDecayConfig.hungerDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxHunger);
     int newWeight = _pou!.weight;
     int newHp = _pou!.hp;
-    int newHappiness = (_pou!.happiness - TimeDecayConfig.happinessDecay*minutesElapsed).clamp(0, ModelConfig.maxHappiness);
+    int newHappiness = (_pou!.happiness - (TimeDecayConfig.happinessDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxHappiness);
 
     if (newHunger < ModelConfig.starvationThreshold) {
       
       double starvationSeverity = (ModelConfig.starvationThreshold - newHunger) / ModelConfig.starvationThreshold;
-      int weightLoss = (minutesElapsed * starvationSeverity).ceil();
+      int weightLoss = ((minutesElapsed * starvationSeverity) / 50).ceil();
       newWeight = (newWeight - weightLoss).clamp(30, ModelConfig.maxWeight);
 
       if (newHunger == 0) {
-        newHp = (newHp - (minutesElapsed * 2)).clamp(0, ModelConfig.maxHp);
-        newHappiness = (newHappiness - (minutesElapsed * 2)).clamp(0, ModelConfig.maxHappiness);
+        newHp = (newHp - (minutesElapsed ~/ 15)).clamp(0, ModelConfig.maxHp);
+        newHappiness = (newHappiness - (minutesElapsed ~/ 10)).clamp(0, ModelConfig.maxHappiness);
       }
     }
 
     if (newWeight > 110 || newWeight < 55) {
-      newHp = (newHp - minutesElapsed).clamp(0, ModelConfig.maxHp);
+      newHp = (newHp - (minutesElapsed ~/ 20)).clamp(0, ModelConfig.maxHp);
     }
 
     final updatedPou = _pou!.copyWith(
@@ -294,14 +296,11 @@ class PouController extends ChangeNotifier {
       hp: newHp,
 
       energy: _pou!.isSleeping
-          ? (_pou!.energy + TimeDecayConfig.energyDecay*minutesElapsed).clamp(0, ModelConfig.maxEnergy)
-          : (_pou!.energy - TimeDecayConfig.energyDecay*minutesElapsed).clamp(0, ModelConfig.maxEnergy),
+          ? (_pou!.energy + (TimeDecayConfig.energyDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEnergy)
+          : (_pou!.energy - (TimeDecayConfig.energyDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEnergy),
 
-      cleanliness: _pou!.isTakingShower
-          ? (_pou!.cleanliness + (hasBubbles ? minutesElapsed * 5 : minutesElapsed)).clamp(0, ModelConfig.maxCleanliness)
-          : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutesElapsed).clamp(0, ModelConfig.maxCleanliness),
-
-      education: (_pou!.education - TimeDecayConfig.educationDecay*minutesElapsed).clamp(0, ModelConfig.maxEducation),
+      cleanliness: newCleanliness,
+      education: newEducation,
 
       stress: _handleStressDecay(_pou!, minutesElapsed),
       caffeine: (_pou!.caffeine - minutesElapsed).clamp(0, ModelConfig.maxCaffeine),
