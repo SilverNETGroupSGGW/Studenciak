@@ -6,12 +6,9 @@ import '../controllers/minigames/learning_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
 
-import '../models/enums/room_type.dart';
-
 class UniScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
-  final RoomType roomType = RoomType.university;
 
   const UniScreen({
     super.key,

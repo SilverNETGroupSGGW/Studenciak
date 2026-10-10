@@ -2,8 +2,6 @@ import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
 
-import '../models/enums/room_type.dart';
-
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
 import '../widgets/clothes_category_dialog.dart';
@@ -14,7 +12,6 @@ import '../constants/app_dimensions.dart';
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
-  final RoomType roomType = RoomType.bedroom;
 
   const BedroomScreen({
     super.key,
