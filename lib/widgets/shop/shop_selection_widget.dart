@@ -1,20 +1,17 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/shop_controller.dart';
-import '../../models/enums/room_type.dart';
 import '../../models/shops/shop.dart';
 import 'shop_widget.dart';
 
 class ShopSelectionWidget extends StatelessWidget {
   final List<Shop> shops;
   final ShopController shopController;
-  final RoomType roomType;
 
   const ShopSelectionWidget({
     super.key,
     required this.shops,
     required this.shopController,
-    required this.roomType,
   });
 
   @override
@@ -39,7 +36,6 @@ class ShopSelectionWidget extends StatelessWidget {
                   builder: (_) => ShopWidget(
                     items: shop.items,
                     shopController: shopController,
-                    roomType: roomType,
                   ),
                 );
               },

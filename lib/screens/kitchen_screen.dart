@@ -6,7 +6,6 @@ import '../controllers/shop_controller.dart';
 
 import '../models/item/consumable_item.dart';
 import '../models/shops/shops.dart';
-import '../models/enums/room_type.dart';
 
 import '../widgets/food_list_widget.dart';
 import '../widgets/item_swipe_widget.dart';
@@ -17,7 +16,6 @@ class KitchenScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
   final ShopController shopController;
-  final RoomType roomType = RoomType.kitchen;
 
   const KitchenScreen({
     super.key,
@@ -49,7 +47,7 @@ class KitchenScreen extends StatelessWidget {
 
                   pouController.consumeItem(consumableItem);
 
-                  inventoryController.removeItem(roomType, consumableItem);
+                  inventoryController.removeItem(consumableItem);
                 },
 
                 builder: (context, candidateData, rejectedData) {
@@ -87,8 +85,7 @@ class KitchenScreen extends StatelessWidget {
                       context: context,
                       builder: (context) => FoodListWidget(
                         foodItems:
-                            inventoryController.inventory?.items[roomType] ??
-                            [],
+                            inventoryController.inventory?.items ?? [],
                       ),
                     );
                   },
@@ -100,7 +97,7 @@ class KitchenScreen extends StatelessWidget {
                 ),
 
                 center: ItemSwipeWidget(
-                  items: inventoryController.inventory?.items[roomType] ?? [],
+                  items: inventoryController.inventory?.items ?? [],
                 ),
 
                 right: IconButton(
@@ -110,7 +107,6 @@ class KitchenScreen extends StatelessWidget {
                       builder: (context) => ShopSelectionWidget(
                         shops: shops,
                         shopController: shopController,
-                        roomType: roomType,
                       ),
                     );
                   },

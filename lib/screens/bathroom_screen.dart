@@ -7,13 +7,11 @@ import '../controllers/inventory_controller.dart';
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/shop/medicine_cabinet_dialog.dart';
 
-import '../models/enums/room_type.dart';
 import '../constants/app_dimensions.dart';
 
 class BathroomScreen extends StatefulWidget {
   final PouController pouController;
   final InventoryController inventoryController;
-  final RoomType roomType = RoomType.bathroom;
 
   const BathroomScreen({
     super.key,
