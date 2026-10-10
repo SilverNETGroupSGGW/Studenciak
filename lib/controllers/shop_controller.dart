@@ -1,4 +1,3 @@
-import '../models/enums/room_type.dart';
 import '../models/item/game_item.dart';
 
 import '../controllers/pou_controller.dart';
@@ -16,7 +15,7 @@ class ShopController {
     required this.achievementController,
   });
 
-  Future<bool> buyItem(GameItem item, RoomType roomType) async {
+  Future<bool> buyItem(GameItem item) async {
     final pou = pouController.pou;
 
     if (pou == null) return false;
@@ -33,7 +32,7 @@ class ShopController {
 
     await pouController.savePou(updatedPou);
 
-    await inventoryController.addItem(roomType, item);
+    await inventoryController.addItem(item);
     await achievementController.updateStatistics(itemsBoughtIncrement: 1);
 
     return true;
