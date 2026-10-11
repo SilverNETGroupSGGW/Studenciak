@@ -280,13 +280,13 @@ class PouController extends ChangeNotifier {
       newWeight = (newWeight - weightLoss).clamp(30, ModelConfig.maxWeight);
 
       if (newHunger == 0) {
-        newHp = (newHp - (minutesElapsed ~/ 15)).clamp(0, ModelConfig.maxHp);
+        newHp = (newHp - (minutesElapsed ~/ 10)).clamp(0, ModelConfig.maxHp);
         newHappiness = (newHappiness - (minutesElapsed ~/ 10)).clamp(0, ModelConfig.maxHappiness);
       }
     }
 
     if (newWeight > 110 || newWeight < 55) {
-      newHp = (newHp - (minutesElapsed ~/ 20)).clamp(0, ModelConfig.maxHp);
+      newHp = (newHp - (minutesElapsed ~/ 10)).clamp(0, ModelConfig.maxHp);
     }
 
     final updatedPou = _pou!.copyWith(
@@ -296,7 +296,7 @@ class PouController extends ChangeNotifier {
       hp: newHp,
 
       energy: _pou!.isSleeping
-          ? (_pou!.energy + (TimeDecayConfig.energyDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEnergy)
+          ? (_pou!.energy + (TimeDecayConfig.energyDecay*minutesElapsed * 5)).clamp(0, ModelConfig.maxEnergy)
           : (_pou!.energy - (TimeDecayConfig.energyDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: newCleanliness,
