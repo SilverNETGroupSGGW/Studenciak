@@ -245,7 +245,7 @@ class PouController extends ChangeNotifier {
       }
     }
 
-    const int timeModerator = 8;
+    const int timeModerator = 6;
 
     int newEducation = (_pou!.education - (TimeDecayConfig.educationDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEducation);
     int newCleanliness = _pou!.isTakingShower
