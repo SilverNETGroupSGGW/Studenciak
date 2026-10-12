@@ -276,7 +276,7 @@ class PouController extends ChangeNotifier {
     if (newHunger < ModelConfig.starvationThreshold) {
       
       double starvationSeverity = (ModelConfig.starvationThreshold - newHunger) / ModelConfig.starvationThreshold;
-      int weightLoss = ((minutesElapsed * starvationSeverity) / 50).ceil();
+      int weightLoss = ((minutesElapsed * starvationSeverity) / 20).ceil();
       newWeight = (newWeight - weightLoss).clamp(30, ModelConfig.maxWeight);
 
       if (newHunger == 0) {

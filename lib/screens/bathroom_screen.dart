@@ -50,7 +50,9 @@ class _BathroomScreenState extends State<BathroomScreen> {
         setState(() {
           _bubbles.removeWhere((b) => b.id == newBubble.id);
           if (_bubbles.isEmpty) {
-            widget.pouController.setBubblesState(false);
+            if (widget.pouController.pou?.isTakingShower != true){
+              widget.pouController.setBubblesState(false);
+            }
           }
         });
       }
@@ -98,11 +100,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
               children: [
                 Expanded(
                   child: DragTarget<String>(
-                    onAcceptWithDetails: (details) {
-                      if (details.data == 'soap') {
-                        widget.pouController.switchShowerState(false);
-                      }
-                    },
+                    onAcceptWithDetails: (details) {},
                     onMove: (details) {
                       if (details.data == 'soap' && !isTakingShower) {
                         _addBubble(details.offset);
