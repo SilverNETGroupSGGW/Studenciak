@@ -69,7 +69,7 @@ class ClothesCategoryDialog extends StatelessWidget {
 
               FilledButton.tonal(
                 onPressed: () => Navigator.of(context).pop(),
-                child: const Text('Close'),
+                child: const Text('Zamknij'),
               ),
             ],
           ),

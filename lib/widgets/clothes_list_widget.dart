@@ -17,32 +17,32 @@ class ClothesListWidget extends StatelessWidget {
   static const List<ClothesItem> items = [
     ClothesItem(
       category: ClothesCategory.hats,
-      label: 'Hats',
+      label: 'Czapki',
       assetPath: 'lib/assets/icons/clothes_icons/hat_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.tShirts,
-      label: 'T-shirts',
+      label: 'Koszulki',
       assetPath: 'lib/assets/icons/clothes_icons/tshirt_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.hoodies,
-      label: 'Hoodies',
+      label: 'Bluzy',
       assetPath: 'lib/assets/icons/clothes_icons/hoodie_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.jackets,
-      label: 'Jackets',
+      label: 'Kurtki',
       assetPath: 'lib/assets/icons/clothes_icons/jacket_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.pants,
-      label: 'Pants',
+      label: 'Spodnie',
       assetPath: 'lib/assets/icons/clothes_icons/pants_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.shoes,
-      label: 'Shoes',
+      label: 'Buty',
       assetPath: 'lib/assets/icons/clothes_icons/shoe_icon.png',
     ),
   ];
@@ -58,7 +58,7 @@ class ClothesListWidget extends StatelessWidget {
         child: Column(
           children: [
             Text(
-              'Clothes',
+              'Szafa',
               style: Theme.of(context).textTheme.headlineMedium?.copyWith(
                 fontWeight: FontWeight.bold,
                 color: Colors.black,
@@ -92,7 +92,7 @@ class ClothesListWidget extends StatelessWidget {
                   vertical: 14,
                 ),
               ),
-              child: const Text('Close'),
+              child: const Text('Zamknij'),
             ),
           ],
         ),
