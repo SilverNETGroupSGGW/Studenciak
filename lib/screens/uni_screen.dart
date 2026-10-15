@@ -5,6 +5,7 @@ import '../controllers/inventory_controller.dart';
 import '../controllers/minigames/learning_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
+import '../widgets/shop/university_shop_dialog.dart';
 
 class UniScreen extends StatelessWidget {
   final PouController pouController;
@@ -177,7 +178,14 @@ class UniScreen extends StatelessWidget {
                     ),
                   ),
                   right: IconButton(
-                    onPressed: () {},
+                    onPressed: () {
+                      showDialog(
+                        context: context,
+                        builder: (context) => UniversityShopDialog(
+                          pouController: pouController,
+                        ),
+                      );
+                    },
                     icon: Image.asset(
                       'lib/assets/icons/room/shop.png',
                       width: 50,
