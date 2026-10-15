@@ -298,7 +298,7 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
 
                                 if (_isGameOver)
                                   Text(
-                                    'Twój czas: ${_secondsSurvived} sekund\nSpalono: $_weightLost kg',
+                                    'Twój czas: $_secondsSurvived sekund\nSpalono: $_weightLost kg',
                                     textAlign: TextAlign.center,
                                     style: const TextStyle(
                                       color: Colors.yellow,

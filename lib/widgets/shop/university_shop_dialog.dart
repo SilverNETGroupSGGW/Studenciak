@@ -84,7 +84,19 @@ class UniversityShopDialog extends StatelessWidget {
                       subtitle: const Text('Popływaj i spal trochę kcal\n\$8'),
                       isThreeLine: true,
                       onTap: () async {
-                        if (pou != null && pou.money >= 8) {
+                        if (pou == null) return;
+
+                        if (pou.beer > 60) {
+                          ScaffoldMessenger.of(context).showSnackBar(
+                            const SnackBar(
+                              content: Text('Jesteś pijany, nie pływaj w takim stanie'),
+                              backgroundColor: Colors.orange,
+                            ),
+                          );
+                          return;
+                        }
+
+                        if (pou.money >= 8) {
                           final updatedPou = pou.copyWith(
                             money: pou.money - 8,
                           );
