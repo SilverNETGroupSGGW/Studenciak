@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 import '../../constants/app_dimensions.dart';
 import '../../controllers/pou_controller.dart';
 import '../../config/model_config.dart';
+import '../../controllers/minigames/pool_minigame.dart';
 
 class UniversityShopDialog extends StatelessWidget {
   final PouController pouController;
@@ -90,7 +91,13 @@ class UniversityShopDialog extends StatelessWidget {
                           await pouController.savePou(updatedPou);
                           if (context.mounted) {
                             Navigator.pop(context);
-                            // Navigator.push(context, MaterialPageRoute(builder: (context) => PoolMinigame()));
+
+                            Navigator.push(
+                                context,
+                                MaterialPageRoute(
+                                  builder: (context) => PoolMinigame(pouController: pouController),
+                                )
+                            );
                           }
                         } else {
                           ScaffoldMessenger.of(context).showSnackBar(
