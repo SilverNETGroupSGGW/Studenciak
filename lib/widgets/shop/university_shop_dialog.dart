@@ -86,7 +86,7 @@ class UniversityShopDialog extends StatelessWidget {
                       onTap: () async {
                         if (pou == null) return;
 
-                        if (pou.beer > 60) {
+                        /*if (pou.beer > 60) {
                           ScaffoldMessenger.of(context).showSnackBar(
                             const SnackBar(
                               content: Text('Jesteś pijany, nie pływaj w takim stanie'),
@@ -94,7 +94,7 @@ class UniversityShopDialog extends StatelessWidget {
                             ),
                           );
                           return;
-                        }
+                        }*/
 
                         if (pou.money >= 8) {
                           final updatedPou = pou.copyWith(

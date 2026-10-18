@@ -33,7 +33,7 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
   final double _jumpForce = 4.5;
   final double _horizontalForceMultiplier = 0.1;
 
-  bool _isArmsForward = true;
+  bool _areArmsForward = true;
 
   DateTime? _gameStartTime;
   int _secondsSurvived = 0;
@@ -65,7 +65,7 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
       _velocityX = 0;
       _secondsSurvived = 0;
       _weightLost = 0;
-      _isArmsForward = true;
+      _areArmsForward = true;
       _isPlaying = true;
       _isGameOver = false;
       _gameOverReason = 'Utonąłeś';
@@ -167,7 +167,7 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
         double distanceX = studentCenterX - tapX;
         _velocityX = distanceX * _horizontalForceMultiplier;
 
-        _isArmsForward = !_isArmsForward;
+        _areArmsForward = !_areArmsForward;
       });
     }
   }
@@ -200,7 +200,6 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                     ),
                   ),
 
-                  //**Wrócić tutaj**
                   Positioned(
                     left: _playerX,
                     top: _playerY,
@@ -208,9 +207,9 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                       width: _playerSize,
                       height: _playerSize,
                       child: Image.asset(
-                        _isArmsForward
-                            ? 'lib/assets/icons/placeholder.png'
-                            : 'lib/assets/icons/placeholder.png',
+                        _areArmsForward
+                            ? 'lib/assets/images/student/swim1.png'
+                            : 'lib/assets/images/student/swim2.png',
                         fit: BoxFit.contain,
                       ),
                     ),
