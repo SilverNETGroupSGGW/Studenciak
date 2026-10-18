@@ -116,12 +116,12 @@ class NotificationService {
 static Future<void> scheduleWeightNotification(int currentWeight) async {
   if (currentWeight >= 55) return;
 
-  final delay = currentWeight <= 30
+  final delay = currentWeight <= 40
       ? const Duration(minutes: 1)
       : const Duration(minutes: 5);
 
-  final title = currentWeight <= 30 ? 'Krytyczna masa ciała' : 'Student ma niedowagę';
-  final body = currentWeight <= 30
+  final title = currentWeight <= 40 ? 'Krytyczna masa ciała' : 'Student ma niedowagę';
+  final body = currentWeight <= 40
       ? 'Student niedługo będzie ważyć mniej niż plecak licealisty. Zacznij go karmić'
       : 'NAKARM GO';
 
