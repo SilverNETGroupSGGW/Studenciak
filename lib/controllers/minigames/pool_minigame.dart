@@ -82,12 +82,14 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
     if (_weightLost > 20) _weightLost = 20;
 
     int energyConsumed = _weightLost * 5;
+    int happinessGained = _secondsSurvived ~/ 10;
 
     if (widget.pouController.pou != null) {
       final pou = widget.pouController.pou!;
       final updatedPou = pou.copyWith(
         weight: (pou.weight - _weightLost).clamp(30, ModelConfig.maxWeight),
         energy: (pou.energy - energyConsumed).clamp(0, ModelConfig.maxEnergy),
+        happiness: (pou.happiness + happinessGained).clamp(0, ModelConfig.maxHappiness),
       );
       await widget.pouController.savePou(updatedPou);
     }

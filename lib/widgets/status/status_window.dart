@@ -28,7 +28,7 @@ class StatusScreen extends StatelessWidget {
 
             Text('Zdrowie: ${pou.hp}'),
             Text('Energia: ${pou.energy}'),
-            Text('Głód: ${pou.hunger}'),
+            Text('Sytość: ${pou.hunger}'),
             Text('Szczęście: ${pou.happiness}'),
             Text('Waga: ${pou.weight}'),
             Text('Czystość: ${pou.cleanliness}'),
