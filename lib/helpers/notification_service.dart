@@ -20,22 +20,6 @@ class NotificationService {
     await androidImplementation?.requestExactAlarmsPermission();
   }
 
-  /*static Future<void> showTestNotification() async {
-    await _notificationsPlugin.show(
-      id: 999,
-      title: 'Test powiadomień',
-      body: 'OK',
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'student_health_channel',
-          'Powiadomienia',
-          importance: Importance.max,
-          priority: Priority.high,
-        ),
-      ),
-    );
-  }*/
-
   static Future<void> _scheduleGenericNotification({
     required int id,
     required String title,
@@ -52,10 +36,10 @@ class NotificationService {
       scheduledDate: scheduledDate,
       notificationDetails: const NotificationDetails(
         android: AndroidNotificationDetails(
-          'student_health_channel',
+          'student_health_channel_v2',
           'Powiadomienia o zdrowiu',
-          importance: Importance.max,
-          priority: Priority.high,
+          importance: Importance.defaultImportance,
+          priority: Priority.defaultPriority,
         ),
       ),
       androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
