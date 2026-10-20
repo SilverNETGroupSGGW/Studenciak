@@ -46,9 +46,6 @@ class TypingGameController extends ChangeNotifier {
     isRunning = true;
     isFinished = false;
 
-    moneyReward = 0;
-    experienceReward = 0;
-
     _timer = Timer.periodic(const Duration(seconds: 1), (_) => _tick());
 
     notifyListeners();
@@ -96,15 +93,12 @@ class TypingGameController extends ChangeNotifier {
   }
 
   void _calculateRewards() {
-    moneyReward = 0;
-    experienceReward = 0;
-
     if (success) {
       final timeFactor = max(0, (timeLeft) / _maxTime);
       final errorFactor = max(0, (_maxErrors - errors) / _maxErrors);
 
-      moneyReward = (_baseCoins * timeFactor * errorFactor).round();
-      experienceReward =
+      moneyReward += (_baseCoins * timeFactor * errorFactor).round();
+      experienceReward +=
           (_baseExperience * timeFactor * errorFactor).round();
     }
   }
