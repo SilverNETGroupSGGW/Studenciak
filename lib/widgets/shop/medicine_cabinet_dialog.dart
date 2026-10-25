@@ -35,7 +35,7 @@ class MedicineCabinetDialog extends StatelessWidget {
                   final pou = pouController.pou;
                   if (pou == null) return const SizedBox.shrink();
 
-                  final bool canAfford = pou.money >= 10;
+                  final bool canAfford = pou.money >= 5;
                   final bool isFullHp = pou.hp >= ModelConfig.maxHp;
 
                   return GridView.count(
@@ -70,7 +70,7 @@ class MedicineCabinetDialog extends StatelessWidget {
           ? null
           : () async {
           final updatedPou = pou.copyWith(
-            money: pou.money - 10,
+            money: pou.money - 5,
             hp: (pou.hp + 5).clamp(0, ModelConfig.maxHp),
           );
 
@@ -113,7 +113,7 @@ class MedicineCabinetDialog extends StatelessWidget {
                   ),
                   const SizedBox(height: 4),
                   Text(
-                    isFullHp ? 'Zdrowy' : '10\$',
+                    isFullHp ? 'Zdrowy' : '5\$',
                     style: TextStyle(
                       color: isFullHp
                           ? Colors.grey

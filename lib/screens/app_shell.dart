@@ -55,9 +55,9 @@ class AppShell extends StatelessWidget {
 
                   await pouController.switchSleepState(false);
                   if (velocity > 0) {
-                    roomController.previous();
+                    roomController.previous(pouController);
                   } else {
-                    roomController.next();
+                    roomController.next(pouController);
                   }
                 },
                 child: ListenableBuilder(
@@ -76,31 +76,31 @@ class AppShell extends StatelessWidget {
 
   Widget _buildRoom() {
     switch (roomController.currentRoom) {
-      case RoomType.kitchen:
+      case RoomType.kuchnia:
         return KitchenScreen(
           pouController: pouController,
           inventoryController: inventoryController,
           shopController: shopController,
         );
 
-      case RoomType.bedroom:
+      case RoomType.sypialnia:
         return BedroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
         );
 
-      case RoomType.bathroom:
+      case RoomType.toaleta:
         return BathroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
         );
 
-      case RoomType.games:
+      case RoomType.gierki:
         return GameScreen(
           pouController: pouController, 
           achievementController: achievementController);
 
-      case RoomType.university:
+      case RoomType.uczelnia:
         return UniScreen(
           pouController: pouController,
           inventoryController: inventoryController,

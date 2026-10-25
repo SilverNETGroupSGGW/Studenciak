@@ -1,9 +1,9 @@
-enum RoomType { kitchen, bedroom, bathroom, university, games }
+enum RoomType { kuchnia, sypialnia, toaleta, uczelnia, gierki }
 
 const List<RoomType> rooms = [
-  RoomType.bedroom,
-  RoomType.kitchen,
-  RoomType.bathroom,
-  RoomType.university,
-  RoomType.games,
+  RoomType.sypialnia,
+  RoomType.kuchnia,
+  RoomType.toaleta,
+  RoomType.uczelnia,
+  RoomType.gierki,
 ];
