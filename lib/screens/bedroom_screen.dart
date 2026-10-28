@@ -87,9 +87,12 @@ class BedroomScreen extends StatelessWidget {
                             child: ClothesListWidget(
                               onCategorySelected: (category) {
                                 showDialog(
-                                  context: dialogContext,
+                                  context: context,
                                   builder: (context) =>
-                                      ClothesCategoryDialog(category: category),
+                                      ClothesCategoryDialog(
+                                        category: category,
+                                        items: [], //LISTA
+                                      ),
                                 );
                               },
                             ),

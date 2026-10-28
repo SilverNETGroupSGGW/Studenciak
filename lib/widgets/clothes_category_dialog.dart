@@ -5,24 +5,29 @@ import '../widgets/clothes_slot.dart';
 import '../constants/app_dimensions.dart';
 
 class ClothesCategoryDialog extends StatelessWidget {
-  const ClothesCategoryDialog({super.key, required this.category});
+  const ClothesCategoryDialog({
+    super.key,
+    required this.category,
+    required this.items,
+  });
 
   final ClothesCategory category;
+  final List<ClothesItem> items;
 
   String get title {
     switch (category) {
       case ClothesCategory.hats:
-        return 'Hats';
+        return 'Czapki';
       case ClothesCategory.tShirts:
-        return 'T-shirts';
+        return 'Koszulki';
       case ClothesCategory.hoodies:
-        return 'Hoodies';
+        return 'Bluzy';
       case ClothesCategory.jackets:
-        return 'Jackets';
+        return 'Kurtki';
       case ClothesCategory.pants:
-        return 'Pants';
+        return 'Spodnie';
       case ClothesCategory.shoes:
-        return 'Shoes';
+        return 'Buty';
     }
   }
 
@@ -50,7 +55,7 @@ class ClothesCategoryDialog extends StatelessWidget {
 
               Expanded(
                 child: GridView.builder(
-                  itemCount: 6,
+                  itemCount: items.length,
                   gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                     crossAxisCount: AppDimensions.nColumns,
                     crossAxisSpacing: AppDimensions.columnsSpacing,
@@ -58,9 +63,11 @@ class ClothesCategoryDialog extends StatelessWidget {
                     childAspectRatio: AppDimensions.shape,
                   ),
                   itemBuilder: (context, index) {
+                    final item = items[index];
+
                     return ClothesSlot(
                       onTap: () {
-                        // ...
+                        // OBSŁUGA KLIKNIĘCIA, WRÓCIĆ TUTAJ
                       },
                     );
                   },
