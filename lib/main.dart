@@ -11,6 +11,7 @@ import 'controllers/inventory_controller.dart';
 import 'controllers/shop_controller.dart';
 import 'controllers/room_controller.dart';
 import 'controllers/achievement_controller.dart';
+import 'controllers/sound_controller.dart';
 
 import 'helpers/notification_service.dart';
 
@@ -46,6 +47,8 @@ Future<void> main() async {
     achievementController: achievementController,
   );
 
+  final soundController = SoundController();
+
   await pouController.loadPou();
   await inventoryController.loadInventory();
   await achievementController.load();
@@ -62,6 +65,7 @@ Future<void> main() async {
       shopController: shopController,
       roomController: roomController,
       achievementController: achievementController,
+      soundController: soundController,
     ),
   );
 }

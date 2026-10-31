@@ -14,6 +14,7 @@ import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/achievement_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_switcher.dart';
 
@@ -23,6 +24,7 @@ class AppShell extends StatelessWidget {
   final ShopController shopController;
   final RoomController roomController;
   final AchievementController achievementController;
+  final SoundController soundController;
 
   const AppShell({
     super.key,
@@ -31,6 +33,7 @@ class AppShell extends StatelessWidget {
     required this.shopController,
     required this.roomController,
     required this.achievementController,
+    required this.soundController,
   });
 
   @override
@@ -87,6 +90,7 @@ class AppShell extends StatelessWidget {
         return BedroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         );
 
       case RoomType.toaleta:
