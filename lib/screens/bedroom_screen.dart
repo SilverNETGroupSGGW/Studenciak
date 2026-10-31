@@ -107,9 +107,9 @@ class BedroomScreen extends StatelessWidget {
                     ),
                   ),
                   center: IconButton(
-                    onPressed: () {
-                      pouController.switchSleepState(null);
-                      soundController.playEffect('lamp_switch.mp3');
+                    onPressed: () async {
+                      await soundController.playEffectAndWait('lamp_switch.mp3');
+                      await pouController.switchSleepState(null);
                     },
                     icon: Image.asset(
                       'lib/assets/icons/room/bed.png',
