@@ -18,6 +18,7 @@ import 'package:pou_student/controllers/room_controller.dart';
 import 'package:pou_student/screens/bathroom_screen.dart';
 import 'package:pou_student/controllers/achievement_controller.dart';
 import 'package:pou_student/models/inventory/inventory.dart';
+import 'package:pou_student/controllers/game_actions.dart';
 
 void main() {
   testWidgets('App is initalized successfully', (tester) async {
@@ -64,6 +65,11 @@ void main() {
     await pouController.loadPou();
     await inventoryController.loadInventory();
 
+    final gameActions = GameActions(
+      pouController: pouController,
+      inventoryController: inventoryController,
+    );
+
     await tester.pumpWidget(
       MaterialApp(
         home: AppShell(
@@ -72,6 +78,7 @@ void main() {
           shopController: shopController,
           roomController: roomController,
           achievementController: achievementController,
+          gameActions: gameActions,
         ),
       ),
     );

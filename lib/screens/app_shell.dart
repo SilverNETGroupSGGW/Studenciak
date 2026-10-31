@@ -16,6 +16,7 @@ import '../controllers/pou_controller.dart';
 import '../controllers/achievement_controller.dart';
 
 import '../widgets/room/room_switcher.dart';
+import '../controllers/game_actions.dart';
 
 class AppShell extends StatelessWidget {
   final PouController pouController;
@@ -23,6 +24,7 @@ class AppShell extends StatelessWidget {
   final ShopController shopController;
   final RoomController roomController;
   final AchievementController achievementController;
+  final GameActions gameActions;
 
   const AppShell({
     super.key,
@@ -31,6 +33,7 @@ class AppShell extends StatelessWidget {
     required this.shopController,
     required this.roomController,
     required this.achievementController,
+    required this.gameActions,
   });
 
   @override
@@ -81,6 +84,7 @@ class AppShell extends StatelessWidget {
           pouController: pouController,
           inventoryController: inventoryController,
           shopController: shopController,
+          gameActions: gameActions,
         );
 
       case RoomType.sypialnia:
