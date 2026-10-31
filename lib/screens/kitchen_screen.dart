@@ -11,17 +11,20 @@ import '../widgets/food_list_widget.dart';
 import '../widgets/item_swipe_widget.dart';
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/shop/shop_selection_widget.dart';
+import '../controllers/game_actions.dart';
 
 class KitchenScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
   final ShopController shopController;
+  final GameActions gameActions;
 
   const KitchenScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
     required this.shopController,
+    required this.gameActions,
   });
 
   @override
@@ -42,12 +45,23 @@ class KitchenScreen extends StatelessWidget {
           Expanded(
             child: Center(
               child: DragTarget<ConsumableItem>(
-                onAcceptWithDetails: (details) {
+                onAcceptWithDetails: (details) async {
                   final consumableItem = details.data;
 
-                  pouController.consumeItem(consumableItem);
+                  try {
+                    await gameActions.consumeItem(consumableItem.id);
+                  } catch (error, stackTrace) {
+                    debugPrint('Błąd użycia przedmiotu: $error');
+                    debugPrintStack(stackTrace: stackTrace);
 
-                  inventoryController.removeItem(consumableItem);
+                    if (!context.mounted) return;
+
+                    ScaffoldMessenger.of(context).showSnackBar(
+                      const SnackBar(
+                        content: Text('Nie udało się użyć przedmiotu.'),
+                      ),
+                    );
+                  }
                 },
 
                 builder: (context, candidateData, rejectedData) {

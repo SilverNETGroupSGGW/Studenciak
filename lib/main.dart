@@ -13,6 +13,7 @@ import 'controllers/room_controller.dart';
 import 'controllers/achievement_controller.dart';
 
 import 'helpers/notification_service.dart';
+import 'controllers/game_actions.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
@@ -55,6 +56,11 @@ Future<void> main() async {
     await achievementController.syncLevel(pou.level);
   }
 
+  final gameActions = GameActions(
+    pouController: pouController,
+    inventoryController: inventoryController,
+  );
+
   runApp(
     PouApp(
       pouController: pouController,
@@ -62,6 +68,7 @@ Future<void> main() async {
       shopController: shopController,
       roomController: roomController,
       achievementController: achievementController,
+      gameActions: gameActions,
     ),
   );
 }

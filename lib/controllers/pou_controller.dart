@@ -199,6 +199,13 @@ class PouController extends ChangeNotifier {
     return pow(level, 1.7) * 50;
   }
 
+  //aux method
+  bool isSameDay(DateTime first, DateTime second) {
+    return first.year == second.year &&
+        first.month == second.month &&
+        first.day == second.day;
+  }
+
   Future<void> applyTimeDecay() async {
     if (_pou == null) return;
 
@@ -207,7 +214,8 @@ class PouController extends ChangeNotifier {
 
     if (minutesElapsed <= 0) return;
 
-    if (_pou!.taskDate != null && now.day != _pou!.taskDate!.day) {
+    if (_pou!.taskDate != null &&
+        !isSameDay(_pou!.taskDate!, now)) {
 
       bool passed = false;
 
@@ -235,8 +243,13 @@ class PouController extends ChangeNotifier {
         experience: finalExp,
         level: currentLevel,
         stress: newStress,
-        taskDate: null,
+        clearTaskDate: true,
         taskType: -1,
+        taskTarget1: 0,
+        taskTarget2: 0,
+        taskProgress: 0,
+        taskThresholdReached: false,
+        taskFailed: false,
         taskDescription: "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
       );
       await savePou(_pou!);
@@ -244,6 +257,8 @@ class PouController extends ChangeNotifier {
         await achievementController?.updateStatistics(completedTasksIncrement: 1);
       }
     }
+
+    if (minutesElapsed <= 0) return;
 
     const int timeModerator = 6;
 
@@ -314,6 +329,7 @@ class PouController extends ChangeNotifier {
     await savePou(updatedPou);
   }
 
+  //stress decay
   int _handleStressDecay(Pou pou, int minutesElapsed) {
 
     final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
@@ -402,12 +418,16 @@ class PouController extends ChangeNotifier {
   }
 
   Future<void> assignNewDailyTask() async {
-    if (_pou == null ||
-        (_pou!.taskDate != null && _pou!.taskDate!.day == DateTime.now().day)) {
-      return;
-    }
+    if (_pou == null) return;
+
+    await applyTimeDecay();
 
     final now = DateTime.now();
+
+    if (_pou!.taskDate != null &&
+        isSameDay(_pou!.taskDate!, now)) {
+      return;
+    }
 
     if (now.hour >= 16) {
       final updatedPou = _pou!.copyWith(
