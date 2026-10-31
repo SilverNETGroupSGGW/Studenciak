@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
@@ -12,11 +13,13 @@ import '../constants/app_dimensions.dart';
 class BedroomScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
+  final SoundController soundController;
 
   const BedroomScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
+    required this.soundController,
   });
 
   @override
@@ -106,6 +109,7 @@ class BedroomScreen extends StatelessWidget {
                   center: IconButton(
                     onPressed: () {
                       pouController.switchSleepState(null);
+                      soundController.playEffect('lamp_switch.mp3');
                     },
                     icon: Image.asset(
                       'lib/assets/icons/room/bed.png',
