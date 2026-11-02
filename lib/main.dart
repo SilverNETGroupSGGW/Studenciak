@@ -52,6 +52,7 @@ Future<void> main() async {
   await pouController.loadPou();
   await inventoryController.loadInventory();
   await achievementController.load();
+  await soundController.initialize();
 
   final pou = pouController.pou;
   if (pou != null) {
