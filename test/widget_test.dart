@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
+import 'package:pou_student/controllers/sound_controller.dart';
 
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/pou.dart';
@@ -72,6 +73,7 @@ void main() {
           shopController: shopController,
           roomController: roomController,
           achievementController: achievementController,
+          soundController: SoundController(),
         ),
       ),
     );
