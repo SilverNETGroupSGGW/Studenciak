@@ -66,7 +66,6 @@ void main() {
 
     await pouController.loadPou();
     await inventoryController.loadInventory();
-    await soundController.initialize();
 
     final gameActions = GameActions(
       pouController: pouController,
@@ -192,7 +191,6 @@ void main() {
 
     await pouController.loadPou();
     await inventoryController.loadInventory();
-    await soundController.initialize();
 
     await tester.pumpWidget(
       MaterialApp(
