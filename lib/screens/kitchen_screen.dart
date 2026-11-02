@@ -53,6 +53,8 @@ class KitchenScreen extends StatelessWidget {
 
                   try {
                     await gameActions.consumeItem(consumableItem.id);
+                    soundController.playEffect('eating.mp3');
+                    
                   } catch (error, stackTrace) {
                     debugPrint('Błąd użycia przedmiotu: $error');
                     debugPrintStack(stackTrace: stackTrace);
