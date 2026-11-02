@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
@@ -9,28 +12,55 @@ import '../widgets/shop/shop_window_dialog.dart';
 
 import '../constants/app_dimensions.dart';
 
-class BedroomScreen extends StatelessWidget {
+class BedroomScreen extends StatefulWidget {
   final PouController pouController;
   final InventoryController inventoryController;
+  final SoundController soundController;
 
   const BedroomScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
+    required this.soundController,
   });
+
+  @override
+  State<BedroomScreen> createState() => _BedroomScreenState();
+}
+
+class _BedroomScreenState extends State<BedroomScreen> {
+  bool _sleepSoundPlaying = false;
+
+  Future<void> _syncSleepSound(bool isSleeping) async {
+    if (isSleeping == _sleepSoundPlaying) return;
+
+    _sleepSoundPlaying = isSleeping;
+    if (isSleeping) {
+      await widget.soundController.startSleepSound();
+    } else {
+      await widget.soundController.stopSleepSound();
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(widget.soundController.stopSleepSound());
+    super.dispose();
+  }
 
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-      listenable: pouController,
+      listenable: widget.pouController,
       builder: (context, _) {
-        final isSleeping = pouController.pou!.isSleeping;
+        final isSleeping = widget.pouController.pou!.isSleeping;
+        unawaited(_syncSleepSound(isSleeping));
 
         return Stack(
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'lib/assets/images/screens/bedroom.png',
+              'assets/images/screens/bedroom.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
@@ -40,7 +70,7 @@ class BedroomScreen extends StatelessWidget {
               Positioned.fill(
                 child: IgnorePointer(
                   child: Image.asset(
-                    'lib/assets/images/student/sleep.png',
+                    'assets/images/student/sleep.png',
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     filterQuality: FilterQuality.high,
@@ -67,7 +97,7 @@ class BedroomScreen extends StatelessWidget {
                             child: Stack(
                               alignment: Alignment.center,
                               fit: StackFit.expand,
-                              children: pouController.getStudentLayers(),
+                              children: widget.pouController.getStudentLayers(),
                             ),
                           ),
                         ),
@@ -101,17 +131,29 @@ class BedroomScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/wardrobe.png',
+                      'assets/icons/room/wardrobe.png',
                       width: 50,
                       height: 50,
                     ),
                   ),
                   center: IconButton(
-                    onPressed: () {
-                      pouController.switchSleepState(null);
+                    onPressed: () async {
+                      final isGoingToSleep =
+                          !widget.pouController.pou!.isSleeping;
+
+                      if (!isGoingToSleep) {
+                        await widget.soundController.stopSleepSound();
+                      }
+
+                      await widget.soundController.playEffectAndWait(
+                        'lamp_switch.mp3',
+                      );
+                      await widget.pouController.switchSleepState(
+                        isGoingToSleep,
+                      );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/bed.png',
+                      'assets/icons/room/bed.png',
                       width: 50,
                       height: 50,
                     ),
@@ -124,7 +166,7 @@ class BedroomScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/shop.png',
+                      'assets/icons/room/shop.png',
                       width: 50,
                       height: 50,
                     ),

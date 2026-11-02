@@ -37,7 +37,7 @@ class GameSelectionWidget extends StatelessWidget {
                 children: [
                   ListTile(
                     leading: const ImageIcon(
-                      AssetImage('lib/assets/icons/minigames/tap_game.png'),
+                      AssetImage('assets/icons/minigames/tap_game.png'),
                       size: 40,
                     ),
                     title: const Text('Tap Game'),
@@ -58,7 +58,7 @@ class GameSelectionWidget extends StatelessWidget {
 
                   ListTile(
                     leading: const ImageIcon(
-                      AssetImage('lib/assets/icons/minigames/typing_game.png'),
+                      AssetImage('assets/icons/minigames/typing_game.png'),
                       size: 40,
                     ),
                     title: const Text('Typing Game'),

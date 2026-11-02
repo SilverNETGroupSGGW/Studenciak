@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
 import '../controllers/shop_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../models/item/consumable_item.dart';
 import '../models/shops/shops.dart';
@@ -17,6 +18,7 @@ class KitchenScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
   final ShopController shopController;
+  final SoundController soundController;
   final GameActions gameActions;
 
   const KitchenScreen({
@@ -24,6 +26,7 @@ class KitchenScreen extends StatelessWidget {
     required this.pouController,
     required this.inventoryController,
     required this.shopController,
+    required this.soundController,
     required this.gameActions,
   });
 
@@ -34,7 +37,7 @@ class KitchenScreen extends StatelessWidget {
       height: double.infinity,
       decoration: const BoxDecoration(
         image: DecorationImage(
-          image: AssetImage('lib/assets/images/screens/kitchen.png'),
+          image: AssetImage('assets/images/screens/kitchen.png'),
           fit: BoxFit.cover,
           alignment: Alignment.center,
           filterQuality: FilterQuality.high,
@@ -50,6 +53,8 @@ class KitchenScreen extends StatelessWidget {
 
                   try {
                     await gameActions.consumeItem(consumableItem.id);
+                    soundController.playEffect('eating.mp3');
+                    
                   } catch (error, stackTrace) {
                     debugPrint('Błąd użycia przedmiotu: $error');
                     debugPrintStack(stackTrace: stackTrace);
@@ -68,7 +73,7 @@ class KitchenScreen extends StatelessWidget {
                   if (candidateData.isNotEmpty) {
                     return Center(
                       child: Image.asset(
-                        'lib/assets/images/student/bite.png',
+                        'assets/images/student/bite.png',
                         width: 200,
                         height: 300,
                       ),
@@ -104,7 +109,7 @@ class KitchenScreen extends StatelessWidget {
                     );
                   },
                   icon: Image.asset(
-                    'lib/assets/icons/room/fridge.png',
+                    'assets/icons/room/fridge.png',
                     width: 50,
                     height: 50,
                   ),
@@ -121,11 +126,12 @@ class KitchenScreen extends StatelessWidget {
                       builder: (context) => ShopSelectionWidget(
                         shops: shops,
                         shopController: shopController,
+                        soundController: soundController,
                       ),
                     );
                   },
                   icon: Image.asset(
-                    'lib/assets/icons/room/shop.png',
+                    'assets/icons/room/shop.png',
                     width: 50,
                     height: 50,
                   ),

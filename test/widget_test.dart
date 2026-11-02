@@ -2,6 +2,7 @@ import 'package:flutter_test/flutter_test.dart';
 import 'package:mocktail/mocktail.dart';
 import 'package:flutter/material.dart';
 import 'package:pou_student/controllers/inventory_controller.dart';
+import 'package:pou_student/controllers/sound_controller.dart';
 
 import 'package:pou_student/controllers/pou_controller.dart';
 import 'package:pou_student/models/pou.dart';
@@ -61,6 +62,7 @@ void main() {
       achievementController: AchievementController(repository: achievementRepository),
     );
     final roomController = RoomController();
+    final soundController = SoundController();
 
     await pouController.loadPou();
     await inventoryController.loadInventory();
@@ -78,6 +80,7 @@ void main() {
           shopController: shopController,
           roomController: roomController,
           achievementController: achievementController,
+          soundController: soundController,
           gameActions: gameActions,
         ),
       ),
@@ -184,6 +187,7 @@ void main() {
     final achievementController = AchievementController(repository: achievementRepository);
     final pouController = PouController(pouRepository, achievementController);
     final inventoryController = InventoryController(itemRepository);
+    final soundController = SoundController();
 
     await pouController.loadPou();
     await inventoryController.loadInventory();
@@ -193,6 +197,7 @@ void main() {
         home: BathroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         ),
       ),
     );

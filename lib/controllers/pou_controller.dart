@@ -91,13 +91,13 @@ class PouController extends ChangeNotifier {
 
     final layers = <Widget>[
       Image.asset(
-        'lib/assets/images/student/student_lump.png',
+        'assets/images/student/student_lump.png',
         fit: BoxFit.contain,
       ),
     ];
 
     if (_pou!.hp < ModelConfig.layerHpThreshold) {
-      layers.add(Image.asset('lib/assets/images/student/student_sick.png'));
+      layers.add(Image.asset('assets/images/student/student_sick.png'));
     }
 
     if (_pou!.hunger < ModelConfig.layerHungerThreshold) {
@@ -105,32 +105,32 @@ class PouController extends ChangeNotifier {
     }
 
     if (_pou!.energy < ModelConfig.layerEnergyThreshold) {
-      layers.add(Image.asset('lib/assets/images/student/student_tired.png'));
+      layers.add(Image.asset('assets/images/student/student_tired.png'));
     }
 
     if (_pou!.cleanliness < ModelConfig.layerCleanlinessThreshold) {
-      layers.add(Image.asset('lib/assets/images/student/student_dirty.png'));
+      layers.add(Image.asset('assets/images/student/student_dirty.png'));
     }
 
     if (_pou!.happiness < ModelConfig.layerHappinessThreshold) {
-      layers.add(Image.asset('lib/assets/images/student/student_sad.png'));
+      layers.add(Image.asset('assets/images/student/student_sad.png'));
     }
 
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
       // TODO: Dodać grafikę nakofeinowanego studenta
       layers.add(
-        Image.asset('lib/assets/images/student/student_caffeinated.png'),
+        Image.asset('assets/images/student/student_caffeinated.png'),
       );
     }
 
     if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
       // TODO: Dodać grafikę pijanego studenta
-      layers.add(Image.asset('lib/assets/images/student/student_drunk.png'));
+      layers.add(Image.asset('assets/images/student/student_drunk.png'));
     }
 
     if (_pou!.beer < ModelConfig.stressLowBeerThreshold) {
       // TODO: Dodać grafikę za mało pijanego studenta
-      layers.add(Image.asset('lib/assets/images/student/student_sober.png'));
+      layers.add(Image.asset('assets/images/student/student_sober.png'));
     }
 
     final bool isHighlyStressed =

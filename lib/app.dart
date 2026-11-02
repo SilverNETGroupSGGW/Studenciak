@@ -7,7 +7,8 @@ import '../controllers/inventory_controller.dart';
 import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
 import '../controllers/achievement_controller.dart';
-import 'controllers/game_actions.dart';
+import '../controllers/sound_controller.dart';
+import '../controllers/game_actions.dart';
 
 class PouApp extends StatelessWidget {
   final PouController pouController;
@@ -15,6 +16,7 @@ class PouApp extends StatelessWidget {
   final ShopController shopController;
   final RoomController roomController;
   final AchievementController achievementController;
+  final SoundController soundController;
   final GameActions gameActions;
 
   const PouApp({
@@ -24,6 +26,7 @@ class PouApp extends StatelessWidget {
     required this.shopController,
     required this.roomController,
     required this.achievementController,
+    required this.soundController,
     required this.gameActions,
   });
 
@@ -36,6 +39,7 @@ class PouApp extends StatelessWidget {
         shopController: shopController,
         roomController: roomController,
         achievementController: achievementController,
+        soundController: soundController,
         gameActions: gameActions,
       ),
     );

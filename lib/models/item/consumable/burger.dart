@@ -6,7 +6,7 @@ class Burger extends ConsumableItem {
     : super(
         id: 'burger',
         name: 'Burger',
-        imagePath: 'lib/assets/icons/food/burger.png',
+        imagePath: 'assets/icons/food/burger.png',
         price: 20,
         levelRequirement: 1,
         effect: const ItemEffect(

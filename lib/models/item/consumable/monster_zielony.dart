@@ -6,7 +6,7 @@ class MonsterZielony extends ConsumableItem {
     : super(
         id: 'monter_zielony',
         name: 'Monster Zielony',
-        imagePath: 'lib/assets/icons/food/monster_zielony.png',
+        imagePath: 'assets/icons/food/monster_zielony.png',
         price: 30,
         effect: const ItemEffect(
           hunger: 5,

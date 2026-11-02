@@ -32,7 +32,7 @@ class LevelWidget extends StatelessWidget {
                 );
               },
               icon: Image.asset(
-                'lib/assets/icons/student.png',
+                'assets/icons/student.png',
                 width: 50,
                 height: 50,
               ),

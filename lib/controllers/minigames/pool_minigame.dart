@@ -197,7 +197,7 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                 children: [
                   Positioned.fill(
                     child: Image.asset(
-                      'lib/assets/images/screens/swimming_pool.jpg',
+                      'assets/images/screens/swimming_pool.jpg',
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -210,8 +210,8 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                       height: _playerSize,
                       child: Image.asset(
                         _areArmsForward
-                            ? 'lib/assets/images/student/swim1.png'
-                            : 'lib/assets/images/student/swim2.png',
+                            ? 'assets/images/student/swim1.png'
+                            : 'assets/images/student/swim2.png',
                         fit: BoxFit.contain,
                       ),
                     ),

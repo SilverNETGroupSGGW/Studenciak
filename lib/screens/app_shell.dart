@@ -14,6 +14,7 @@ import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/achievement_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_switcher.dart';
 import '../controllers/game_actions.dart';
@@ -24,6 +25,7 @@ class AppShell extends StatelessWidget {
   final ShopController shopController;
   final RoomController roomController;
   final AchievementController achievementController;
+  final SoundController soundController;
   final GameActions gameActions;
 
   const AppShell({
@@ -33,6 +35,7 @@ class AppShell extends StatelessWidget {
     required this.shopController,
     required this.roomController,
     required this.achievementController,
+    required this.soundController,
     required this.gameActions,
   });
 
@@ -55,8 +58,9 @@ class AppShell extends StatelessWidget {
                 onHorizontalDragEnd: (details) async {
                   final velocity = details.primaryVelocity ?? 0;
                   if (velocity == 0) return;
-
+                  
                   await pouController.switchSleepState(false);
+
                   if (velocity > 0) {
                     roomController.previous(pouController);
                   } else {
@@ -84,6 +88,7 @@ class AppShell extends StatelessWidget {
           pouController: pouController,
           inventoryController: inventoryController,
           shopController: shopController,
+          soundController: soundController,
           gameActions: gameActions,
         );
 
@@ -91,12 +96,14 @@ class AppShell extends StatelessWidget {
         return BedroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         );
 
       case RoomType.toaleta:
         return BathroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         );
 
       case RoomType.gierki:

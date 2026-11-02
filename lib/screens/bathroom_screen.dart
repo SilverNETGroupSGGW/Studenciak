@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/shop/medicine_cabinet_dialog.dart';
@@ -12,11 +13,13 @@ import '../constants/app_dimensions.dart';
 class BathroomScreen extends StatefulWidget {
   final PouController pouController;
   final InventoryController inventoryController;
+  final SoundController soundController;
 
   const BathroomScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
+    required this.soundController,
   });
 
   @override
@@ -25,6 +28,42 @@ class BathroomScreen extends StatefulWidget {
 
 class _BathroomScreenState extends State<BathroomScreen> {
   final List<BubbleData> _bubbles = [];
+  bool _showerTransitionInProgress = false;
+
+  @override
+  void initState() {
+    super.initState();
+    widget.pouController.addListener(_handleShowerStateChanged);
+    _handleShowerStateChanged();
+  }
+
+  void _handleShowerStateChanged() {
+    final isTakingShower = widget.pouController.pou?.isTakingShower ?? false;
+    unawaited(
+      isTakingShower
+          ? widget.soundController.startShowerSound()
+          : widget.soundController.stopShowerSound(),
+    );
+  }
+
+  Future<void> _toggleShower() async {
+    if (_showerTransitionInProgress) return;
+
+    _showerTransitionInProgress = true;
+
+    try {
+      await widget.pouController.switchShowerState(null);
+    } finally {
+      _showerTransitionInProgress = false;
+    }
+  }
+
+  @override
+  void dispose() {
+    widget.pouController.removeListener(_handleShowerStateChanged);
+    unawaited(widget.soundController.stopShowerSound());
+    super.dispose();
+  }
 
   void _addBubble(Offset globalPosition) {
     if (_bubbles.isNotEmpty) {
@@ -40,6 +79,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
 
     setState(() {
       _bubbles.add(newBubble);
+      unawaited(widget.soundController.playEffect('soap.mp3'));
       if (_bubbles.length == 1) {
         widget.pouController.setBubblesState(true);
       }
@@ -70,7 +110,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'lib/assets/images/screens/bathroom.png',
+              'assets/images/screens/bathroom.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
@@ -80,7 +120,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
               Positioned.fill(
                 child: IgnorePointer(
                   child: Image.asset(
-                    'lib/assets/images/student/student_bathtub.png',
+                    'assets/images/student/student_bathtub.png',
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     filterQuality: FilterQuality.high,
@@ -120,10 +160,10 @@ class _BathroomScreenState extends State<BathroomScreen> {
                 RoomBottomBar(
                   left: IconButton(
                     onPressed: () {
-                      widget.pouController.switchShowerState(null);
+                      unawaited(_toggleShower());
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/shower.png',
+                      'assets/icons/room/shower.png',
                       width: 50,
                       height: 50,
                     ),
@@ -131,7 +171,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                   center: Draggable<String>(
                     data: 'soap',
                     feedback: Image.asset(
-                      'lib/assets/icons/room/soap.png',
+                      'assets/icons/room/soap.png',
                       width: 60,
                       height: 60,
                     ),
@@ -142,7 +182,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                           AppDimensions.iconsPadding,
                         ),
                         child: Image.asset(
-                          'lib/assets/icons/room/soap.png',
+                          'assets/icons/room/soap.png',
                           width: 50,
                           height: 50,
                         ),
@@ -151,7 +191,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(AppDimensions.iconsPadding),
                       child: Image.asset(
-                        'lib/assets/icons/room/soap.png',
+                        'assets/icons/room/soap.png',
                         width: 50,
                         height: 50,
                       ),
@@ -165,7 +205,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/first_aid.png',
+                      'assets/icons/room/first_aid.png',
                       width: 50,
                       height: 50,
                     ),
@@ -181,7 +221,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                   top: bubble.position.dy,
                   child: IgnorePointer(
                     child: Image.asset(
-                      'lib/assets/icons/bubble.png',
+                      'assets/icons/bubble.png',
                       width: 30,
                       height: 30,
                     ),
