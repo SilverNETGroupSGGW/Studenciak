@@ -4,22 +4,30 @@ import 'dart:async';
 class SoundController {
   final AudioPlayer _effectPlayer = AudioPlayer();
   final AudioPlayer _sleepPlayer = AudioPlayer();
+  final AudioPlayer _showerPlayer = AudioPlayer();
 
   final AudioCache _cache = AudioCache(prefix: 'assets/');
+
+  SoundController() {
+    _effectPlayer.audioCache = _cache;
+    _sleepPlayer.audioCache = _cache;
+    _showerPlayer.audioCache = _cache;
+  }
 
   Future<void> initialize() async {
     _effectPlayer.setVolume(1);
     _effectPlayer.setPlaybackRate(1); 
     await _sleepPlayer.setReleaseMode(ReleaseMode.loop);
     await _sleepPlayer.setVolume(0.5);
-
+    await _showerPlayer.setReleaseMode(ReleaseMode.loop);
     await Future.wait([
       _cache.load('sound_effects/lamp_switch.mp3'),
-      _cache.load('sound_effects/footsteps.mp3'),
       _cache.load('sound_effects/eating.mp3'),
       _cache.load('sound_effects/purchase_success.mp3'),
       _cache.load('sound_effects/purchase_failure.mp3'),
       _cache.load('sound_effects/sleep.mp3'),
+      _cache.load('sound_effects/soap.mp3'),
+      _cache.load('sound_effects/bath.mp3'),
     ]);
   }
 
@@ -57,9 +65,22 @@ class SoundController {
     }
   }
 
+  Future<void> startShowerSound() async {
+    if (_showerPlayer.state == PlayerState.playing) return;
+
+    await _showerPlayer.play(AssetSource('sound_effects/bath.mp3'));
+  }
+
+  Future<void> stopShowerSound() async {
+    if (_showerPlayer.state != PlayerState.stopped) {
+      await _showerPlayer.stop();
+    }
+  }
+
   Future<void> dispose() async {
     await _effectPlayer.dispose();
     await _sleepPlayer.dispose();
+    await _showerPlayer.dispose();
   }
 
 }

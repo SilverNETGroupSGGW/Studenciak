@@ -99,6 +99,7 @@ class AppShell extends StatelessWidget {
         return BathroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         );
 
       case RoomType.gierki:

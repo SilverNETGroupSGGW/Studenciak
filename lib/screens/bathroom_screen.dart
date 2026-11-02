@@ -3,6 +3,7 @@ import 'package:flutter/material.dart';
 
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
+import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/shop/medicine_cabinet_dialog.dart';
@@ -12,11 +13,13 @@ import '../constants/app_dimensions.dart';
 class BathroomScreen extends StatefulWidget {
   final PouController pouController;
   final InventoryController inventoryController;
+  final SoundController soundController;
 
   const BathroomScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
+    required this.soundController,
   });
 
   @override
@@ -25,6 +28,24 @@ class BathroomScreen extends StatefulWidget {
 
 class _BathroomScreenState extends State<BathroomScreen> {
   final List<BubbleData> _bubbles = [];
+  bool _showerSoundPlaying = false;
+
+  Future<void> _syncShowerSound(bool isTakingShower) async {
+    if (isTakingShower == _showerSoundPlaying) return;
+
+    _showerSoundPlaying = isTakingShower;
+    if (isTakingShower) {
+      await widget.soundController.startShowerSound();
+    } else {
+      await widget.soundController.stopShowerSound();
+    }
+  }
+
+  @override
+  void dispose() {
+    unawaited(widget.soundController.stopShowerSound());
+    super.dispose();
+  }
 
   void _addBubble(Offset globalPosition) {
     if (_bubbles.isNotEmpty) {
@@ -40,6 +61,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
 
     setState(() {
       _bubbles.add(newBubble);
+      unawaited(widget.soundController.playEffect('soap.mp3'));
       if (_bubbles.length == 1) {
         widget.pouController.setBubblesState(true);
       }
@@ -65,6 +87,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
       listenable: widget.pouController,
       builder: (context, _) {
         final isTakingShower = widget.pouController.pou!.isTakingShower;
+        unawaited(_syncShowerSound(isTakingShower));
 
         return Stack(
           fit: StackFit.expand,
