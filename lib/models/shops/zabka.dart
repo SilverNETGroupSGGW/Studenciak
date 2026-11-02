@@ -9,5 +9,5 @@ final Shop zabkaShop = Shop(
   id: 'zabka',
   name: 'Zabka',
   items: [Burger(), MonsterZielony(), ZwyklyEnergol(), ZabkaBox(), Beer()],
-  iconPath: 'lib/assets/icons/zabka_logo.png',
+  iconPath: 'assets/icons/zabka_logo.png',
 );

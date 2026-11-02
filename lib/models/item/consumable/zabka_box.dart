@@ -6,7 +6,7 @@ class ZabkaBox extends ConsumableItem {
     : super(
         id: 'zabka_box',
         name: 'Zabka Box',
-        imagePath: 'lib/assets/icons/food/zabka_box.png',
+        imagePath: 'assets/icons/food/zabka_box.png',
         price: 50,
         effect: const ItemEffect(
           hunger: 30,

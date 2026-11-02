@@ -6,7 +6,7 @@ class Apple extends ConsumableItem {
     : super(
         id: 'apple',
         name: 'Jabłko',
-        imagePath: 'lib/assets/icons/food/apple.png',
+        imagePath: 'assets/icons/food/apple.png',
         price: 5,
         effect: const ItemEffect(
           hunger: 20,

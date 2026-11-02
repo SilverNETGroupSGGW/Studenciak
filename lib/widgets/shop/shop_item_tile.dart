@@ -53,7 +53,7 @@ class ShopItemTile extends StatelessWidget {
                         style: const TextStyle(fontWeight: FontWeight.bold),
                       ),
                       Image.asset(
-                        'lib/assets/icons/money.png',
+                        'assets/icons/money.png',
                         width: 20,
                         height: 20,
                       ),

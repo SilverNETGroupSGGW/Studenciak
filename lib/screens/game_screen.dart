@@ -22,7 +22,7 @@ class GameScreen extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'lib/assets/images/screens/games.png',
+              'assets/images/screens/games.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
@@ -77,7 +77,7 @@ class GameScreen extends StatelessWidget {
                       }
                     },
                     icon: Image.asset(
-                        'lib/assets/icons/room/joystick.png',
+                        'assets/icons/room/joystick.png',
                         width: 50,
                         height: 50,
                       ),
@@ -100,7 +100,7 @@ class GameScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                        'lib/assets/icons/room/trophy.png',
+                        'assets/icons/room/trophy.png',
                         width: 50,
                         height: 50,
                       ),

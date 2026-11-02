@@ -20,7 +20,7 @@ class MoneyWidget extends StatelessWidget {
     return Row(
       mainAxisSize: MainAxisSize.min,
       children: [
-        Image.asset('lib/assets/icons/money.png', width: 32, height: 32),
+        Image.asset('assets/icons/money.png', width: 32, height: 32),
         const SizedBox(width: 4),
         Text(
           moneyDisplayHandler(money),

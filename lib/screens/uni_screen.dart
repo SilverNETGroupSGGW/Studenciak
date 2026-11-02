@@ -26,7 +26,7 @@ class UniScreen extends StatelessWidget {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'lib/assets/images/screens/university.png',
+              'assets/images/screens/university.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
@@ -60,7 +60,7 @@ class UniScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/book.png',
+                      'assets/icons/room/book.png',
                       width: 50,
                       height: 50,
                     ),
@@ -99,7 +99,7 @@ class UniScreen extends StatelessWidget {
                                   borderRadius: BorderRadius.circular(24),
                                   image: const DecorationImage(
                                     image: AssetImage(
-                                      'lib/assets/images/screens/calendar_page.png',
+                                      'assets/images/screens/calendar_page.png',
                                     ),
                                     fit: BoxFit.cover,
                                   ),
@@ -172,7 +172,7 @@ class UniScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/calendar.png',
+                      'assets/icons/room/calendar.png',
                       width: 50,
                       height: 50,
                     ),
@@ -187,7 +187,7 @@ class UniScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/shop.png',
+                      'assets/icons/room/shop.png',
                       width: 50,
                       height: 50,
                     ),

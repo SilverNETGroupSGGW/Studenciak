@@ -182,7 +182,7 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                 children: [
                   Positioned.fill(
                     child: Image.asset(
-                      'lib/assets/images/screens/lecture_hall.png',
+                      'assets/images/screens/lecture_hall.png',
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -196,7 +196,7 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                       decoration: const BoxDecoration(
                         shape: BoxShape.circle,
                         image: DecorationImage(
-                          image: AssetImage('lib/assets/icons/rock.png'),
+                          image: AssetImage('assets/icons/rock.png'),
                           fit: BoxFit.cover,
                         ),
                       ),
@@ -210,7 +210,7 @@ class _LearningState extends State<Learning> with SingleTickerProviderStateMixin
                       width: 60,
                       height: 60,
                       child: Image.asset(
-                        'lib/assets/images/student/sisyphus.png',
+                        'assets/images/student/sisyphus.png',
                         fit: BoxFit.contain,
                       ),
                     ),

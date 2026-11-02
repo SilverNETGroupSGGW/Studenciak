@@ -70,7 +70,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
           fit: StackFit.expand,
           children: [
             Image.asset(
-              'lib/assets/images/screens/bathroom.png',
+              'assets/images/screens/bathroom.png',
               fit: BoxFit.cover,
               alignment: Alignment.center,
               filterQuality: FilterQuality.high,
@@ -80,7 +80,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
               Positioned.fill(
                 child: IgnorePointer(
                   child: Image.asset(
-                    'lib/assets/images/student/student_bathtub.png',
+                    'assets/images/student/student_bathtub.png',
                     fit: BoxFit.cover,
                     alignment: Alignment.center,
                     filterQuality: FilterQuality.high,
@@ -123,7 +123,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                       widget.pouController.switchShowerState(null);
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/shower.png',
+                      'assets/icons/room/shower.png',
                       width: 50,
                       height: 50,
                     ),
@@ -131,7 +131,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                   center: Draggable<String>(
                     data: 'soap',
                     feedback: Image.asset(
-                      'lib/assets/icons/room/soap.png',
+                      'assets/icons/room/soap.png',
                       width: 60,
                       height: 60,
                     ),
@@ -142,7 +142,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                           AppDimensions.iconsPadding,
                         ),
                         child: Image.asset(
-                          'lib/assets/icons/room/soap.png',
+                          'assets/icons/room/soap.png',
                           width: 50,
                           height: 50,
                         ),
@@ -151,7 +151,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                     child: Padding(
                       padding: const EdgeInsets.all(AppDimensions.iconsPadding),
                       child: Image.asset(
-                        'lib/assets/icons/room/soap.png',
+                        'assets/icons/room/soap.png',
                         width: 50,
                         height: 50,
                       ),
@@ -165,7 +165,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                       );
                     },
                     icon: Image.asset(
-                      'lib/assets/icons/room/first_aid.png',
+                      'assets/icons/room/first_aid.png',
                       width: 50,
                       height: 50,
                     ),
@@ -181,7 +181,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                   top: bubble.position.dy,
                   child: IgnorePointer(
                     child: Image.asset(
-                      'lib/assets/icons/bubble.png',
+                      'assets/icons/bubble.png',
                       width: 30,
                       height: 30,
                     ),

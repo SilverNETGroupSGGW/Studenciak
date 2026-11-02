@@ -6,7 +6,7 @@ class ZwyklyEnergol extends ConsumableItem {
     : super(
         id: 'zwykly_energol',
         name: 'Zwykły Energol',
-        imagePath: 'lib/assets/icons/food/zwykly_energol.png',
+        imagePath: 'assets/icons/food/zwykly_energol.png',
         price: 20,
         effect: const ItemEffect(
           hunger: 5,

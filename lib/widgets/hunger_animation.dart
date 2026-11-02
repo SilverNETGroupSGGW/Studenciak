@@ -12,9 +12,9 @@ class _HungerAnimationState extends State<HungerAnimation> {
   int currentFrame = 0;
 
   static const frames = [
-    'lib/assets/images/student/s1.png',
-    'lib/assets/images/student/s2.png',
-    'lib/assets/images/student/s3.png',
+    'assets/images/student/s1.png',
+    'assets/images/student/s2.png',
+    'assets/images/student/s3.png',
   ];
 
   Timer? timer;

@@ -17,32 +17,32 @@ class _ShopWindowDialogState extends State<ShopWindowDialog> {
     ClothesItem(
       category: ClothesCategory.hats,
       label: 'Czapki',
-      assetPath: 'lib/assets/icons/clothes_icons/hat_icon.png',
+      assetPath: 'assets/icons/clothes_icons/hat_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.tShirts,
       label: 'Koszulki',
-      assetPath: 'lib/assets/icons/clothes_icons/tshirt_icon.png',
+      assetPath: 'assets/icons/clothes_icons/tshirt_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.hoodies,
       label: 'Bluzy',
-      assetPath: 'lib/assets/icons/clothes_icons/hoodie_icon.png',
+      assetPath: 'assets/icons/clothes_icons/hoodie_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.jackets,
       label: 'Kurtki',
-      assetPath: 'lib/assets/icons/clothes_icons/jacket_icon.png',
+      assetPath: 'assets/icons/clothes_icons/jacket_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.pants,
       label: 'Spodnie',
-      assetPath: 'lib/assets/icons/clothes_icons/pants_icon.png',
+      assetPath: 'assets/icons/clothes_icons/pants_icon.png',
     ),
     ClothesItem(
       category: ClothesCategory.shoes,
       label: 'Buty',
-      assetPath: 'lib/assets/icons/clothes_icons/shoe_icon.png',
+      assetPath: 'assets/icons/clothes_icons/shoe_icon.png',
     ),
   ];
 
