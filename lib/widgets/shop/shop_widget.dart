@@ -1,6 +1,7 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/shop_controller.dart';
+import '../../controllers/sound_controller.dart';
 import '../../models/item/game_item.dart';
 
 import 'shop_item_tile.dart';
@@ -8,11 +9,13 @@ import 'shop_item_tile.dart';
 class ShopWidget extends StatelessWidget {
   final List<GameItem> items;
   final ShopController shopController;
+  final SoundController soundController;
 
   const ShopWidget({
     super.key,
     required this.items,
     required this.shopController,
+    required this.soundController,
   });
 
   @override
@@ -33,11 +36,14 @@ class ShopWidget extends StatelessWidget {
               onBuy: () async {
                 final success = await shopController.buyItem(item);
 
+                if (success) {
+                  soundController.playEffect('purchase_success.mp3');
+                } else {
+                  soundController.playEffect('purchase_failure.mp3');
+                }
+
                 if (!context.mounted) return;
 
-                if (!success) {
-                  // handle failure
-                }
               },
               playerLevel: shopController.pouController.pou?.level ?? 1,
             );

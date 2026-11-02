@@ -1,17 +1,20 @@
 import 'package:flutter/material.dart';
 
 import '../../controllers/shop_controller.dart';
+import '../../controllers/sound_controller.dart';
 import '../../models/shops/shop.dart';
 import 'shop_widget.dart';
 
 class ShopSelectionWidget extends StatelessWidget {
   final List<Shop> shops;
   final ShopController shopController;
+  final SoundController soundController;
 
   const ShopSelectionWidget({
     super.key,
     required this.shops,
     required this.shopController,
+    required this.soundController,
   });
 
   @override
@@ -36,6 +39,7 @@ class ShopSelectionWidget extends StatelessWidget {
                   builder: (_) => ShopWidget(
                     items: shop.items,
                     shopController: shopController,
+                    soundController: soundController,
                   ),
                 );
               },

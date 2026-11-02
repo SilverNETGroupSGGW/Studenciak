@@ -55,8 +55,9 @@ class AppShell extends StatelessWidget {
                 onHorizontalDragEnd: (details) async {
                   final velocity = details.primaryVelocity ?? 0;
                   if (velocity == 0) return;
-
+                  
                   await pouController.switchSleepState(false);
+
                   if (velocity > 0) {
                     roomController.previous(pouController);
                   } else {
@@ -84,6 +85,7 @@ class AppShell extends StatelessWidget {
           pouController: pouController,
           inventoryController: inventoryController,
           shopController: shopController,
+          soundController: soundController,
         );
 
       case RoomType.sypialnia:
