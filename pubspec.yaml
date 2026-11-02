@@ -66,16 +66,16 @@ flutter:
   uses-material-design: true
 
   assets:
-    - lib/assets/icons/
-    - lib/assets/images/
-    - lib/assets/icons/food/
-    - lib/assets/icons/status/
-    - lib/assets/icons/room/
-    - lib/assets/icons/minigames/
-    - lib/assets/images/screens/
-    - lib/assets/images/student/
-    - lib/assets/icons/clothes_icons/
-    - lib/assets/sound_effects/
+    - assets/icons/
+    - assets/images/
+    - assets/icons/food/
+    - assets/icons/status/
+    - assets/icons/room/
+    - assets/icons/minigames/
+    - assets/images/screens/
+    - assets/images/student/
+    - assets/icons/clothes_icons/
+    - assets/sound_effects/
 
   # An image asset can refer to one or more resolution-specific "variants", see
   # https://flutter.dev/to/resolution-aware-images
