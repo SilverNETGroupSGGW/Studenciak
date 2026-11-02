@@ -179,15 +179,18 @@ void main() {
     final achievementController = AchievementController(repository: achievementRepository);
     final pouController = PouController(pouRepository, achievementController);
     final inventoryController = InventoryController(itemRepository);
+    final soundController = SoundController();
 
     await pouController.loadPou();
     await inventoryController.loadInventory();
+    await soundController.initialize();
 
     await tester.pumpWidget(
       MaterialApp(
         home: BathroomScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         ),
       ),
     );
