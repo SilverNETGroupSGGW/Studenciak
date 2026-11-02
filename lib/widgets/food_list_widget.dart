@@ -29,6 +29,8 @@ class FoodListWidget extends StatelessWidget {
     return Dialog(
       backgroundColor: Colors.transparent,
       child: Container(
+        width: 350,
+        height: 500,
         padding: const EdgeInsets.all(20),
         decoration: BoxDecoration(
           color: Colors.white,
