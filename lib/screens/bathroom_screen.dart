@@ -28,21 +28,39 @@ class BathroomScreen extends StatefulWidget {
 
 class _BathroomScreenState extends State<BathroomScreen> {
   final List<BubbleData> _bubbles = [];
-  bool _showerSoundPlaying = false;
+  bool _showerTransitionInProgress = false;
 
-  Future<void> _syncShowerSound(bool isTakingShower) async {
-    if (isTakingShower == _showerSoundPlaying) return;
+  @override
+  void initState() {
+    super.initState();
+    widget.pouController.addListener(_handleShowerStateChanged);
+    _handleShowerStateChanged();
+  }
 
-    _showerSoundPlaying = isTakingShower;
-    if (isTakingShower) {
-      await widget.soundController.startShowerSound();
-    } else {
-      await widget.soundController.stopShowerSound();
+  void _handleShowerStateChanged() {
+    final isTakingShower = widget.pouController.pou?.isTakingShower ?? false;
+    unawaited(
+      isTakingShower
+          ? widget.soundController.startShowerSound()
+          : widget.soundController.stopShowerSound(),
+    );
+  }
+
+  Future<void> _toggleShower() async {
+    if (_showerTransitionInProgress) return;
+
+    _showerTransitionInProgress = true;
+
+    try {
+      await widget.pouController.switchShowerState(null);
+    } finally {
+      _showerTransitionInProgress = false;
     }
   }
 
   @override
   void dispose() {
+    widget.pouController.removeListener(_handleShowerStateChanged);
     unawaited(widget.soundController.stopShowerSound());
     super.dispose();
   }
@@ -87,7 +105,6 @@ class _BathroomScreenState extends State<BathroomScreen> {
       listenable: widget.pouController,
       builder: (context, _) {
         final isTakingShower = widget.pouController.pou!.isTakingShower;
-        unawaited(_syncShowerSound(isTakingShower));
 
         return Stack(
           fit: StackFit.expand,
@@ -143,7 +160,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
                 RoomBottomBar(
                   left: IconButton(
                     onPressed: () {
-                      widget.pouController.switchShowerState(null);
+                      unawaited(_toggleShower());
                     },
                     icon: Image.asset(
                       'assets/icons/room/shower.png',
