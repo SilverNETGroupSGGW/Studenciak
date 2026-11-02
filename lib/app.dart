@@ -8,6 +8,7 @@ import '../controllers/shop_controller.dart';
 import '../controllers/room_controller.dart';
 import '../controllers/achievement_controller.dart';
 import '../controllers/sound_controller.dart';
+import '../controllers/game_actions.dart';
 
 class PouApp extends StatelessWidget {
   final PouController pouController;
@@ -16,6 +17,7 @@ class PouApp extends StatelessWidget {
   final RoomController roomController;
   final AchievementController achievementController;
   final SoundController soundController;
+  final GameActions gameActions;
 
   const PouApp({
     super.key,
@@ -25,6 +27,7 @@ class PouApp extends StatelessWidget {
     required this.roomController,
     required this.achievementController,
     required this.soundController,
+    required this.gameActions,
   });
 
   @override
@@ -37,6 +40,7 @@ class PouApp extends StatelessWidget {
         roomController: roomController,
         achievementController: achievementController,
         soundController: soundController,
+        gameActions: gameActions,
       ),
     );
   }

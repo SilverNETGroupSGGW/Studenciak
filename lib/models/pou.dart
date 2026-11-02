@@ -89,6 +89,7 @@ class Pou {
     bool? taskThresholdReached,
     bool? taskFailed,
     String? taskDescription,
+    bool clearTaskDate = false,
   }) {
     return Pou(
       id: id ?? this.id,
@@ -109,7 +110,7 @@ class Pou {
       isSleeping: isSleeping ?? this.isSleeping,
       isTakingShower: isTakingShower ?? this.isTakingShower,
       lastUpdated: lastUpdated ?? this.lastUpdated,
-      taskDate: taskDate ?? this.taskDate,
+      taskDate: clearTaskDate ? null : (taskDate ?? this.taskDate),
       taskType: taskType ?? this.taskType,
       taskTarget1: taskTarget1 ?? this.taskTarget1,
       taskTarget2: taskTarget2 ?? this.taskTarget2,
