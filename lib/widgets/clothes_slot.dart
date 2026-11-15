@@ -1,27 +1,55 @@
+
 import 'package:flutter/material.dart';
+import '../models/clothes_item.dart';
 
 class ClothesSlot extends StatelessWidget {
-  const ClothesSlot({super.key, required this.onTap});
-
+  final ClothesItem item;
   final VoidCallback onTap;
+  final bool isLocked;
+  final bool showShopInfo;
+
+  const ClothesSlot({
+    super.key,
+    required this.item,
+    required this.onTap,
+    this.isLocked = false,
+    this.showShopInfo = true,
+  });
 
   @override
   Widget build(BuildContext context) {
-    return Material(
-      color: Colors.white,
-      shape: RoundedRectangleBorder(
-        borderRadius: BorderRadius.circular(24),
-        side: const BorderSide(color: Colors.black12, width: 1.5),
-      ),
-      clipBehavior: Clip.antiAlias,
-      child: InkWell(
-        onTap: onTap,
-        child: const Center(
-          child: Icon(
-            Icons.add_photo_alternate_outlined,
-            color: Colors.black12,
-            size: 32,
-          ),
+    return InkWell(
+      onTap: onTap,
+      child: Container(
+        padding: const EdgeInsets.all(8),
+        decoration: BoxDecoration(
+          border: Border.all(color: Colors.brown),
+          borderRadius: BorderRadius.circular(16),
+        ),
+        child: Column(
+          mainAxisAlignment: MainAxisAlignment.center,
+          children: [
+            Expanded(
+              child: Image.asset(
+                item.assetPath,
+                fit: BoxFit.contain,
+              ),
+            ),
+            Text(
+              item.label,
+              maxLines: 1,
+              overflow: TextOverflow.ellipsis,
+            ),
+            if (showShopInfo) ...[
+              Text('Cena: ${item.price}'),
+              Text('Poziom: ${item.requiredLevel}'),
+            ],
+            if (isLocked)
+              const Text(
+                'Zablokowane',
+                style: TextStyle(color: Colors.red),
+              ),
+          ],
         ),
       ),
     );

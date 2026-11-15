@@ -1,7 +1,8 @@
 import 'package:flutter/material.dart';
+import 'category_tile.dart';
 
 import '../models/clothes_item.dart';
-import 'category_tile.dart';
+import '../models/clothes_category_item.dart';
 
 class ClothesListWidget extends StatelessWidget {
   final ValueChanged<ClothesCategory> onCategorySelected;
@@ -14,33 +15,33 @@ class ClothesListWidget extends StatelessWidget {
     this.onClose,
   });
 
-  static const List<ClothesItem> items = [
-    ClothesItem(
+  static const List<ClothesCategoryItem> items = [
+    ClothesCategoryItem(
       category: ClothesCategory.hats,
       label: 'Czapki',
       assetPath: 'assets/icons/clothes_icons/hat_icon.png',
     ),
-    ClothesItem(
+    ClothesCategoryItem(
       category: ClothesCategory.tShirts,
       label: 'Koszulki',
       assetPath: 'assets/icons/clothes_icons/tshirt_icon.png',
     ),
-    ClothesItem(
+    ClothesCategoryItem(
       category: ClothesCategory.hoodies,
       label: 'Bluzy',
       assetPath: 'assets/icons/clothes_icons/hoodie_icon.png',
     ),
-    ClothesItem(
+    ClothesCategoryItem(
       category: ClothesCategory.jackets,
       label: 'Kurtki',
       assetPath: 'assets/icons/clothes_icons/jacket_icon.png',
     ),
-    ClothesItem(
+    ClothesCategoryItem(
       category: ClothesCategory.pants,
       label: 'Spodnie',
       assetPath: 'assets/icons/clothes_icons/pants_icon.png',
     ),
-    ClothesItem(
+    ClothesCategoryItem(
       category: ClothesCategory.shoes,
       label: 'Buty',
       assetPath: 'assets/icons/clothes_icons/shoe_icon.png',

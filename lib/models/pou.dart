@@ -19,6 +19,7 @@ class Pou {
   final bool isTakingShower;
   final DateTime lastUpdated;
 
+  //Daily task
   final DateTime? taskDate;
   final int taskType;
   final int taskTarget1;
@@ -27,6 +28,14 @@ class Pou {
   final bool taskThresholdReached;
   final bool taskFailed;
   final String taskDescription;
+
+  //Clothes
+  final bool hasHat;
+  final bool hasTshirt;
+  final bool hasHoodie;
+  final bool hasJacket;
+  final bool hasPants;
+  final bool hasShoes;
 
   Pou({
     required this.id,
@@ -58,6 +67,13 @@ class Pou {
     this.taskFailed = false,
     this.taskDescription =
         "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
+
+    this.hasHat = false,
+    this.hasTshirt = false,
+    this.hasHoodie = false,
+    this.hasJacket = false,
+    this.hasPants = false,
+    this.hasShoes = false,
   });
 
   Pou copyWith({
@@ -90,6 +106,14 @@ class Pou {
     bool? taskFailed,
     String? taskDescription,
     bool clearTaskDate = false,
+
+    //Clothes
+    bool? hasHat,
+    bool? hasTshirt,
+    bool? hasHoodie,
+    bool? hasJacket,
+    bool? hasPants,
+    bool? hasShoes,
   }) {
     return Pou(
       id: id ?? this.id,
@@ -107,9 +131,11 @@ class Pou {
       beer: beer ?? this.beer,
       level: level ?? this.level,
       experience: experience ?? this.experience,
+
       isSleeping: isSleeping ?? this.isSleeping,
       isTakingShower: isTakingShower ?? this.isTakingShower,
       lastUpdated: lastUpdated ?? this.lastUpdated,
+
       taskDate: clearTaskDate ? null : (taskDate ?? this.taskDate),
       taskType: taskType ?? this.taskType,
       taskTarget1: taskTarget1 ?? this.taskTarget1,
@@ -118,6 +144,13 @@ class Pou {
       taskThresholdReached: taskThresholdReached ?? this.taskThresholdReached,
       taskFailed: taskFailed ?? this.taskFailed,
       taskDescription: taskDescription ?? this.taskDescription,
+
+      hasHat: hasHat ?? this.hasHat,
+      hasTshirt: hasTshirt ?? this.hasTshirt,
+      hasHoodie: hasHoodie ?? this.hasHoodie,
+      hasJacket: hasJacket ?? this.hasJacket,
+      hasPants: hasPants ?? this.hasPants,
+      hasShoes: hasShoes ?? this.hasShoes,
     );
   }
 }

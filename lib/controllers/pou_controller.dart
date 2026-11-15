@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'dart:math';
 import 'dart:async';
 
+import '../models/clothes_item.dart';
 import '../models/pou.dart';
 import '../models/item/consumable_item.dart';
 import '../repositories/pou_repository.dart';
@@ -136,13 +137,48 @@ class PouController extends ChangeNotifier {
     final bool isHighlyStressed =
         _pou!.stress > ModelConfig.layerStressThreshold;
 
+    //Clothes--------------
+    final clothesLayers = <Widget>[];
+
+    if (pou!.hasHat) {
+      clothesLayers.add(
+        Image.asset('assets/images/clothes/clown_hat.png'),
+      );
+    }
+    //---------------------
+
     return [
       ShakeWidget(
         isShaking: isHighlyStressed,
-        child: Stack(alignment: Alignment.center, children: layers),
+        child: Stack(
+            alignment: Alignment.center,
+            children: [
+              ...layers,
+              ...clothesLayers,
+            ]
+        ),
       ),
     ];
   }
+
+  //items equipped----------------
+  bool isItemEquipped(ClothesItem item) {
+    if (_pou == null) return false;
+    if (item.id == 'clown_hat') return _pou!.hasHat;
+    return false;
+  }
+
+  Future<void> toggleClothingItem(ClothesItem item) async {
+    if (_pou == null) return;
+
+    Pou updatedPou = _pou!;
+    if (item.id == 'clown_hat') {
+      updatedPou = _pou!.copyWith(hasHat: !_pou!.hasHat);
+    }
+
+    await savePou(updatedPou);
+  }
+  //-----------------------------
 
   (int, int) handleExperienceGain(int experience) {
     if (_pou == null) return (0, 0);
