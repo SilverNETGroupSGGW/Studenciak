@@ -97,6 +97,7 @@ class AppShell extends StatelessWidget {
           pouController: pouController,
           inventoryController: inventoryController,
           soundController: soundController,
+          shopController: shopController,
         );
 
       case RoomType.toaleta:

@@ -1,5 +1,7 @@
 import 'package:flutter/material.dart';
 
+import '../../controllers/inventory_controller.dart';
+import '../../controllers/shop_controller.dart';
 import '../category_tile.dart';
 import '../../constants/app_dimensions.dart';
 import 'shop_category_dialog.dart';
@@ -8,10 +10,14 @@ import '../../models/clothes_item.dart';
 
 class ShopWindowDialog extends StatefulWidget {
   final int playerLevel;
+  final ShopController shopController;
+  final InventoryController inventoryController;
 
   const ShopWindowDialog({
     super.key,
     required this.playerLevel,
+    required this.shopController,
+    required this.inventoryController,
   });
 
   @override
@@ -93,6 +99,8 @@ class _ShopWindowDialogState extends State<ShopWindowDialog> {
                           category: item.category,
                           label: item.label,
                           playerLevel: widget.playerLevel,
+                          shopController: widget.shopController,
+                          inventoryController: widget.inventoryController,
                         ),
                       );
                     },

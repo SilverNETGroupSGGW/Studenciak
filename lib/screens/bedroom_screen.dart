@@ -3,25 +3,30 @@ import 'dart:async';
 import 'package:flutter/material.dart';
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
+import '../controllers/shop_controller.dart';
 import '../controllers/sound_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
 import '../widgets/clothes_list_widget.dart';
 import '../widgets/clothes_category_dialog.dart';
+import '../widgets/shop/shop_category_dialog.dart';
 import '../widgets/shop/shop_window_dialog.dart';
 
 import '../constants/app_dimensions.dart';
+import '../models/all_items.dart';
 
 class BedroomScreen extends StatefulWidget {
   final PouController pouController;
   final InventoryController inventoryController;
   final SoundController soundController;
+  final ShopController shopController;
 
   const BedroomScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
     required this.soundController,
+    required this.shopController,
   });
 
   @override
@@ -116,13 +121,23 @@ class _BedroomScreenState extends State<BedroomScreen> {
                                 AppDimensions.dialogHeightFactor,
                             child: ClothesListWidget(
                               onCategorySelected: (category) {
+                                final inv = widget.inventoryController.inventory;
+                                final ownedItems = clothesItems.where((item) {
+                                  final isOwned = inv?.items.any(
+                                        (invItem) =>
+                                    invItem.item.id == item.id && invItem.quantity > 0,
+                                  ) ??
+                                      false;
+                                  return item.category == category && isOwned;
+                                }).toList();
+
                                 showDialog(
                                   context: context,
-                                  builder: (context) =>
-                                      ClothesCategoryDialog(
-                                        category: category,
-                                        items: [], //LISTA
-                                      ),
+                                  builder: (context) => ClothesCategoryDialog(
+                                    category: category,
+                                    items: ownedItems,
+                                    pouController: widget.pouController,
+                                  ),
                                 );
                               },
                             ),
@@ -163,7 +178,9 @@ class _BedroomScreenState extends State<BedroomScreen> {
                       showDialog(
                         context: context,
                         builder: (context) => ShopWindowDialog(
-                          playerLevel: widget.pouController.pou!.level,
+                            playerLevel: widget.pouController.pou!.level,
+                            shopController: widget.shopController,
+                            inventoryController: widget.inventoryController,
                         ),
                       );
                     },
