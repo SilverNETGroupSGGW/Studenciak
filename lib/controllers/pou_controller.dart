@@ -136,10 +136,27 @@ class PouController extends ChangeNotifier {
     final bool isHighlyStressed =
         _pou!.stress > ModelConfig.layerStressThreshold;
 
+    //Clothes--------------
+    final clothesLayers = <Widget>[];
+
+    if (pou!.hasHat) {
+      clothesLayers.add(
+        Image.asset('assets/images/clothes/clown_hat.png'),
+      );
+    }
+
+    //---------------------
+
     return [
       ShakeWidget(
         isShaking: isHighlyStressed,
-        child: Stack(alignment: Alignment.center, children: layers),
+        child: Stack(
+            alignment: Alignment.center,
+            children: [
+              ...layers,
+              ...clothesLayers,
+            ]
+        ),
       ),
     ];
   }

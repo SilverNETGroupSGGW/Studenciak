@@ -6,7 +6,7 @@ plugins {
 
 android {
     namespace = "com.example.pou_student"
-    compileSdk = flutter.compileSdkVersion
+    compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
     compileOptions {

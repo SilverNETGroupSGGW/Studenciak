@@ -162,7 +162,9 @@ class _BedroomScreenState extends State<BedroomScreen> {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => const ShopWindowDialog(),
+                        builder: (context) => ShopWindowDialog(
+                          playerLevel: widget.pouController.pou!.level,
+                        ),
                       );
                     },
                     icon: Image.asset(

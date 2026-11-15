@@ -63,12 +63,14 @@ class ClothesCategoryDialog extends StatelessWidget {
                     childAspectRatio: AppDimensions.shape,
                   ),
                   itemBuilder: (context, index) {
-                    //final item = items[index];
+                    final item = items[index];
 
                     return ClothesSlot(
+                      item: item,
                       onTap: () {
                         // OBSŁUGA KLIKNIĘCIA, WRÓCIĆ TUTAJ
                       },
+                      isLocked: false,
                     );
                   },
                 ),

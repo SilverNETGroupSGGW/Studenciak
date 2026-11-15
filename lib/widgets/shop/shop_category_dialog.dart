@@ -7,12 +7,63 @@ import '../clothes_slot.dart';
 class ShopCategoryDialog extends StatelessWidget {
   final ClothesCategory category;
   final String label;
+  final int playerLevel;
 
   const ShopCategoryDialog({
     super.key,
     required this.category,
     required this.label,
+    required this.playerLevel,
   });
+
+  //Items------------
+  static const List<ClothesItem> shopItems = [
+    ClothesItem(
+      category: ClothesCategory.hats,
+      label: 'Studenckie nakrycie głowy',
+      assetPath: 'assets/images/clothes/clown_hat.png',
+      price: 50,
+      requiredLevel: 5,
+    ),
+    /*ClothesItem(
+      category: ClothesCategory.tShirts,
+      label: 'jakaś tam koszulka',
+      assetPath: 'assets/clothes/...',
+      price: 75,
+      requiredLevel: 2,
+    ),*/
+  ];
+  //-----------------
+
+  List<ClothesItem> get categoryItems =>
+      shopItems.where((item) => item.category == category).toList();
+
+  void showPurchaseConfirmation(
+      BuildContext context,
+      ClothesItem item,
+      ) {
+    showDialog(
+      context: context,
+      builder: (dialogContext) => AlertDialog(
+        title: Text('Czy chcesz kupić ${item.label}?'),
+        actions: [
+          TextButton(
+            onPressed: () => Navigator.of(dialogContext).pop(),
+            child: const Text('Nie'),
+          ),
+          FilledButton(
+            onPressed: item.requiredLevel > playerLevel
+                ? null
+                : () {
+              // Logika zakupu
+              Navigator.of(dialogContext).pop();
+            },
+            child: const Text('Tak'),
+          ),
+        ],
+      ),
+    );
+  }
 
   @override
   Widget build(BuildContext context) {
@@ -33,7 +84,7 @@ class ShopCategoryDialog extends StatelessWidget {
             const SizedBox(height: 24),
             Expanded(
               child: GridView.builder(
-                itemCount: 8, // Example: 8 empty slots
+                itemCount: categoryItems.length,
                 gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
                   crossAxisCount: AppDimensions.nColumns,
                   crossAxisSpacing: AppDimensions.columnsSpacing,
@@ -41,10 +92,15 @@ class ShopCategoryDialog extends StatelessWidget {
                   childAspectRatio: AppDimensions.shape,
                 ),
                 itemBuilder: (context, index) {
+                  final item = categoryItems[index];
+                  final isLevelLocked = item.requiredLevel > playerLevel;
+
                   return ClothesSlot(
+                    item: item,
                     onTap: () {
-                      // Future logic for buying an item
+                      showPurchaseConfirmation(context, item);
                     },
+                    isLocked: isLevelLocked,
                   );
                 },
               ),
@@ -52,7 +108,7 @@ class ShopCategoryDialog extends StatelessWidget {
             const SizedBox(height: 16),
             FilledButton.tonal(
               onPressed: () => Navigator.of(context).pop(),
-              child: const Text('Back'),
+              child: const Text('Zamknij'),
             ),
           ],
         ),
