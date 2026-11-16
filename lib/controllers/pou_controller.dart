@@ -2,6 +2,7 @@ import 'package:flutter/cupertino.dart';
 import 'dart:math';
 import 'dart:async';
 
+import '../models/all_items.dart';
 import '../models/clothes_item.dart';
 import '../models/pou.dart';
 import '../models/item/consumable_item.dart';
@@ -140,10 +141,43 @@ class PouController extends ChangeNotifier {
     //Clothes--------------
     final clothesLayers = <Widget>[];
 
-    if (pou!.hasHat) {
-      clothesLayers.add(
-        Image.asset('assets/images/clothes/clown_hat.png'),
-      );
+    final orderedEquippedIds = [
+      _pou!.equippedShoesId,
+      _pou!.equippedPantsId,
+      _pou!.equippedTshirtId,
+      _pou!.equippedHoodieId,
+      _pou!.equippedJacketId,
+      _pou!.equippedHatId,
+    ];
+
+    for (final itemId in orderedEquippedIds) {
+      if (itemId != null) {
+        final item = itemCatalog[itemId];
+        if (item is ClothesItem) {
+          clothesLayers.add(Image.asset(item.assetPath));
+        }
+      }
+    }
+
+    if (_pou!.equippedTshirtId != null) {
+      final tshirt = itemCatalog[_pou!.equippedTshirtId!];
+      if (tshirt != null) {
+        clothesLayers.add(Image.asset(tshirt.imagePath));
+      }
+    }
+
+    if (_pou!.equippedHoodieId != null) {
+      final hoodie = itemCatalog[_pou!.equippedHoodieId!];
+      if (hoodie != null) {
+        clothesLayers.add(Image.asset(hoodie.imagePath));
+      }
+    }
+
+    if (_pou!.equippedHatId != null) {
+      final hat = itemCatalog[_pou!.equippedHatId!];
+      if (hat != null) {
+        clothesLayers.add(Image.asset(hat.imagePath));
+      }
     }
     //---------------------
 
@@ -164,16 +198,59 @@ class PouController extends ChangeNotifier {
   //items equipped----------------
   bool isItemEquipped(ClothesItem item) {
     if (_pou == null) return false;
-    if (item.id == 'clown_hat') return _pou!.hasHat;
-    return false;
+    switch (item.category) {
+      case ClothesCategory.hats:
+        return _pou!.equippedHatId == item.id;
+      case ClothesCategory.tShirts:
+        return _pou!.equippedTshirtId == item.id;
+      case ClothesCategory.hoodies:
+        return _pou!.equippedHoodieId == item.id;
+      case ClothesCategory.jackets:
+        return _pou!.equippedJacketId == item.id;
+      case ClothesCategory.pants:
+        return _pou!.equippedPantsId == item.id;
+      case ClothesCategory.shoes:
+        return _pou!.equippedShoesId == item.id;
+    }
   }
 
   Future<void> toggleClothingItem(ClothesItem item) async {
     if (_pou == null) return;
 
+    final alreadyEquipped = isItemEquipped(item);
     Pou updatedPou = _pou!;
-    if (item.id == 'clown_hat') {
-      updatedPou = _pou!.copyWith(hasHat: !_pou!.hasHat);
+
+    switch (item.category) {
+      case ClothesCategory.hats:
+        updatedPou = alreadyEquipped
+            ? _pou!.copyWith(clearHat: true)
+            : _pou!.copyWith(equippedHatId: item.id);
+        break;
+      case ClothesCategory.tShirts:
+        updatedPou = alreadyEquipped
+            ? _pou!.copyWith(clearTshirt: true)
+            : _pou!.copyWith(equippedTshirtId: item.id);
+        break;
+      case ClothesCategory.hoodies:
+        updatedPou = alreadyEquipped
+            ? _pou!.copyWith(clearHoodie: true)
+            : _pou!.copyWith(equippedHoodieId: item.id);
+        break;
+      case ClothesCategory.jackets:
+        updatedPou = alreadyEquipped
+            ? _pou!.copyWith(clearJacket: true)
+            : _pou!.copyWith(equippedJacketId: item.id);
+        break;
+      case ClothesCategory.pants:
+        updatedPou = alreadyEquipped
+            ? _pou!.copyWith(clearPants: true)
+            : _pou!.copyWith(equippedPantsId: item.id);
+        break;
+      case ClothesCategory.shoes:
+        updatedPou = alreadyEquipped
+            ? _pou!.copyWith(clearShoes: true)
+            : _pou!.copyWith(equippedShoesId: item.id);
+        break;
     }
 
     await savePou(updatedPou);

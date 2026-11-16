@@ -104,7 +104,7 @@ class KitchenScreen extends StatelessWidget {
                       context: context,
                       builder: (context) => FoodListWidget(
                         foodItems:
-                            inventoryController.inventory?.items ?? [],
+                        inventoryController.inventory?.consumableItems ?? [],
                       ),
                     );
                   },
@@ -116,7 +116,7 @@ class KitchenScreen extends StatelessWidget {
                 ),
 
                 center: ItemSwipeWidget(
-                  items: inventoryController.inventory?.items ?? [],
+                  items: inventoryController.inventory?.consumableItems ?? [],
                 ),
 
                 right: IconButton(
