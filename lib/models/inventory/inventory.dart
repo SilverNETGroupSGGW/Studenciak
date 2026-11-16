@@ -1,4 +1,5 @@
 import 'package:pou_student/models/inventory/inventory_item.dart';
+import 'package:pou_student/models/item/consumable_item.dart';
 import 'package:pou_student/models/all_items.dart';
 
 class Inventory {
@@ -6,6 +7,9 @@ class Inventory {
   final List<InventoryItem> items;
 
   const Inventory({this.items = const []});
+
+  List<InventoryItem> get consumableItems =>
+      items.where((invItem) => invItem.item is ConsumableItem).toList();
 
   Inventory removeItem(String itemId) {
     List<InventoryItem> updatedItems = [];

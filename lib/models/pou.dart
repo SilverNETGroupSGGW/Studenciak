@@ -30,12 +30,19 @@ class Pou {
   final String taskDescription;
 
   //Clothes
-  final bool hasHat;
-  final bool hasTshirt;
-  final bool hasHoodie;
-  final bool hasJacket;
-  final bool hasPants;
-  final bool hasShoes;
+  final String? equippedHatId;
+  final String? equippedTshirtId;
+  final String? equippedHoodieId;
+  final String? equippedJacketId;
+  final String? equippedPantsId;
+  final String? equippedShoesId;
+
+  bool get hasHat => equippedHatId != null;
+  bool get hasTshirt => equippedTshirtId != null;
+  bool get hasHoodie => equippedHoodieId != null;
+  bool get hasJacket => equippedJacketId != null;
+  bool get hasPants => equippedPantsId != null;
+  bool get hasShoes => equippedShoesId != null;
 
   Pou({
     required this.id,
@@ -66,14 +73,14 @@ class Pou {
     this.taskThresholdReached = false,
     this.taskFailed = false,
     this.taskDescription =
-        "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
+    "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
 
-    this.hasHat = false,
-    this.hasTshirt = false,
-    this.hasHoodie = false,
-    this.hasJacket = false,
-    this.hasPants = false,
-    this.hasShoes = false,
+    this.equippedHatId,
+    this.equippedTshirtId,
+    this.equippedHoodieId,
+    this.equippedJacketId,
+    this.equippedPantsId,
+    this.equippedShoesId,
   });
 
   Pou copyWith({
@@ -108,12 +115,18 @@ class Pou {
     bool clearTaskDate = false,
 
     //Clothes
-    bool? hasHat,
-    bool? hasTshirt,
-    bool? hasHoodie,
-    bool? hasJacket,
-    bool? hasPants,
-    bool? hasShoes,
+    String? equippedHatId,
+    String? equippedTshirtId,
+    String? equippedHoodieId,
+    String? equippedJacketId,
+    String? equippedPantsId,
+    String? equippedShoesId,
+    bool clearHat = false,
+    bool clearTshirt = false,
+    bool clearHoodie = false,
+    bool clearJacket = false,
+    bool clearPants = false,
+    bool clearShoes = false,
   }) {
     return Pou(
       id: id ?? this.id,
@@ -145,12 +158,17 @@ class Pou {
       taskFailed: taskFailed ?? this.taskFailed,
       taskDescription: taskDescription ?? this.taskDescription,
 
-      hasHat: hasHat ?? this.hasHat,
-      hasTshirt: hasTshirt ?? this.hasTshirt,
-      hasHoodie: hasHoodie ?? this.hasHoodie,
-      hasJacket: hasJacket ?? this.hasJacket,
-      hasPants: hasPants ?? this.hasPants,
-      hasShoes: hasShoes ?? this.hasShoes,
+      equippedHatId: clearHat ? null : (equippedHatId ?? this.equippedHatId),
+      equippedTshirtId:
+      clearTshirt ? null : (equippedTshirtId ?? this.equippedTshirtId),
+      equippedHoodieId:
+      clearHoodie ? null : (equippedHoodieId ?? this.equippedHoodieId),
+      equippedJacketId:
+      clearJacket ? null : (equippedJacketId ?? this.equippedJacketId),
+      equippedPantsId:
+      clearPants ? null : (equippedPantsId ?? this.equippedPantsId),
+      equippedShoesId:
+      clearShoes ? null : (equippedShoesId ?? this.equippedShoesId),
     );
   }
 }

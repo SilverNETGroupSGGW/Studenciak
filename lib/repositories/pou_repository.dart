@@ -53,8 +53,15 @@ class PouRepository {
       taskThresholdReached: (data['taskThresholdReached'] as int? ?? 0) == 1,
       taskFailed: (data['taskFailed'] as int? ?? 0) == 1,
       taskDescription:
-          data['taskDescription'] as String? ??
+      data['taskDescription'] as String? ??
           "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
+
+      equippedHatId: data['equippedHatId'] as String?,
+      equippedTshirtId: data['equippedTshirtId'] as String?,
+      equippedHoodieId: data['equippedHoodieId'] as String?,
+      equippedJacketId: data['equippedJacketId'] as String?,
+      equippedPantsId: data['equippedPantsId'] as String?,
+      equippedShoesId: data['equippedShoesId'] as String?,
     );
   }
 
@@ -87,6 +94,13 @@ class PouRepository {
       'taskThresholdReached': pou.taskThresholdReached ? 1 : 0,
       'taskFailed': pou.taskFailed ? 1 : 0,
       'taskDescription': pou.taskDescription,
+
+      'equippedHatId': pou.equippedHatId,
+      'equippedTshirtId': pou.equippedTshirtId,
+      'equippedHoodieId': pou.equippedHoodieId,
+      'equippedJacketId': pou.equippedJacketId,
+      'equippedPantsId': pou.equippedPantsId,
+      'equippedShoesId': pou.equippedShoesId,
     }, conflictAlgorithm: ConflictAlgorithm.replace);
   }
 
