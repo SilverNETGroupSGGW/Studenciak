@@ -9,7 +9,7 @@ class AppDatabase {
 
     db = await openDatabase(
       path,
-      version: 17,
+      version: 18,
 
       onCreate: (db, version) async {
         await db.execute('''
@@ -40,7 +40,13 @@ class AppDatabase {
             taskProgress INTEGER,
             taskThresholdReached INTEGER,
             taskFailed INTEGER,
-            taskDescription TEXT
+            taskDescription TEXT,
+            equippedHatId TEXT,
+            equippedTshirtId TEXT,
+            equippedHoodieId TEXT,
+            equippedJacketId TEXT,
+            equippedPantsId TEXT,
+            equippedShoesId TEXT
           )
         ''');
 
@@ -232,7 +238,7 @@ class AppDatabase {
             'PRAGMA table_info(inventory)',
           );
           final hasRoomColumn = inventoryColumns.any(
-            (column) => column['name'] == 'room',
+                (column) => column['name'] == 'room',
           );
 
           if (hasRoomColumn) {
@@ -254,6 +260,15 @@ class AppDatabase {
             await db.execute('DROP TABLE inventory');
             await db.execute('ALTER TABLE inventory_new RENAME TO inventory');
           }
+        }
+
+        if (oldVersion < 18) {
+          await db.execute('ALTER TABLE pou ADD COLUMN equippedHatId TEXT');
+          await db.execute('ALTER TABLE pou ADD COLUMN equippedTshirtId TEXT');
+          await db.execute('ALTER TABLE pou ADD COLUMN equippedHoodieId TEXT');
+          await db.execute('ALTER TABLE pou ADD COLUMN equippedJacketId TEXT');
+          await db.execute('ALTER TABLE pou ADD COLUMN equippedPantsId TEXT');
+          await db.execute('ALTER TABLE pou ADD COLUMN equippedShoesId TEXT');
         }
       },
     );
