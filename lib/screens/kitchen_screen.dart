@@ -54,7 +54,7 @@ class KitchenScreen extends StatelessWidget {
                   try {
                     await gameActions.consumeItem(consumableItem.id);
                     soundController.playEffect('eating.mp3');
-                    
+
                   } catch (error, stackTrace) {
                     debugPrint('Błąd użycia przedmiotu: $error');
                     debugPrintStack(stackTrace: stackTrace);
@@ -70,25 +70,19 @@ class KitchenScreen extends StatelessWidget {
                 },
 
                 builder: (context, candidateData, rejectedData) {
-                  if (candidateData.isNotEmpty) {
-                    return Center(
-                      child: Image.asset(
-                        'assets/images/student/bite.png',
-                        width: 200,
-                        height: 300,
+                  final isBiting = candidateData.isNotEmpty;
+                  final student = SizedBox(
+                    width: 200,
+                    height: 300,
+                    child: Stack(
+                      alignment: Alignment.center,
+                      fit: StackFit.expand,
+                      children: pouController.getStudentLayers(
+                        isBiting: isBiting,
                       ),
-                    );
-                  } else {
-                    return SizedBox(
-                      width: 200,
-                      height: 300,
-                      child: Stack(
-                        alignment: Alignment.center,
-                        fit: StackFit.expand,
-                        children: pouController.getStudentLayers(),
-                      ),
-                    );
-                  }
+                    ),
+                  );
+                  return isBiting ? Center(child: student) : student;
                 },
               ),
             ),

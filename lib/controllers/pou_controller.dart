@@ -88,7 +88,14 @@ class PouController extends ChangeNotifier {
     notifyListeners();
   }
 
-  List<Widget> getStudentLayers() {
+  List<Widget> getStudentLayers({bool isBiting = false}) {
+    if (isBiting) {
+      return [
+        Image.asset('assets/images/student/bite.png', fit: BoxFit.contain),
+        ..._getClothesLayers(isBiting: true),
+      ];
+    }
+
     if (pou == null) return [];
 
     final layers = <Widget>[
@@ -139,25 +146,7 @@ class PouController extends ChangeNotifier {
         _pou!.stress > ModelConfig.layerStressThreshold;
 
     //Clothes--------------
-    final clothesLayers = <Widget>[];
-
-    final orderedEquippedIds = [
-      _pou!.equippedShoesId,
-      _pou!.equippedPantsId,
-      _pou!.equippedTshirtId,
-      _pou!.equippedHoodieId,
-      _pou!.equippedJacketId,
-      _pou!.equippedHatId,
-    ];
-
-    for (final itemId in orderedEquippedIds) {
-      if (itemId != null) {
-        final item = itemCatalog[itemId];
-        if (item is ClothesItem) {
-          clothesLayers.add(Image.asset(item.assetPath));
-        }
-      }
-    }
+    final clothesLayers = _getClothesLayers();
 
     if (_pou!.equippedTshirtId != null) {
       final tshirt = itemCatalog[_pou!.equippedTshirtId!];
@@ -193,6 +182,34 @@ class PouController extends ChangeNotifier {
         ),
       ),
     ];
+  }
+
+  List<Widget> _getClothesLayers({bool isBiting = false}) {
+    final student = _pou;
+    if (student == null) return [];
+
+    final orderedEquippedIds = [
+      student.equippedShoesId,
+      student.equippedPantsId,
+      student.equippedTshirtId,
+      student.equippedHoodieId,
+      student.equippedJacketId,
+      student.equippedHatId,
+    ];
+
+    final clothesLayers = <Widget>[];
+    for (final itemId in orderedEquippedIds) {
+      final item = itemCatalog[itemId];
+      if (item is ClothesItem) {
+        final assetPath = isBiting
+            ? item.assetPath.replaceFirst(RegExp(r'\.png$'), '_bite.png')
+            : item.assetPath;
+        clothesLayers.add(
+          Image.asset(assetPath, fit: isBiting ? BoxFit.contain : null),
+        );
+      }
+    }
+    return clothesLayers;
   }
 
   //items equipped----------------
@@ -388,7 +405,7 @@ class PouController extends ChangeNotifier {
 
         if (!thresholdReached && newEducation >= _pou!.taskTarget1) {thresholdReached = true;}
         if (thresholdReached && newEducation < _pou!.taskTarget1) {failed = true;}
-        
+
       } else if (_pou!.taskType == 2) {
 
         if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {thresholdReached = true;}
@@ -402,7 +419,7 @@ class PouController extends ChangeNotifier {
     int newHappiness = (_pou!.happiness - (TimeDecayConfig.happinessDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxHappiness);
 
     if (newHunger < ModelConfig.starvationThreshold) {
-      
+
       double starvationSeverity = (ModelConfig.starvationThreshold - newHunger) / ModelConfig.starvationThreshold;
       int weightLoss = ((minutesElapsed * starvationSeverity) / 20).ceil();
       newWeight = (newWeight - weightLoss).clamp(30, ModelConfig.maxWeight);
@@ -446,20 +463,20 @@ class PouController extends ChangeNotifier {
   int _handleStressDecay(Pou pou, int minutesElapsed) {
 
     final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
-        final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
-        final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
+    final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
+    final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
 
-        final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
-        return isRelaxing ? 
-            (_pou!.stress - minutesElapsed ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
-            : (_pou!.stress + (minutesElapsed * stressMultiplier) ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
+    final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
+    return isRelaxing ?
+    (_pou!.stress - minutesElapsed ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
+        : (_pou!.stress + (minutesElapsed * stressMultiplier) ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
   }
 
   Future<void> receiveGameRewards(
-    int money,
-    int experience, {
-    int educationGain = 0,
-  }) async {
+      int money,
+      int experience, {
+        int educationGain = 0,
+      }) async {
     if (_pou == null) return;
 
     await applyTimeDecay();
