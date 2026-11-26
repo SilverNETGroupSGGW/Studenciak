@@ -4,10 +4,7 @@ import '../../controllers/room_controller.dart';
 class RoomSwitcher extends StatelessWidget {
   final RoomController roomController;
 
-  const RoomSwitcher({
-    super.key,
-    required this.roomController,
-  });
+  const RoomSwitcher({super.key, required this.roomController});
 
   @override
   Widget build(BuildContext context) {

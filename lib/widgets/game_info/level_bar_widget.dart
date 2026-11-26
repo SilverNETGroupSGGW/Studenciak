@@ -2,7 +2,6 @@ import 'package:flutter/material.dart';
 import '../../controllers/pou_controller.dart';
 
 class LevelBarWidget {
-
   final PouController pouController;
 
   LevelBarWidget({required this.pouController});
@@ -26,10 +25,7 @@ class LevelBarWidget {
               .toDouble();
 
     return AlertDialog(
-      title: Text(
-        'Aktualny poziom: ${pou.level}',
-        textAlign: TextAlign.center,
-      ),
+      title: Text('Aktualny poziom: ${pou.level}', textAlign: TextAlign.center),
       content: Column(
         mainAxisSize: MainAxisSize.min,
         crossAxisAlignment: CrossAxisAlignment.center,
@@ -39,7 +35,11 @@ class LevelBarWidget {
             textAlign: TextAlign.center,
           ),
           const SizedBox(height: 16),
-          LinearProgressIndicator(value: progress, minHeight: 10, color: Color.fromARGB(255, 0, 50, 40)),
+          LinearProgressIndicator(
+            value: progress,
+            minHeight: 10,
+            color: Color.fromARGB(255, 0, 50, 40),
+          ),
           const SizedBox(height: 8),
           Text(
             '${pou.experience} / ${nextLevelExperience.ceil()} XP',
@@ -49,8 +49,7 @@ class LevelBarWidget {
       ),
       actions: [
         Center(
-          child:
-          TextButton(
+          child: TextButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
@@ -62,8 +61,7 @@ class LevelBarWidget {
             ),
           ),
         ),
-      ]
+      ],
     );
   }
-
 }

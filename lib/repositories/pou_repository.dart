@@ -53,7 +53,7 @@ class PouRepository {
       taskThresholdReached: (data['taskThresholdReached'] as int? ?? 0) == 1,
       taskFailed: (data['taskFailed'] as int? ?? 0) == 1,
       taskDescription:
-      data['taskDescription'] as String? ??
+          data['taskDescription'] as String? ??
           "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
 
       equippedHatId: data['equippedHatId'] as String?,

@@ -48,9 +48,7 @@ class AppShell extends StatelessWidget {
           children: [
             UpperBar(pouController: pouController),
 
-            RoomSwitcher(
-              roomController: roomController,
-            ),
+            RoomSwitcher(roomController: roomController),
 
             Expanded(
               child: GestureDetector(
@@ -58,7 +56,7 @@ class AppShell extends StatelessWidget {
                 onHorizontalDragEnd: (details) async {
                   final velocity = details.primaryVelocity ?? 0;
                   if (velocity == 0) return;
-                  
+
                   await pouController.switchSleepState(false);
 
                   if (velocity > 0) {
@@ -109,8 +107,9 @@ class AppShell extends StatelessWidget {
 
       case RoomType.gierki:
         return GameScreen(
-          pouController: pouController, 
-          achievementController: achievementController);
+          pouController: pouController,
+          achievementController: achievementController,
+        );
 
       case RoomType.uczelnia:
         return UniScreen(

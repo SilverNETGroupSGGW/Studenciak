@@ -10,10 +10,7 @@ class GameActions {
 
   bool _isConsuming = false;
 
-  GameActions({
-    required this.pouController,
-    required this.inventoryController,
-  });
+  GameActions({required this.pouController, required this.inventoryController});
 
   Future<bool> consumeItem(String itemId) async {
     if (_isConsuming) return false;
@@ -30,7 +27,7 @@ class GameActions {
       if (inventory == null) return false;
 
       final hasItem = inventory.items.any(
-            (entry) => entry.item.id == itemId && entry.quantity > 0,
+        (entry) => entry.item.id == itemId && entry.quantity > 0,
       );
 
       if (!hasItem) return false;

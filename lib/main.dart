@@ -35,10 +35,7 @@ Future<void> main() async {
     repository: achievementRepository,
   );
 
-  final pouController = PouController(
-    pouRepository,
-    achievementController,
-  );
+  final pouController = PouController(pouRepository, achievementController);
 
   final roomController = RoomController();
 

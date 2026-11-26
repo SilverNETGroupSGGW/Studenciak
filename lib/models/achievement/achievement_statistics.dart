@@ -1,5 +1,4 @@
 class AchievementStatistics {
-
   // lifestyle
   final int consumedPIWO;
   final int showersTaken;

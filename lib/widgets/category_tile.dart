@@ -4,11 +4,7 @@ import '../constants/app_dimensions.dart';
 import '../models/clothes_category_item.dart';
 
 class CategoryTile extends StatelessWidget {
-  const CategoryTile({
-    super.key,
-    required this.item,
-    required this.onTap
-  });
+  const CategoryTile({super.key, required this.item, required this.onTap});
 
   final ClothesCategoryItem item;
   final VoidCallback onTap;

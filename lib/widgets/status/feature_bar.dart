@@ -14,9 +14,8 @@ class FeatureBar extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return ListenableBuilder(
-        listenable: pouController,
-        builder: (context, child) {
-
+      listenable: pouController,
+      builder: (context, child) {
         final pou = pouController.pou;
 
         if (pou == null) {

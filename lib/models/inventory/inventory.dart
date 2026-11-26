@@ -3,7 +3,6 @@ import 'package:pou_student/models/item/consumable_item.dart';
 import 'package:pou_student/models/all_items.dart';
 
 class Inventory {
-
   final List<InventoryItem> items;
 
   const Inventory({this.items = const []});

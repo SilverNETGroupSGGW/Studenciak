@@ -30,7 +30,7 @@ class ShopCategoryDialog extends StatelessWidget {
     if (inv == null) return false;
 
     return inv.items.any(
-          (invItem) => invItem.item.id == itemId && invItem.quantity > 0,
+      (invItem) => invItem.item.id == itemId && invItem.quantity > 0,
     );
   }
 
@@ -51,10 +51,7 @@ class ShopCategoryDialog extends StatelessWidget {
         title: Text(
           'Czy chcesz kupić ${item.label} za ${item.price} monet?',
           textAlign: TextAlign.center,
-          style: const TextStyle(
-            fontSize: 18,
-            fontWeight: FontWeight.w500,
-          ),
+          style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
         ),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
@@ -67,18 +64,18 @@ class ShopCategoryDialog extends StatelessWidget {
             onPressed: !canBuy
                 ? null
                 : () async {
-              final success = await shopController.buyItem(item);
-              if (!dialogContext.mounted) return;
-              Navigator.of(dialogContext).pop();
+                    final success = await shopController.buyItem(item);
+                    if (!dialogContext.mounted) return;
+                    Navigator.of(dialogContext).pop();
 
-              if (!success && context.mounted) {
-                ScaffoldMessenger.of(context).showSnackBar(
-                  const SnackBar(
-                    content: Text('Nie udało się kupić przedmiotu.'),
-                  ),
-                );
-              }
-            },
+                    if (!success && context.mounted) {
+                      ScaffoldMessenger.of(context).showSnackBar(
+                        const SnackBar(
+                          content: Text('Nie udało się kupić przedmiotu.'),
+                        ),
+                      );
+                    }
+                  },
             child: const Text('Tak'),
           ),
         ],
@@ -93,7 +90,7 @@ class ShopCategoryDialog extends StatelessWidget {
       child: Container(
         width: AppDimensions.dialogWidth,
         height:
-        MediaQuery.sizeOf(context).height *
+            MediaQuery.sizeOf(context).height *
             AppDimensions.dialogHeightFactor,
         padding: const EdgeInsets.all(24),
         child: ListenableBuilder(
@@ -117,32 +114,32 @@ class ShopCategoryDialog extends StatelessWidget {
                 Expanded(
                   child: items.isEmpty
                       ? const Center(
-                    child: Text(
-                      'Wszystko z tej kategorii zostało kupione!',
-                    ),
-                  )
+                          child: Text(
+                            'Wszystko z tej kategorii zostało kupione!',
+                          ),
+                        )
                       : GridView.builder(
-                    itemCount: items.length,
-                    gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: AppDimensions.nColumns,
-                      crossAxisSpacing: AppDimensions.columnsSpacing,
-                      mainAxisSpacing: AppDimensions.lineSpacing,
-                      childAspectRatio: AppDimensions.shape,
-                    ),
-                    itemBuilder: (context, index) {
-                      final item = items[index];
-                      final isLevelLocked =
-                          item.requiredLevel > playerLevel;
+                          itemCount: items.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: AppDimensions.nColumns,
+                                crossAxisSpacing: AppDimensions.columnsSpacing,
+                                mainAxisSpacing: AppDimensions.lineSpacing,
+                                childAspectRatio: AppDimensions.shape,
+                              ),
+                          itemBuilder: (context, index) {
+                            final item = items[index];
+                            final isLevelLocked =
+                                item.requiredLevel > playerLevel;
 
-                      return ClothesSlot(
-                        item: item,
-                        onTap: () =>
-                            showPurchaseConfirmation(context, item),
-                        isLocked: isLevelLocked,
-                      );
-                    },
-                  ),
+                            return ClothesSlot(
+                              item: item,
+                              onTap: () =>
+                                  showPurchaseConfirmation(context, item),
+                              isLocked: isLevelLocked,
+                            );
+                          },
+                        ),
                 ),
                 const SizedBox(height: 16),
                 FilledButton.tonal(

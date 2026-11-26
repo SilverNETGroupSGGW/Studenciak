@@ -37,10 +37,7 @@ const List<ClothesItem> clothesItems = [
   ),
 ];
 
-final List<GameItem> allItems = [
-  ...foodItems,
-  ...clothesItems,
-];
+final List<GameItem> allItems = [...foodItems, ...clothesItems];
 
 final Map<String, GameItem> itemCatalog = {
   for (final item in allItems) item.id: item,

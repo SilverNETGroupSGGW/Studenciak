@@ -12,7 +12,8 @@ class PoolMinigame extends StatefulWidget {
   State<PoolMinigame> createState() => _PoolMinigameState();
 }
 
-class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderStateMixin {
+class _PoolMinigameState extends State<PoolMinigame>
+    with SingleTickerProviderStateMixin {
   late Ticker _ticker;
   bool _isPlaying = false;
   bool _isGameOver = false;
@@ -89,7 +90,10 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
       final updatedPou = pou.copyWith(
         weight: (pou.weight - _weightLost).clamp(30, ModelConfig.maxWeight),
         energy: (pou.energy - energyConsumed).clamp(0, ModelConfig.maxEnergy),
-        happiness: (pou.happiness + happinessGained).clamp(0, ModelConfig.maxHappiness),
+        happiness: (pou.happiness + happinessGained).clamp(
+          0,
+          ModelConfig.maxHappiness,
+        ),
       );
       await widget.pouController.savePou(updatedPou);
     }
@@ -159,7 +163,8 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
     final studentCenterX = _playerX + _playerSize / 2;
     final studentCenterY = _playerY + _playerSize / 2;
 
-    bool isUnderneathHorizontally = (tapX > studentCenterX - 100) && (tapX < studentCenterX + 100);
+    bool isUnderneathHorizontally =
+        (tapX > studentCenterX - 100) && (tapX < studentCenterX + 100);
     bool isBelow = tapY > studentCenterY;
 
     if (isBelow && isUnderneathHorizontally) {
@@ -221,7 +226,11 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                     top: 20,
                     right: 20,
                     child: IconButton(
-                      icon: const Icon(Icons.close, color: Colors.white, size: 32),
+                      icon: const Icon(
+                        Icons.close,
+                        color: Colors.white,
+                        size: 32,
+                      ),
                       onPressed: () => Navigator.pop(context),
                     ),
                   ),
@@ -252,7 +261,8 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                         ),
                         child: Builder(
                           builder: (context) {
-                            bool noEnergy = (widget.pouController.pou?.energy ?? 0) <= 0;
+                            bool noEnergy =
+                                (widget.pouController.pou?.energy ?? 0) <= 0;
 
                             if (noEnergy) {
                               return Column(
@@ -280,7 +290,9 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                               mainAxisSize: MainAxisSize.min,
                               children: [
                                 Text(
-                                  _isGameOver ? _gameOverReason : 'Trening na basenie',
+                                  _isGameOver
+                                      ? _gameOverReason
+                                      : 'Trening na basenie',
                                   textAlign: TextAlign.center,
                                   style: const TextStyle(
                                     color: Colors.white,
@@ -294,7 +306,10 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                                   const Text(
                                     'Zasady:\nKlikaj bezpośrednio pod studentem, aby odbijać go do góry. Nie pozwól mu utonąć',
                                     textAlign: TextAlign.center,
-                                    style: TextStyle(color: Colors.white70, fontSize: 16),
+                                    style: TextStyle(
+                                      color: Colors.white70,
+                                      fontSize: 16,
+                                    ),
                                   ),
 
                                 if (_isGameOver)
@@ -312,7 +327,10 @@ class _PoolMinigameState extends State<PoolMinigame> with SingleTickerProviderSt
                                 ElevatedButton(
                                   onPressed: _startGame,
                                   style: ElevatedButton.styleFrom(
-                                    padding: const EdgeInsets.symmetric(horizontal: 40, vertical: 12),
+                                    padding: const EdgeInsets.symmetric(
+                                      horizontal: 40,
+                                      vertical: 12,
+                                    ),
                                   ),
                                   child: Text(
                                     _isGameOver ? 'Zagraj ponownie' : 'Start',

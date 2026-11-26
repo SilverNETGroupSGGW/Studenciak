@@ -41,7 +41,7 @@ class ClothesCategoryDialog extends StatelessWidget {
       child: Container(
         width: AppDimensions.dialogWidth,
         height:
-        MediaQuery.sizeOf(context).height *
+            MediaQuery.sizeOf(context).height *
             AppDimensions.dialogHeightFactor,
         padding: const EdgeInsets.all(24),
         child: ListenableBuilder(
@@ -59,60 +59,60 @@ class ClothesCategoryDialog extends StatelessWidget {
                 const SizedBox(height: 24),
                 Expanded(
                   child: items.isEmpty
-                      ? const Center(
-                    child: Text('Brak ubrań w tej kategorii.'),
-                  )
+                      ? const Center(child: Text('Brak ubrań w tej kategorii.'))
                       : GridView.builder(
-                    itemCount: items.length,
-                    gridDelegate:
-                    const SliverGridDelegateWithFixedCrossAxisCount(
-                      crossAxisCount: AppDimensions.nColumns,
-                      crossAxisSpacing: AppDimensions.columnsSpacing,
-                      mainAxisSpacing: AppDimensions.lineSpacing,
-                      childAspectRatio: AppDimensions.shape,
-                    ),
-                    itemBuilder: (context, index) {
-                      final item = items[index];
-                      final isEquipped =
-                      pouController.isItemEquipped(item);
-
-                      return Stack(
-                        fit: StackFit.expand,
-                        children: [
-                          Container(
-                            decoration: BoxDecoration(
-                              borderRadius: BorderRadius.circular(16),
-                              border: isEquipped
-                                  ? Border.all(
-                                color: Colors.green,
-                                width: 3,
-                              )
-                                  : null,
-                            ),
-                            child: ClothesSlot(
-                              item: item,
-                              isLocked: false,
-                              showShopInfo: false,
-                              onTap: () async {
-                                await pouController
-                                    .toggleClothingItem(item);
-                              },
-                            ),
-                          ),
-                          if (isEquipped)
-                            const Positioned(
-                              top: 6,
-                              right: 6,
-                              child: Icon(
-                                Icons.check_circle,
-                                color: Colors.green,
-                                size: 24,
+                          itemCount: items.length,
+                          gridDelegate:
+                              const SliverGridDelegateWithFixedCrossAxisCount(
+                                crossAxisCount: AppDimensions.nColumns,
+                                crossAxisSpacing: AppDimensions.columnsSpacing,
+                                mainAxisSpacing: AppDimensions.lineSpacing,
+                                childAspectRatio: AppDimensions.shape,
                               ),
-                            ),
-                        ],
-                      );
-                    },
-                  ),
+                          itemBuilder: (context, index) {
+                            final item = items[index];
+                            final isEquipped = pouController.isItemEquipped(
+                              item,
+                            );
+
+                            return Stack(
+                              fit: StackFit.expand,
+                              children: [
+                                Container(
+                                  decoration: BoxDecoration(
+                                    borderRadius: BorderRadius.circular(16),
+                                    border: isEquipped
+                                        ? Border.all(
+                                            color: Colors.green,
+                                            width: 3,
+                                          )
+                                        : null,
+                                  ),
+                                  child: ClothesSlot(
+                                    item: item,
+                                    isLocked: false,
+                                    showShopInfo: false,
+                                    onTap: () async {
+                                      await pouController.toggleClothingItem(
+                                        item,
+                                      );
+                                    },
+                                  ),
+                                ),
+                                if (isEquipped)
+                                  const Positioned(
+                                    top: 6,
+                                    right: 6,
+                                    child: Icon(
+                                      Icons.check_circle,
+                                      color: Colors.green,
+                                      size: 24,
+                                    ),
+                                  ),
+                              ],
+                            );
+                          },
+                        ),
                 ),
                 const SizedBox(height: 16),
                 FilledButton.tonal(

@@ -1,4 +1,3 @@
-
 import 'package:flutter/material.dart';
 import '../models/clothes_item.dart';
 
@@ -29,26 +28,14 @@ class ClothesSlot extends StatelessWidget {
         child: Column(
           mainAxisAlignment: MainAxisAlignment.center,
           children: [
-            Expanded(
-              child: Image.asset(
-                item.assetPath,
-                fit: BoxFit.contain,
-              ),
-            ),
-            Text(
-              item.label,
-              maxLines: 1,
-              overflow: TextOverflow.ellipsis,
-            ),
+            Expanded(child: Image.asset(item.assetPath, fit: BoxFit.contain)),
+            Text(item.label, maxLines: 1, overflow: TextOverflow.ellipsis),
             if (showShopInfo) ...[
               Text('Cena: ${item.price}'),
               Text('Poziom: ${item.requiredLevel}'),
             ],
             if (isLocked)
-              const Text(
-                'Zablokowane',
-                style: TextStyle(color: Colors.red),
-              ),
+              const Text('Zablokowane', style: TextStyle(color: Colors.red)),
           ],
         ),
       ),

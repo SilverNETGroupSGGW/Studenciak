@@ -73,7 +73,7 @@ class Pou {
     this.taskThresholdReached = false,
     this.taskFailed = false,
     this.taskDescription =
-    "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
+        "Kliknij w kalendarz, aby wylosować zadanie na dziś.",
 
     this.equippedHatId,
     this.equippedTshirtId,
@@ -159,16 +159,21 @@ class Pou {
       taskDescription: taskDescription ?? this.taskDescription,
 
       equippedHatId: clearHat ? null : (equippedHatId ?? this.equippedHatId),
-      equippedTshirtId:
-      clearTshirt ? null : (equippedTshirtId ?? this.equippedTshirtId),
-      equippedHoodieId:
-      clearHoodie ? null : (equippedHoodieId ?? this.equippedHoodieId),
-      equippedJacketId:
-      clearJacket ? null : (equippedJacketId ?? this.equippedJacketId),
-      equippedPantsId:
-      clearPants ? null : (equippedPantsId ?? this.equippedPantsId),
-      equippedShoesId:
-      clearShoes ? null : (equippedShoesId ?? this.equippedShoesId),
+      equippedTshirtId: clearTshirt
+          ? null
+          : (equippedTshirtId ?? this.equippedTshirtId),
+      equippedHoodieId: clearHoodie
+          ? null
+          : (equippedHoodieId ?? this.equippedHoodieId),
+      equippedJacketId: clearJacket
+          ? null
+          : (equippedJacketId ?? this.equippedJacketId),
+      equippedPantsId: clearPants
+          ? null
+          : (equippedPantsId ?? this.equippedPantsId),
+      equippedShoesId: clearShoes
+          ? null
+          : (equippedShoesId ?? this.equippedShoesId),
     );
   }
 }

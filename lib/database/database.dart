@@ -238,7 +238,7 @@ class AppDatabase {
             'PRAGMA table_info(inventory)',
           );
           final hasRoomColumn = inventoryColumns.any(
-                (column) => column['name'] == 'room',
+            (column) => column['name'] == 'room',
           );
 
           if (hasRoomColumn) {

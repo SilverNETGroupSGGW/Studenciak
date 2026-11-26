@@ -13,10 +13,10 @@ class ClothesItem extends GameItem {
     required super.price,
     required int requiredLevel,
   }) : super(
-      name: label,
-      imagePath: assetPath,
-      levelRequirement: requiredLevel,
-    );
+         name: label,
+         imagePath: assetPath,
+         levelRequirement: requiredLevel,
+       );
 
   String get label => name;
   String get assetPath => imagePath;
