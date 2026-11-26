@@ -5,7 +5,7 @@ plugins {
 }
 
 android {
-    namespace = "com.example.pou_student"
+    namespace = "com.silver.studentou"
     compileSdk = 37
     ndkVersion = flutter.ndkVersion
 
@@ -16,8 +16,7 @@ android {
     }
 
     defaultConfig {
-        // TODO: Specify your own unique Application ID (https://developer.android.com/studio/build/application-id.html).
-        applicationId = "com.example.pou_student"
+        applicationId = "com.silver.studentou"
         // You can update the following values to match your application needs.
         // For more information, see: https://flutter.dev/to/review-gradle-config.
         minSdk = flutter.minSdkVersion
@@ -26,11 +25,27 @@ android {
         versionName = flutter.versionName
     }
 
+    val keystoreFile = file("key.jks")
+    val hasUploadKey = keystoreFile.exists() && System.getenv("KEY_ALIAS") != null
+
+    signingConfigs {
+        if (hasUploadKey) {
+            create("release") {
+                storeFile = keystoreFile
+                storePassword = System.getenv("STORE_PASSWORD")
+                keyAlias = System.getenv("KEY_ALIAS")
+                keyPassword = System.getenv("KEY_PASSWORD")
+            }
+        }
+    }
+
     buildTypes {
         release {
-            // TODO: Add your own signing config for the release build.
-            // Signing with the debug keys for now, so `flutter run --release` works.
-            signingConfig = signingConfigs.getByName("debug")
+            signingConfig = if (hasUploadKey) {
+                signingConfigs.getByName("release")
+            } else {
+                signingConfigs.getByName("debug")
+            }
         }
     }
 }

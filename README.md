@@ -105,6 +105,7 @@ pou_student/
 ├── ios/            # iOS-specific project files
 ├── lib/            # Main Flutter/Dart application
 ├── test/           # Tests
+├── web/            # Web build (required by the release workflow; the app does not run in a browser)
 ├── assets/         # Application assets
 ├── pubspec.yaml    # Flutter dependencies and project configuration
 └── README.md
@@ -121,11 +122,23 @@ The `android/` and `ios/` directories contain platform-specific configuration ge
 Run:
 
 ```bash
-flutter analyze
-flutter test
+mise run check
 ```
 
-Make sure both commands complete successfully.
+It gets the packages, checks formatting, analyzes the code and runs the tests. `mise install` sets up Flutter 3.47.5 and Java 17. If the format check fails, run `flutter pub get` and then `dart format .` (or run `mise run check` once first), so the formatter uses the project's Dart version.
+
+Make sure the command completes successfully.
+
+---
+
+## Releases
+
+* Publishing a GitHub release whose tag is the version (`1.2.0`, or `1.2.0-beta.1` with "Set as a pre-release" ticked) builds signed Android builds and attaches them to the release.
+* Each release also gets a `pou_student-<tag>-web.zip`, because the release workflow always builds web. The app does not run in a browser, so the zip can be ignored.
+* A pre-release goes to Google Play open testing and a release goes to production. Unticking "pre-release" promotes the tested build.
+* The release notes go to Google Play as the Polish (`pl-PL`) "What's new" text.
+* The `version:` in `pubspec.yaml` is only used for local builds.
+* See the [release docs in Infra](https://github.com/SilverNETGroupSGGW/Infra/blob/main/docs/releases.md) for details.
 
 ---
 

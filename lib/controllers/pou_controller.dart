@@ -127,9 +127,7 @@ class PouController extends ChangeNotifier {
 
     if (_pou!.caffeine > ModelConfig.stressHighCaffeineThreshold) {
       // TODO: Dodać grafikę nakofeinowanego studenta
-      layers.add(
-        Image.asset('assets/images/student/student_caffeinated.png'),
-      );
+      layers.add(Image.asset('assets/images/student/student_caffeinated.png'));
     }
 
     if (_pou!.beer > ModelConfig.layerBeerDrunkThreshold) {
@@ -174,11 +172,8 @@ class PouController extends ChangeNotifier {
       ShakeWidget(
         isShaking: isHighlyStressed,
         child: Stack(
-            alignment: Alignment.center,
-            children: [
-              ...layers,
-              ...clothesLayers,
-            ]
+          alignment: Alignment.center,
+          children: [...layers, ...clothesLayers],
         ),
       ),
     ];
@@ -293,7 +288,9 @@ class PouController extends ChangeNotifier {
     await applyTimeDecay();
 
     final effect = item.effect;
-    final (finalExperience, currentLevel) = handleExperienceGain(effect.experience);
+    final (finalExperience, currentLevel) = handleExperienceGain(
+      effect.experience,
+    );
 
     int newTaskProgress = _pou!.taskProgress;
     bool newTaskFailed = _pou!.taskFailed;
@@ -307,10 +304,16 @@ class PouController extends ChangeNotifier {
       hp: (_pou!.hp + effect.hp).clamp(0, ModelConfig.maxHp),
       hunger: (_pou!.hunger + effect.hunger).clamp(0, ModelConfig.maxHunger),
       energy: (_pou!.energy + effect.energy).clamp(0, ModelConfig.maxEnergy),
-      happiness: (_pou!.happiness + effect.happiness).clamp(0, ModelConfig.maxHappiness),
+      happiness: (_pou!.happiness + effect.happiness).clamp(
+        0,
+        ModelConfig.maxHappiness,
+      ),
       weight: (_pou!.weight + effect.weight).clamp(0, ModelConfig.maxWeight),
       stress: (_pou!.stress + effect.stress).clamp(0, ModelConfig.maxStress),
-      caffeine: (_pou!.caffeine + effect.caffeine).clamp(0, ModelConfig.maxCaffeine),
+      caffeine: (_pou!.caffeine + effect.caffeine).clamp(
+        0,
+        ModelConfig.maxCaffeine,
+      ),
       beer: (_pou!.beer + effect.beer).clamp(0, ModelConfig.maxBeer),
       experience: finalExperience,
       level: currentLevel,
@@ -344,16 +347,22 @@ class PouController extends ChangeNotifier {
 
     if (minutesElapsed <= 0) return;
 
-    if (_pou!.taskDate != null &&
-        !isSameDay(_pou!.taskDate!, now)) {
-
+    if (_pou!.taskDate != null && !isSameDay(_pou!.taskDate!, now)) {
       bool passed = false;
 
       if (!_pou!.taskFailed) {
-        if (_pou!.taskType == 0 && _pou!.taskThresholdReached) {passed = true;}
-        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) {passed = true;}
-        if (_pou!.taskType == 2 && _pou!.taskThresholdReached) {passed = true;}
-        if (_pou!.taskType == 3) {passed = true;}
+        if (_pou!.taskType == 0 && _pou!.taskThresholdReached) {
+          passed = true;
+        }
+        if (_pou!.taskType == 1 && _pou!.taskProgress >= _pou!.taskTarget1) {
+          passed = true;
+        }
+        if (_pou!.taskType == 2 && _pou!.taskThresholdReached) {
+          passed = true;
+        }
+        if (_pou!.taskType == 3) {
+          passed = true;
+        }
       }
 
       int newStress = _pou!.stress;
@@ -384,7 +393,9 @@ class PouController extends ChangeNotifier {
       );
       await savePou(_pou!);
       if (passed) {
-        await achievementController?.updateStatistics(completedTasksIncrement: 1);
+        await achievementController?.updateStatistics(
+          completedTasksIncrement: 1,
+        );
       }
     }
 
@@ -392,41 +403,69 @@ class PouController extends ChangeNotifier {
 
     const int timeModerator = 6;
 
-    int newEducation = (_pou!.education - (TimeDecayConfig.educationDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEducation);
+    int newEducation =
+        (_pou!.education -
+                (TimeDecayConfig.educationDecay *
+                    minutesElapsed ~/
+                    timeModerator))
+            .clamp(0, ModelConfig.maxEducation);
     int newCleanliness = _pou!.isTakingShower
-        ? (_pou!.cleanliness + (hasBubbles ? minutesElapsed * 5 : minutesElapsed)).clamp(0, ModelConfig.maxCleanliness)
-        : (_pou!.cleanliness - TimeDecayConfig.cleanlinessDecay*minutesElapsed ~/ timeModerator).clamp(0, ModelConfig.maxCleanliness);
+        ? (_pou!.cleanliness +
+                  (hasBubbles ? minutesElapsed * 5 : minutesElapsed))
+              .clamp(0, ModelConfig.maxCleanliness)
+        : (_pou!.cleanliness -
+                  TimeDecayConfig.cleanlinessDecay *
+                      minutesElapsed ~/
+                      timeModerator)
+              .clamp(0, ModelConfig.maxCleanliness);
 
     bool thresholdReached = _pou!.taskThresholdReached;
     bool failed = _pou!.taskFailed;
 
     if (!failed) {
       if (_pou!.taskType == 0) {
-
-        if (!thresholdReached && newEducation >= _pou!.taskTarget1) {thresholdReached = true;}
-        if (thresholdReached && newEducation < _pou!.taskTarget1) {failed = true;}
-
+        if (!thresholdReached && newEducation >= _pou!.taskTarget1) {
+          thresholdReached = true;
+        }
+        if (thresholdReached && newEducation < _pou!.taskTarget1) {
+          failed = true;
+        }
       } else if (_pou!.taskType == 2) {
-
-        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {thresholdReached = true;}
-        if (thresholdReached && newCleanliness < _pou!.taskTarget1) {failed = true;}
+        if (!thresholdReached && newCleanliness >= _pou!.taskTarget1) {
+          thresholdReached = true;
+        }
+        if (thresholdReached && newCleanliness < _pou!.taskTarget1) {
+          failed = true;
+        }
       }
     }
 
-    int newHunger = (_pou!.hunger - (TimeDecayConfig.hungerDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxHunger);
+    int newHunger =
+        (_pou!.hunger -
+                (TimeDecayConfig.hungerDecay * minutesElapsed ~/ timeModerator))
+            .clamp(0, ModelConfig.maxHunger);
     int newWeight = _pou!.weight;
     int newHp = _pou!.hp;
-    int newHappiness = (_pou!.happiness - (TimeDecayConfig.happinessDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxHappiness);
+    int newHappiness =
+        (_pou!.happiness -
+                (TimeDecayConfig.happinessDecay *
+                    minutesElapsed ~/
+                    timeModerator))
+            .clamp(0, ModelConfig.maxHappiness);
 
     if (newHunger < ModelConfig.starvationThreshold) {
-
-      double starvationSeverity = (ModelConfig.starvationThreshold - newHunger) / ModelConfig.starvationThreshold;
+      double starvationSeverity =
+          (ModelConfig.starvationThreshold - newHunger) /
+          ModelConfig.starvationThreshold;
       int weightLoss = ((minutesElapsed * starvationSeverity) / 20).ceil();
       newWeight = (newWeight - weightLoss).clamp(30, ModelConfig.maxWeight);
 
       if (newHunger == 0) {
         newHp = (newHp - (minutesElapsed ~/ 20)).clamp(0, ModelConfig.maxHp);
-        newHappiness = (newHappiness - (minutesElapsed ~/ 10)).clamp(0, ModelConfig.maxHappiness);
+        newHappiness = (newHappiness - (minutesElapsed ~/ 10)).clamp(
+          0,
+          ModelConfig.maxHappiness,
+        );
       }
     }
 
@@ -441,16 +480,31 @@ class PouController extends ChangeNotifier {
       hp: newHp,
 
       energy: _pou!.isSleeping
-          ? (_pou!.energy + (TimeDecayConfig.energyDecay*minutesElapsed * 5)).clamp(0, ModelConfig.maxEnergy)
-          : (_pou!.energy - (TimeDecayConfig.energyDecay*minutesElapsed ~/ timeModerator)).clamp(0, ModelConfig.maxEnergy),
+          ? (_pou!.energy + (TimeDecayConfig.energyDecay * minutesElapsed * 5))
+                .clamp(0, ModelConfig.maxEnergy)
+          : (_pou!.energy -
+                    (TimeDecayConfig.energyDecay *
+                        minutesElapsed ~/
+                        timeModerator))
+                .clamp(0, ModelConfig.maxEnergy),
 
       cleanliness: newCleanliness,
       education: newEducation,
 
       stress: _handleStressDecay(_pou!, minutesElapsed),
-      caffeine: (_pou!.caffeine - minutesElapsed).clamp(0, ModelConfig.maxCaffeine),
-      beer: (_pou!.beer - minutesElapsed*TimeDecayConfig.beerDecayMultiplier ~/ TimeDecayConfig.beerDecayDivisor).clamp(0, ModelConfig.maxBeer),
-      isSleeping: _pou!.energy >= ModelConfig.maxEnergy ? false : _pou!.isSleeping,
+      caffeine: (_pou!.caffeine - minutesElapsed).clamp(
+        0,
+        ModelConfig.maxCaffeine,
+      ),
+      beer:
+          (_pou!.beer -
+                  minutesElapsed *
+                      TimeDecayConfig.beerDecayMultiplier ~/
+                      TimeDecayConfig.beerDecayDivisor)
+              .clamp(0, ModelConfig.maxBeer),
+      isSleeping: _pou!.energy >= ModelConfig.maxEnergy
+          ? false
+          : _pou!.isSleeping,
       lastUpdated: now,
       taskThresholdReached: thresholdReached,
       taskFailed: failed,
@@ -461,22 +515,28 @@ class PouController extends ChangeNotifier {
 
   //stress decay
   int _handleStressDecay(Pou pou, int minutesElapsed) {
-
-    final bool isRelaxing = _pou!.isSleeping || _pou!.happiness > ModelConfig.relaxHappinessThreshold;
-    final bool highCaffeine = _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
+    final bool isRelaxing =
+        _pou!.isSleeping ||
+        _pou!.happiness > ModelConfig.relaxHappinessThreshold;
+    final bool highCaffeine =
+        _pou!.caffeine > ModelConfig.stressHighCaffeineThreshold;
     final bool lowBeer = _pou!.beer < ModelConfig.stressLowBeerThreshold;
 
     final int stressMultiplier = 1 + (highCaffeine ? 2 : 0) + (lowBeer ? 1 : 0);
-    return isRelaxing ?
-    (_pou!.stress - minutesElapsed ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress)
-        : (_pou!.stress + (minutesElapsed * stressMultiplier) ~/ TimeDecayConfig.stressDecayDivisor).clamp(0, ModelConfig.maxStress);
+    return isRelaxing
+        ? (_pou!.stress - minutesElapsed ~/ TimeDecayConfig.stressDecayDivisor)
+              .clamp(0, ModelConfig.maxStress)
+        : (_pou!.stress +
+                  (minutesElapsed * stressMultiplier) ~/
+                      TimeDecayConfig.stressDecayDivisor)
+              .clamp(0, ModelConfig.maxStress);
   }
 
   Future<void> receiveGameRewards(
-      int money,
-      int experience, {
-        int educationGain = 0,
-      }) async {
+    int money,
+    int experience, {
+    int educationGain = 0,
+  }) async {
     if (_pou == null) return;
 
     await applyTimeDecay();
@@ -554,8 +614,7 @@ class PouController extends ChangeNotifier {
 
     final now = DateTime.now();
 
-    if (_pou!.taskDate != null &&
-        isSameDay(_pou!.taskDate!, now)) {
+    if (_pou!.taskDate != null && isSameDay(_pou!.taskDate!, now)) {
       return;
     }
 

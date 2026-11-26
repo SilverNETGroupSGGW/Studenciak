@@ -1,5 +1,4 @@
 class Achievement {
-
   final String id;
   final String title;
   final AchievementType type;
@@ -16,7 +15,6 @@ class Achievement {
 }
 
 class AchievementProgress {
-  
   final String achievementId;
   final int value;
   final int completedMilestones;
@@ -30,10 +28,4 @@ class AchievementProgress {
   });
 }
 
-enum AchievementType {
-    lifestyle,
-    economy,
-    progression,
-    minigames,
-    university,
-}
+enum AchievementType { lifestyle, economy, progression, minigames, university }

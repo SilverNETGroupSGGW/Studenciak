@@ -47,8 +47,7 @@ class AchievementController extends ChangeNotifier {
   }) async {
     _statistics = _statistics.copyWith(
       showersTaken: _statistics.showersTaken + (showersTakenIncrement ?? 0),
-      consumedPIWO:
-          _statistics.consumedPIWO + (consumedPIWOIncrement ?? 0),
+      consumedPIWO: _statistics.consumedPIWO + (consumedPIWOIncrement ?? 0),
       foodEaten: _statistics.foodEaten + (foodEatenIncrement ?? 0),
       itemsBought: _statistics.itemsBought + (itemsBoughtIncrement ?? 0),
       completedTasks:

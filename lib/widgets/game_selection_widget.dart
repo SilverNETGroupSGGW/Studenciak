@@ -11,10 +11,10 @@ class GameSelectionWidget extends StatelessWidget {
   final AchievementController achievementController;
 
   const GameSelectionWidget({
-    super.key, 
-    required this.pouController, 
-    required this.achievementController}
-  );
+    super.key,
+    required this.pouController,
+    required this.achievementController,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -47,10 +47,10 @@ class GameSelectionWidget extends StatelessWidget {
                       Navigator.push(
                         context,
                         MaterialPageRoute(
-                          builder: (_) =>
-                              TapGameScreen(
-                                pouController: pouController, 
-                                achievementController: achievementController),
+                          builder: (_) => TapGameScreen(
+                            pouController: pouController,
+                            achievementController: achievementController,
+                          ),
                         ),
                       );
                     },

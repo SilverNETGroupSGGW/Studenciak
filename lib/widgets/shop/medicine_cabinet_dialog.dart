@@ -15,7 +15,9 @@ class MedicineCabinetDialog extends StatelessWidget {
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
       child: Container(
         width: AppDimensions.dialogWidth,
-        height: MediaQuery.sizeOf(context).height * AppDimensions.dialogHeightFactor,
+        height:
+            MediaQuery.sizeOf(context).height *
+            AppDimensions.dialogHeightFactor,
         padding: const EdgeInsets.all(24),
         child: Column(
           children: [
@@ -61,7 +63,12 @@ class MedicineCabinetDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildPillTile(BuildContext context, pou, bool canAfford, bool isFullHp) {
+  Widget _buildPillTile(
+    BuildContext context,
+    pou,
+    bool canAfford,
+    bool isFullHp,
+  ) {
     final bool isDisabled = !canAfford || isFullHp;
 
     return InkWell(
@@ -69,63 +76,63 @@ class MedicineCabinetDialog extends StatelessWidget {
       onTap: isDisabled
           ? null
           : () async {
-          final updatedPou = pou.copyWith(
-            money: pou.money - 5,
-            hp: (pou.hp + 5).clamp(0, ModelConfig.maxHp),
-          );
+              final updatedPou = pou.copyWith(
+                money: pou.money - 5,
+                hp: (pou.hp + 5).clamp(0, ModelConfig.maxHp),
+              );
 
-          await pouController.savePou(updatedPou);
+              await pouController.savePou(updatedPou);
 
-          if (context.mounted) {
-            ScaffoldMessenger.of(context).clearSnackBars();
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text('+5 HP'),
-                duration: Duration(seconds: 1),
-              ),
-            );
-          }
-        },
-        child: Card(
-          color: isDisabled ? Colors.grey[200] : Colors.white,
-          elevation: isDisabled ? 0 : 2,
-          shape: RoundedRectangleBorder(
-            borderRadius: BorderRadius.circular(16),
-            side: BorderSide(color: Colors.grey.shade300),
-          ),
-          child: Padding(
-            padding: const EdgeInsets.all(AppDimensions.iconsPadding),
-            child: FittedBox(
-              fit: BoxFit.scaleDown,
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Icon(
-                    Icons.medical_services,
-                    size: 36,
-                    color: isDisabled ? Colors.grey : Colors.redAccent,
+              if (context.mounted) {
+                ScaffoldMessenger.of(context).clearSnackBars();
+                ScaffoldMessenger.of(context).showSnackBar(
+                  const SnackBar(
+                    content: Text('+5 HP'),
+                    duration: Duration(seconds: 1),
                   ),
-                  const SizedBox(height: 4),
-                  const Text(
-                    'Piguły na\nwszystko',
-                    textAlign: TextAlign.center,
-                    style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                );
+              }
+            },
+      child: Card(
+        color: isDisabled ? Colors.grey[200] : Colors.white,
+        elevation: isDisabled ? 0 : 2,
+        shape: RoundedRectangleBorder(
+          borderRadius: BorderRadius.circular(16),
+          side: BorderSide(color: Colors.grey.shade300),
+        ),
+        child: Padding(
+          padding: const EdgeInsets.all(AppDimensions.iconsPadding),
+          child: FittedBox(
+            fit: BoxFit.scaleDown,
+            child: Column(
+              mainAxisAlignment: MainAxisAlignment.center,
+              children: [
+                Icon(
+                  Icons.medical_services,
+                  size: 36,
+                  color: isDisabled ? Colors.grey : Colors.redAccent,
+                ),
+                const SizedBox(height: 4),
+                const Text(
+                  'Piguły na\nwszystko',
+                  textAlign: TextAlign.center,
+                  style: TextStyle(fontWeight: FontWeight.bold, fontSize: 13),
+                ),
+                const SizedBox(height: 4),
+                Text(
+                  isFullHp ? 'Zdrowy' : '5\$',
+                  style: TextStyle(
+                    color: isFullHp
+                        ? Colors.grey
+                        : (canAfford ? Colors.green : Colors.red),
+                    fontWeight: FontWeight.bold,
                   ),
-                  const SizedBox(height: 4),
-                  Text(
-                    isFullHp ? 'Zdrowy' : '5\$',
-                    style: TextStyle(
-                      color: isFullHp
-                          ? Colors.grey
-                          : (canAfford ? Colors.green : Colors.red),
-                      fontWeight: FontWeight.bold,
-                    ),
-                  ),
-                ],
-              ),
+                ),
+              ],
             ),
           ),
-        )
+        ),
+      ),
     );
   }
 }

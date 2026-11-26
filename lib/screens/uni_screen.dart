@@ -181,9 +181,8 @@ class UniScreen extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => UniversityShopDialog(
-                          pouController: pouController,
-                        ),
+                        builder: (context) =>
+                            UniversityShopDialog(pouController: pouController),
                       );
                     },
                     icon: Image.asset(

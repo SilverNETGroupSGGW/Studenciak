@@ -120,12 +120,15 @@ class _BedroomScreenState extends State<BedroomScreen> {
                                 AppDimensions.dialogHeightFactor,
                             child: ClothesListWidget(
                               onCategorySelected: (category) {
-                                final inv = widget.inventoryController.inventory;
+                                final inv =
+                                    widget.inventoryController.inventory;
                                 final ownedItems = clothesItems.where((item) {
-                                  final isOwned = inv?.items.any(
+                                  final isOwned =
+                                      inv?.items.any(
                                         (invItem) =>
-                                    invItem.item.id == item.id && invItem.quantity > 0,
-                                  ) ??
+                                            invItem.item.id == item.id &&
+                                            invItem.quantity > 0,
+                                      ) ??
                                       false;
                                   return item.category == category && isOwned;
                                 }).toList();
@@ -177,9 +180,9 @@ class _BedroomScreenState extends State<BedroomScreen> {
                       showDialog(
                         context: context,
                         builder: (context) => ShopWindowDialog(
-                            playerLevel: widget.pouController.pou!.level,
-                            shopController: widget.shopController,
-                            inventoryController: widget.inventoryController,
+                          playerLevel: widget.pouController.pou!.level,
+                          shopController: widget.shopController,
+                          inventoryController: widget.inventoryController,
                         ),
                       );
                     },

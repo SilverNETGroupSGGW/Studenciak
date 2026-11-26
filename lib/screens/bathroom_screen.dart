@@ -90,7 +90,7 @@ class _BathroomScreenState extends State<BathroomScreen> {
         setState(() {
           _bubbles.removeWhere((b) => b.id == newBubble.id);
           if (_bubbles.isEmpty) {
-            if (widget.pouController.pou?.isTakingShower != true){
+            if (widget.pouController.pou?.isTakingShower != true) {
               widget.pouController.setBubblesState(false);
             }
           }
@@ -201,7 +201,9 @@ class _BathroomScreenState extends State<BathroomScreen> {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) => MedicineCabinetDialog(pouController: widget.pouController), // (lub z context.read jeśli używasz providera)
+                        builder: (context) => MedicineCabinetDialog(
+                          pouController: widget.pouController,
+                        ), // (lub z context.read jeśli używasz providera)
                       );
                     },
                     icon: Image.asset(

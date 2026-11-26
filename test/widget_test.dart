@@ -53,13 +53,17 @@ void main() {
       () => itemRepository.getInventory(),
     ).thenAnswer((_) async => Inventory(items: []));
 
-    final achievementController = AchievementController(repository: achievementRepository);
+    final achievementController = AchievementController(
+      repository: achievementRepository,
+    );
     final pouController = PouController(pouRepository, achievementController);
     final inventoryController = InventoryController(itemRepository);
     final shopController = ShopController(
       pouController: pouController,
       inventoryController: inventoryController,
-      achievementController: AchievementController(repository: achievementRepository),
+      achievementController: AchievementController(
+        repository: achievementRepository,
+      ),
     );
     final roomController = RoomController();
     final soundController = SoundController();
@@ -115,7 +119,9 @@ void main() {
       ),
     );
 
-    final achievementController = AchievementController(repository: achievement);
+    final achievementController = AchievementController(
+      repository: achievement,
+    );
     final pouController = PouController(pouRepository, achievementController);
     await pouController.loadPou();
 
@@ -182,9 +188,11 @@ void main() {
 
     when(
       () => itemRepository.getInventory(),
-    ).thenAnswer((_) async =>  Inventory(items: []));
+    ).thenAnswer((_) async => Inventory(items: []));
 
-    final achievementController = AchievementController(repository: achievementRepository);
+    final achievementController = AchievementController(
+      repository: achievementRepository,
+    );
     final pouController = PouController(pouRepository, achievementController);
     final inventoryController = InventoryController(itemRepository);
     final soundController = SoundController();

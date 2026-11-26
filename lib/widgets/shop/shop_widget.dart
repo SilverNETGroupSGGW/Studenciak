@@ -43,7 +43,6 @@ class ShopWidget extends StatelessWidget {
                 }
 
                 if (!context.mounted) return;
-
               },
               playerLevel: shopController.pouController.pou?.level ?? 1,
             );

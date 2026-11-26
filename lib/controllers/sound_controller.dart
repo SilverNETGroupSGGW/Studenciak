@@ -16,7 +16,7 @@ class SoundController {
 
   Future<void> initialize() async {
     _effectPlayer.setVolume(1);
-    _effectPlayer.setPlaybackRate(1); 
+    _effectPlayer.setPlaybackRate(1);
     await _sleepPlayer.setReleaseMode(ReleaseMode.loop);
     await _sleepPlayer.setVolume(0.5);
     await _showerPlayer.setReleaseMode(ReleaseMode.loop);
@@ -82,5 +82,4 @@ class SoundController {
     await _sleepPlayer.dispose();
     await _showerPlayer.dispose();
   }
-
 }

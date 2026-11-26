@@ -1,0 +1,32 @@
+[tools]
+# Same Flutter as the old ci.yml; pubspec.lock is resolved with it. Bundles the Dart SDK.
+flutter = "3.47.5"
+java = "temurin-17"
+
+[tasks.check]
+description = "Check formatting, analyze the code and run the tests"
+run = [
+  # dart format takes the language version from .dart_tool/package_config.json;
+  # without it, it formats in the SDK's newer style (fresh CI checkouts have none)
+  "flutter pub get",
+  "dart format --output=none --set-exit-if-changed .",
+  "flutter analyze",
+  "flutter test",
+]
+
+[tasks."build:apk"]
+description = "Build the release APKs, one per ABI"
+run = "flutter build apk --release --split-per-abi --android-project-arg=force-version-code-ignoring-abi=true"
+
+[tasks."build:appbundle"]
+description = "Build the release App Bundle"
+run = "flutter build appbundle --release"
+
+[tasks."build:web"]
+description = "Build the web app"
+usage = 'flag "--channel <channel>" default="prod"' # no BETA badge in this app
+run = "flutter build web --release"
+
+[tasks."build:ios"]
+description = "Build the iOS app without code signing"
+run = "flutter build ios --release --no-codesign"

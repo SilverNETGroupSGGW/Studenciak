@@ -11,7 +11,11 @@ class GameScreen extends StatelessWidget {
   final PouController pouController;
   final AchievementController achievementController;
 
-  const GameScreen({super.key, required this.pouController, required this.achievementController});
+  const GameScreen({
+    super.key,
+    required this.pouController,
+    required this.achievementController,
+  });
 
   @override
   Widget build(BuildContext context) {
@@ -45,18 +49,23 @@ class GameScreen extends StatelessWidget {
                 ),
 
                 RoomBottomBar(
-                  left:  IconButton(
+                  left: IconButton(
                     onPressed: () {
-
-                      if ( pouController.pou?.energy == 0 ) {
+                      if (pouController.pou?.energy == 0) {
                         showDialog(
                           context: context,
                           builder: (context) => AlertDialog(
-                            title: const Text('Brak energii!', textAlign: TextAlign.center),
-                            content: const Text('Student nie ma energii, aby zagrać w grę (zdarzenie niemal niemożliwe w prawdziwym życiu).', textAlign: TextAlign.center),
+                            title: const Text(
+                              'Brak energii!',
+                              textAlign: TextAlign.center,
+                            ),
+                            content: const Text(
+                              'Student nie ma energii, aby zagrać w grę (zdarzenie niemal niemożliwe w prawdziwym życiu).',
+                              textAlign: TextAlign.center,
+                            ),
                             actions: [
                               Center(
-                                child: ElevatedButton(   
+                                child: ElevatedButton(
                                   onPressed: () => Navigator.of(context).pop(),
                                   child: const Text('OK'),
                                 ),
@@ -64,26 +73,23 @@ class GameScreen extends StatelessWidget {
                             ],
                           ),
                         );
-                      }
-                      else { 
+                      } else {
                         showDialog(
-                        context: context,
-                        builder: (context) =>
-                            GameSelectionWidget(
-                              pouController: pouController,
-                              achievementController: achievementController,
-                            ),
+                          context: context,
+                          builder: (context) => GameSelectionWidget(
+                            pouController: pouController,
+                            achievementController: achievementController,
+                          ),
                         );
                       }
                     },
                     icon: Image.asset(
-                        'assets/icons/room/joystick.png',
-                        width: 50,
-                        height: 50,
-                      ),
+                      'assets/icons/room/joystick.png',
+                      width: 50,
+                      height: 50,
+                    ),
                   ),
-                  center: SizedBox(
-                  ),
+                  center: SizedBox(),
                   right: IconButton(
                     onPressed: () {
                       showDialog(
@@ -100,17 +106,16 @@ class GameScreen extends StatelessWidget {
                       );
                     },
                     icon: Image.asset(
-                        'assets/icons/room/trophy.png',
-                        width: 50,
-                        height: 50,
-                      ),
+                      'assets/icons/room/trophy.png',
+                      width: 50,
+                      height: 50,
+                    ),
                   ),
-                    
-                  ),
+                ),
               ],
             ),
           ],
-      );
+        );
       },
     );
   }

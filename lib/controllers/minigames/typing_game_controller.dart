@@ -80,10 +80,7 @@ class TypingGameController extends ChangeNotifier {
   void _calculateErrors() {
     errors = 0;
 
-    final length = min(
-      typedText.length,
-      phrase.length,
-    );
+    final length = min(typedText.length, phrase.length);
 
     for (int i = 0; i < length; i++) {
       if (typedText[i] != phrase[i]) {
@@ -98,8 +95,7 @@ class TypingGameController extends ChangeNotifier {
       final errorFactor = max(0, (_maxErrors - errors) / _maxErrors);
 
       moneyReward += (_baseCoins * timeFactor * errorFactor).round();
-      experienceReward +=
-          (_baseExperience * timeFactor * errorFactor).round();
+      experienceReward += (_baseExperience * timeFactor * errorFactor).round();
     }
   }
 

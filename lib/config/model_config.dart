@@ -59,7 +59,7 @@ class TimeDecayConfig {
   static const int hungerDecay = 1;
   static const int happinessDecay = 1;
   static const int energyDecay = 1;
-  
+
   static const int stressDecayDivisor = 4;
   static const int beerDecayMultiplier = 2;
   static const int beerDecayDivisor = 3;
