@@ -1,35 +1,20 @@
 name: CI
 
 on:
+  pull_request:
   push:
     branches: [main]
-  pull_request:
+  workflow_dispatch:
+
+permissions: {}
 
 concurrency:
-  group: ci-${{ github.ref }}
+  group: ${{ github.workflow }}-${{ github.event.pull_request.number || github.ref }}
   cancel-in-progress: true
 
 jobs:
-  flutter:
-    runs-on: ubuntu-latest
-
-    steps:
-      - uses: actions/checkout@v4
-
-      - uses: subosito/flutter-action@v2
-        with:
-          flutter-version: "3.47.5"
-          channel: stable
-          cache: true
-
-      - name: Install dependencies
-        run: flutter pub get
-
-      - name: Check formatting
-        run: dart format .
-
-      - name: Analyze
-        run: flutter analyze
-
-      - name: Test
-        run: flutter test
+  ci:
+    permissions:
+      contents: read # clone the repository
+    # Format, analyze and test run in `mise run check` (mise.toml)
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-ci.yml@3b35a9015317b135fca144bf4f5432f9b0cb960d # v2.0.0
