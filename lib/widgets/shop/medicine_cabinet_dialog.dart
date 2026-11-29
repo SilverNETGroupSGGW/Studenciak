@@ -87,6 +87,7 @@ class MedicineCabinetDialog extends StatelessWidget {
                 ScaffoldMessenger.of(context).clearSnackBars();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
+                    hitTestBehavior: HitTestBehavior.deferToChild,
                     content: Text('+5 HP'),
                     duration: Duration(seconds: 1),
                   ),
@@ -120,7 +121,7 @@ class MedicineCabinetDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  isFullHp ? 'Zdrowy' : '5\$',
+                  isFullHp ? 'Zdrowy' : '\$5',
                   style: TextStyle(
                     color: isFullHp
                         ? Colors.grey
