@@ -49,16 +49,11 @@ class LevelBarWidget {
       ),
       actions: [
         Center(
-          child: TextButton(
+          child: ElevatedButton(
             onPressed: () {
               Navigator.of(context).pop();
             },
-            child: ElevatedButton(
-              onPressed: () {
-                Navigator.of(context).pop();
-              },
-              child: const Text('Zamknij'),
-            ),
+            child: const Text('Zamknij'),
           ),
         ),
       ],

@@ -16,37 +16,37 @@ class StatusScreen extends StatelessWidget {
           color: Colors.white,
           borderRadius: BorderRadius.circular(20),
         ),
-        child: Column(
-          mainAxisSize: MainAxisSize.min,
-          children: [
-            const Text(
-              'Status studenta',
-              style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
-            ),
+        child: SingleChildScrollView(
+          child: Column(
+            mainAxisSize: MainAxisSize.min,
+            children: [
+              const Text(
+                'Status studenta',
+                textAlign: TextAlign.center,
+                style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
+              ),
 
-            const SizedBox(height: 20),
+              const SizedBox(height: 20),
 
-            Text('Zdrowie: ${pou.hp}'),
-            Text('Energia: ${pou.energy}'),
-            Text('Sytość: ${pou.hunger}'),
-            Text('Szczęście: ${pou.happiness}'),
-            Text('Waga: ${pou.weight}'),
-            Text('Czystość: ${pou.cleanliness}'),
-            Text('Edukacja: ${pou.education}'),
-            Text('Doświadczenie: ${pou.experience}'),
+              Text('Zdrowie: ${pou.hp}'),
+              Text('Energia: ${pou.energy}'),
+              Text('Sytość: ${pou.hunger}'),
+              Text('Szczęście: ${pou.happiness}'),
+              Text('Waga: ${pou.weight}'),
+              Text('Czystość: ${pou.cleanliness}'),
+              Text('Edukacja: ${pou.education}'),
+              Text('Doświadczenie: ${pou.experience}'),
 
-            Text('Śpi: ${pou.isSleeping ? "Tak" : "Nie"}'),
-            Text('Bierze prysznic: ${pou.isTakingShower ? "Tak" : "Nie"}'),
+              const SizedBox(height: 20),
 
-            const SizedBox(height: 20),
-
-            ElevatedButton(
-              onPressed: () {
-                Navigator.pop(context);
-              },
-              child: const Text('Zamknij'),
-            ),
-          ],
+              ElevatedButton(
+                onPressed: () {
+                  Navigator.pop(context);
+                },
+                child: const Text('Zamknij'),
+              ),
+            ],
+          ),
         ),
       ),
     );
