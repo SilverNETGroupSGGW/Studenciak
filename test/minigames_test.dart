@@ -5,9 +5,12 @@ import 'package:pou_student/controllers/minigames/learning_controller.dart';
 import 'package:pou_student/controllers/minigames/pool_minigame.dart';
 import 'package:pou_student/controllers/minigames/tap_game_controller.dart';
 import 'package:pou_student/controllers/minigames/typing_game_controller.dart';
+import 'package:pou_student/controllers/sound_controller.dart';
 import 'package:pou_student/models/pou.dart';
 
 import 'helpers/test_helpers.dart';
+
+class MockSoundController extends Mock implements SoundController {}
 
 /// Taps every tile that differs from the top-left one; only the last tap
 /// completes the grid.
@@ -221,10 +224,13 @@ void main() {
 
   group('pool and learning minigames (widgets)', () {
     late ControllerHarness h;
+    late MockSoundController sounds;
 
     setUp(() {
       setUpFakeNotifications();
       h = ControllerHarness();
+      sounds = MockSoundController();
+      when(() => sounds.playEffect(any())).thenAnswer((_) async {});
     });
     tearDown(() {
       h.controller.dispose();
@@ -238,15 +244,17 @@ void main() {
       expect(finder, findsOneWidget);
     }
 
+    Widget poolApp() => MaterialApp(
+      home: PoolMinigame(pouController: h.controller, soundController: sounds),
+    );
+
     Future<Pou> lastSaved() async =>
         verify(() => h.pouRepository.savePou(captureAny())).captured.last
             as Pou;
 
     testWidgets('pool: an exhausted student cannot swim', (tester) async {
       await h.seed(makePou(energy: 0));
-      await tester.pumpWidget(
-        MaterialApp(home: PoolMinigame(pouController: h.controller)),
-      );
+      await tester.pumpWidget(poolApp());
 
       expect(
         find.text('Student nie ma siły pływać. Musi odpocząć'),
@@ -258,9 +266,7 @@ void main() {
     testWidgets('pool: without taps the student drowns and the result is '
         'saved', (tester) async {
       await h.seed(makePou(energy: 50, weight: 80, happiness: 50));
-      await tester.pumpWidget(
-        MaterialApp(home: PoolMinigame(pouController: h.controller)),
-      );
+      await tester.pumpWidget(poolApp());
 
       await tester.tap(find.text('Start'));
       await pumpUntilFound(tester, find.text('Utonąłeś'));
@@ -270,6 +276,27 @@ void main() {
       expect(saved.weight, 80);
       expect(saved.energy, 50);
       expect(find.text('Zagraj ponownie'), findsOneWidget);
+    });
+
+    testWidgets('pool: every tap during the game plays the swim sound', (
+      tester,
+    ) async {
+      await h.seed(makePou(energy: 50));
+      await tester.pumpWidget(poolApp());
+
+      await tester.tapAt(const Offset(400, 550));
+      await tester.tap(find.text('Start'));
+      await tester.pump();
+      verifyNever(() => sounds.playEffect(any()));
+
+      // Next to the student, then below them.
+      await tester.tapAt(const Offset(100, 500));
+      await tester.tapAt(const Offset(400, 500));
+      verify(() => sounds.playEffect('swim.mp3')).called(2);
+
+      await pumpUntilFound(tester, find.text('Utonąłeś'));
+      await tester.tapAt(const Offset(100, 550));
+      verifyNever(() => sounds.playEffect(any()));
     });
 
     testWidgets('learning: an exhausted student cannot study', (tester) async {
