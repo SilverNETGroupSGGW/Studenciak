@@ -24,6 +24,7 @@ class TypingGameScreen extends StatefulWidget {
 class _TypingGameScreenState extends State<TypingGameScreen> {
   late final TypingGameController gameController;
   late final TextEditingController textController;
+  final FocusNode textFocusNode = FocusNode();
   bool hasRecordedWin = false;
 
   @override
@@ -39,33 +40,37 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
   @override
   void dispose() {
     textController.dispose();
+    textFocusNode.dispose();
     gameController.dispose();
 
     super.dispose();
   }
 
   Widget _buildPhrase() {
-    return Wrap(
-      alignment: WrapAlignment.center,
-      children: List.generate(gameController.phrase.length, (index) {
-        Color color = Colors.black;
+    return Text.rich(
+      TextSpan(
+        children: List.generate(gameController.phrase.length, (index) {
+          final isTyped = index < gameController.typedText.length;
+          final isCorrect =
+              isTyped &&
+              gameController.typedText[index] == gameController.phrase[index];
 
-        if (index < gameController.typedText.length) {
-          color =
-              gameController.typedText[index] == gameController.phrase[index]
-              ? Colors.green
-              : Colors.red;
-        }
-
-        return Text(
-          gameController.phrase[index],
-          style: TextStyle(
-            fontSize: 28,
-            fontWeight: FontWeight.bold,
-            color: color,
-          ),
-        );
-      }),
+          return TextSpan(
+            text: gameController.phrase[index],
+            style: TextStyle(
+              color: !isTyped
+                  ? Colors.black
+                  : (isCorrect ? Colors.green : Colors.red),
+              // Makes a mistyped space visible.
+              backgroundColor: isTyped && !isCorrect
+                  ? Colors.red.withValues(alpha: 0.2)
+                  : null,
+            ),
+          );
+        }),
+      ),
+      textAlign: TextAlign.center,
+      style: const TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
     );
   }
 
@@ -129,6 +134,10 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                       constraints: const BoxConstraints(maxWidth: 300),
                       child: TextField(
                         controller: textController,
+                        focusNode: textFocusNode,
+                        autofocus: true,
+                        autocorrect: false,
+                        enableSuggestions: false,
                         onChanged: gameController.updateText,
                         enabled: gameController.isRunning,
                         decoration: const InputDecoration(
@@ -147,6 +156,10 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                             textController.clear();
                             hasRecordedWin = false;
                             gameController.startGame();
+                            // The field is disabled until the next frame.
+                            WidgetsBinding.instance.addPostFrameCallback((_) {
+                              if (mounted) textFocusNode.requestFocus();
+                            });
                           },
                           child: const Text('Restart'),
                         ),
