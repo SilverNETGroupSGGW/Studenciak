@@ -53,8 +53,13 @@ class _TapGameScreenState extends State<TapGameScreen> {
         random.nextInt(256),
         random.nextInt(256),
       );
-    } while (newColor == excludeColor);
+    } while (excludeColor != null && !_areDistinct(newColor, excludeColor));
     return newColor;
+  }
+
+  /// Random colors can look alike; a brightness gap keeps tiles readable.
+  bool _areDistinct(Color first, Color second) {
+    return (first.computeLuminance() - second.computeLuminance()).abs() >= 0.25;
   }
 
   void _randomizeColors() {
@@ -126,66 +131,70 @@ class _TapGameScreenState extends State<TapGameScreen> {
             fit: StackFit.expand,
             children: [
               SafeArea(
-                child: Column(
-                  mainAxisAlignment: MainAxisAlignment.center,
-                  children: [
-                    if (!gameController.isRunning) ...[
-                      const Text(
-                        'Koniec czasu!',
-                        style: TextStyle(
-                          fontSize: 30,
-                          fontWeight: FontWeight.bold,
-                        ),
-                      ),
-                      const SizedBox(height: 16),
-                    ],
-
-                    Row(
+                child: Center(
+                  child: SingleChildScrollView(
+                    child: Column(
                       mainAxisAlignment: MainAxisAlignment.center,
                       children: [
-                        MoneyWidget(money: gameController.moneyReward),
-                        const SizedBox(width: 16),
-                        ExperienceWidget(
-                          experience: gameController.experienceReward,
+                        if (!gameController.isRunning) ...[
+                          const Text(
+                            'Koniec czasu!',
+                            style: TextStyle(
+                              fontSize: 30,
+                              fontWeight: FontWeight.bold,
+                            ),
+                          ),
+                          const SizedBox(height: 16),
+                        ],
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            MoneyWidget(money: gameController.moneyReward),
+                            const SizedBox(width: 16),
+                            ExperienceWidget(
+                              experience: gameController.experienceReward,
+                            ),
+                          ],
+                        ),
+
+                        const SizedBox(height: 32),
+
+                        Text(
+                          '${gameController.timeLeft}s',
+                          style: const TextStyle(fontSize: 30),
+                        ),
+
+                        const SizedBox(height: 32),
+                        _buildGrid(firstColor, secondColor),
+                        const SizedBox(height: 32),
+
+                        Row(
+                          mainAxisAlignment: MainAxisAlignment.center,
+                          children: [
+                            ElevatedButton(
+                              onPressed: () {
+                                gameController.startGame();
+                              },
+                              child: const Text('Restart'),
+                            ),
+                            const SizedBox(width: 16),
+                            ElevatedButton(
+                              onPressed: () {
+                                gameController.stopGame();
+                                widget.pouController.receiveGameRewards(
+                                  gameController.moneyReward,
+                                  gameController.experienceReward,
+                                );
+                                Navigator.pop(context);
+                              },
+                              child: const Text('Zamknij'),
+                            ),
+                          ],
                         ),
                       ],
                     ),
-
-                    const SizedBox(height: 32),
-
-                    Text(
-                      '${gameController.timeLeft}',
-                      style: const TextStyle(fontSize: 30),
-                    ),
-
-                    const SizedBox(height: 32),
-                    _buildGrid(firstColor, secondColor),
-                    const SizedBox(height: 32),
-
-                    Row(
-                      mainAxisAlignment: MainAxisAlignment.center,
-                      children: [
-                        ElevatedButton(
-                          onPressed: () {
-                            gameController.startGame();
-                          },
-                          child: const Text('Restart'),
-                        ),
-                        const SizedBox(width: 16),
-                        ElevatedButton(
-                          onPressed: () {
-                            gameController.stopGame();
-                            widget.pouController.receiveGameRewards(
-                              gameController.moneyReward,
-                              gameController.experienceReward,
-                            );
-                            Navigator.pop(context);
-                          },
-                          child: const Text('Zamknij'),
-                        ),
-                      ],
-                    ),
-                  ],
+                  ),
                 ),
               ),
             ],

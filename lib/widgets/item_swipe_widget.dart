@@ -93,6 +93,7 @@ class _ItemSwipeWidgetState extends State<ItemSwipeWidget> {
                 height: 50,
               ),
             ),
+            const SizedBox(width: 4),
             Text(
               "x${inventoryItem.quantity}",
               style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold),

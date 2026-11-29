@@ -25,6 +25,21 @@ class ModelConfig {
   static const int starvationThreshold = 30;
 }
 
+class ActivityConfig {
+  static const int tutoringPrice = 50;
+  static const int tutoringEducationGain = 30;
+
+  static const int pillPrice = 5;
+  static const int pillHpGain = 5;
+
+  static const int poolPrice = 8;
+  static const int poolSecondsPerKg = 15;
+  static const int poolSecondsPerHappiness = 10;
+  static const int poolMaxWeightLoss = 20;
+  static const int poolEnergyPerKg = 5;
+  static const int poolMinWeight = 30;
+}
+
 class DefaultModelConfig {
   static const int money = 100;
   static const int hp = 100;

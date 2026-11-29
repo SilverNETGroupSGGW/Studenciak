@@ -13,7 +13,11 @@ class RoomSwitcher extends StatelessWidget {
       builder: (context, _) {
         return Text(
           roomController.currentRoom.name.toUpperCase(),
-          style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
+          style: const TextStyle(
+            fontSize: 24,
+            fontWeight: FontWeight.bold,
+            color: Colors.white,
+          ),
         );
       },
     );

@@ -62,6 +62,7 @@ class KitchenScreen extends StatelessWidget {
 
                     ScaffoldMessenger.of(context).showSnackBar(
                       const SnackBar(
+                        hitTestBehavior: HitTestBehavior.deferToChild,
                         content: Text('Nie udało się użyć przedmiotu.'),
                       ),
                     );
@@ -73,11 +74,14 @@ class KitchenScreen extends StatelessWidget {
                   final student = SizedBox(
                     width: 200,
                     height: 300,
-                    child: Stack(
-                      alignment: Alignment.center,
-                      fit: StackFit.expand,
-                      children: pouController.getStudentLayers(
-                        isBiting: isBiting,
+                    child: ListenableBuilder(
+                      listenable: pouController,
+                      builder: (context, _) => Stack(
+                        alignment: Alignment.center,
+                        fit: StackFit.expand,
+                        children: pouController.getStudentLayers(
+                          isBiting: isBiting,
+                        ),
                       ),
                     ),
                   );

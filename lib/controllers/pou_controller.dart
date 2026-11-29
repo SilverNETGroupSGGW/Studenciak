@@ -27,6 +27,7 @@ class PouController extends ChangeNotifier {
 
   bool hasBubbles = false;
   Timer? _gameTickTimer;
+  bool _isPurchasing = false;
 
   PouController(this.repository, this.achievementController);
 
@@ -145,27 +146,6 @@ class PouController extends ChangeNotifier {
 
     //Clothes--------------
     final clothesLayers = _getClothesLayers();
-
-    if (_pou!.equippedTshirtId != null) {
-      final tshirt = itemCatalog[_pou!.equippedTshirtId!];
-      if (tshirt != null) {
-        clothesLayers.add(Image.asset(tshirt.imagePath));
-      }
-    }
-
-    if (_pou!.equippedHoodieId != null) {
-      final hoodie = itemCatalog[_pou!.equippedHoodieId!];
-      if (hoodie != null) {
-        clothesLayers.add(Image.asset(hoodie.imagePath));
-      }
-    }
-
-    if (_pou!.equippedHatId != null) {
-      final hat = itemCatalog[_pou!.equippedHatId!];
-      if (hat != null) {
-        clothesLayers.add(Image.asset(hat.imagePath));
-      }
-    }
     //---------------------
 
     return [
@@ -567,6 +547,102 @@ class PouController extends ChangeNotifier {
 
     await savePou(updatedPou);
   }
+
+  //paid activities----------------
+  bool canAfford(int price) => (_pou?.money ?? 0) >= price;
+
+  bool get isDrunk => (_pou?.beer ?? 0) > ModelConfig.layerBeerDrunkThreshold;
+
+  bool get isFullHp => (_pou?.hp ?? 0) >= ModelConfig.maxHp;
+
+  /// Takes [price] and saves the student changed by [applyEffect]. Returns
+  /// false when the student cannot afford it or another purchase is still
+  /// being saved, so a double tap does not charge twice.
+  Future<bool> _purchase(
+    int price, [
+    Pou Function(Pou pou)? applyEffect,
+  ]) async {
+    final pou = _pou;
+    if (pou == null || _isPurchasing || !canAfford(price)) return false;
+
+    _isPurchasing = true;
+    try {
+      final paidPou = pou.copyWith(money: pou.money - price);
+      await savePou(applyEffect?.call(paidPou) ?? paidPou);
+      return true;
+    } finally {
+      _isPurchasing = false;
+    }
+  }
+
+  Future<bool> buyTutoring() {
+    return _purchase(
+      ActivityConfig.tutoringPrice,
+      (pou) => pou.copyWith(
+        stress: 0,
+        education: (pou.education + ActivityConfig.tutoringEducationGain).clamp(
+          0,
+          ModelConfig.maxEducation,
+        ),
+      ),
+    );
+  }
+
+  Future<bool> buyPill() async {
+    if (isFullHp) return false;
+
+    return _purchase(
+      ActivityConfig.pillPrice,
+      (pou) => pou.copyWith(
+        hp: (pou.hp + ActivityConfig.pillHpGain).clamp(0, ModelConfig.maxHp),
+      ),
+    );
+  }
+
+  Future<bool> enterPool() async {
+    if (isDrunk) return false;
+
+    return _purchase(ActivityConfig.poolPrice);
+  }
+  //-----------------------------
+
+  //pool training----------------
+  int poolWeightLoss(int secondsSurvived) {
+    return min(
+      secondsSurvived ~/ ActivityConfig.poolSecondsPerKg,
+      ActivityConfig.poolMaxWeightLoss,
+    );
+  }
+
+  int poolEnergyCost(int secondsSurvived) {
+    return poolWeightLoss(secondsSurvived) * ActivityConfig.poolEnergyPerKg;
+  }
+
+  Future<void> finishPoolTraining(int secondsSurvived) async {
+    final pou = _pou;
+    if (pou == null) return;
+
+    final happinessGain =
+        secondsSurvived ~/ ActivityConfig.poolSecondsPerHappiness;
+
+    await savePou(
+      pou.copyWith(
+        weight: (pou.weight - poolWeightLoss(secondsSurvived)).clamp(
+          ActivityConfig.poolMinWeight,
+          ModelConfig.maxWeight,
+        ),
+        energy: (pou.energy - poolEnergyCost(secondsSurvived)).clamp(
+          0,
+          ModelConfig.maxEnergy,
+        ),
+        happiness: (pou.happiness + happinessGain).clamp(
+          0,
+          ModelConfig.maxHappiness,
+        ),
+      ),
+    );
+  }
+  //-----------------------------
 
   Future<void> switchSleepState(bool? sleeps) async {
     if (_pou == null) return;

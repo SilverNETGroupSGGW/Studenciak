@@ -38,12 +38,21 @@ class ShopCategoryDialog extends StatelessWidget {
       .where((item) => item.category == category && !_isOwned(item.id))
       .toList();
 
+  bool get _categoryHasItems =>
+      clothesItems.any((item) => item.category == category);
+
   //--------------------------------------------
 
   void showPurchaseConfirmation(BuildContext context, ClothesItem item) {
     final currentMoney = shopController.pouController.pou?.money ?? 0;
-    final canBuy =
-        item.requiredLevel <= playerLevel && currentMoney >= item.price;
+    final String? blockedReason;
+    if (item.requiredLevel > playerLevel) {
+      blockedReason = 'Wymagany poziom: ${item.requiredLevel}';
+    } else if (currentMoney < item.price) {
+      blockedReason = 'Brak środków';
+    } else {
+      blockedReason = null;
+    }
 
     showDialog(
       context: context,
@@ -53,6 +62,13 @@ class ShopCategoryDialog extends StatelessWidget {
           textAlign: TextAlign.center,
           style: const TextStyle(fontSize: 18, fontWeight: FontWeight.w500),
         ),
+        content: blockedReason == null
+            ? null
+            : Text(
+                blockedReason,
+                textAlign: TextAlign.center,
+                style: const TextStyle(color: Colors.red),
+              ),
         actionsAlignment: MainAxisAlignment.center,
         actions: [
           TextButton(
@@ -61,7 +77,7 @@ class ShopCategoryDialog extends StatelessWidget {
           ),
           const SizedBox(width: 8),
           FilledButton(
-            onPressed: !canBuy
+            onPressed: blockedReason != null
                 ? null
                 : () async {
                     final success = await shopController.buyItem(item);
@@ -71,6 +87,7 @@ class ShopCategoryDialog extends StatelessWidget {
                     if (!success && context.mounted) {
                       ScaffoldMessenger.of(context).showSnackBar(
                         const SnackBar(
+                          hitTestBehavior: HitTestBehavior.deferToChild,
                           content: Text('Nie udało się kupić przedmiotu.'),
                         ),
                       );
@@ -113,19 +130,25 @@ class ShopCategoryDialog extends StatelessWidget {
                 const SizedBox(height: 24),
                 Expanded(
                   child: items.isEmpty
-                      ? const Center(
+                      ? Center(
                           child: Text(
-                            'Wszystko z tej kategorii zostało kupione!',
+                            _categoryHasItems
+                                ? 'Wszystko z tej kategorii zostało kupione!'
+                                : 'Brak ubrań w tej kategorii.',
+                            textAlign: TextAlign.center,
                           ),
                         )
                       : GridView.builder(
                           itemCount: items.length,
                           gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
+                              SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: AppDimensions.nColumns,
                                 crossAxisSpacing: AppDimensions.columnsSpacing,
                                 mainAxisSpacing: AppDimensions.lineSpacing,
-                                childAspectRatio: AppDimensions.shape,
+                                mainAxisExtent: ClothesSlot.heightFor(
+                                  context,
+                                  showShopInfo: true,
+                                ),
                               ),
                           itemBuilder: (context, index) {
                             final item = items[index];

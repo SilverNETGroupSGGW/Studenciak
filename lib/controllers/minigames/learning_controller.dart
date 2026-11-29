@@ -48,6 +48,7 @@ class _LearningState extends State<Learning>
     _rockX = _screenWidth / 2;
     _rockY = 100.0;
     _playerX = _screenWidth / 2;
+    _playerY = _screenHeight * 0.85;
     _rockVelocityX = 0;
     _rockVelocityY = 0;
     _score = 0;
@@ -250,6 +251,7 @@ class _LearningState extends State<Learning>
                   if (!_isPlaying)
                     Center(
                       child: Container(
+                        margin: const EdgeInsets.symmetric(horizontal: 20),
                         padding: const EdgeInsets.all(20),
                         decoration: BoxDecoration(
                           color: Colors.black87,

@@ -32,37 +32,42 @@ class UpperBar extends StatelessWidget {
 
         return Container(
           color: Colors.white.withValues(alpha: 0.4),
-          padding: const EdgeInsets.all(16),
+          padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 16),
           child: SizedBox(
             height: 60,
-            child: Stack(
-              alignment: Alignment.center,
+            child: Row(
+              spacing: 8,
               children: [
-                // Money - maksymalnie z lewej
-                Align(
-                  alignment: Alignment.centerLeft,
-                  child: MoneyWidget(money: pou.money),
-                ),
-
-                // Staty
-                Align(
-                  alignment: Alignment.center,
-                  child: GestureDetector(
-                    onTap: () {
-                      showDialog(
-                        context: context,
-                        builder: (context) => StatusScreen(pou: pou),
-                      );
-                    },
-                    child: FeatureBar(pouController: pouController),
+                ConstrainedBox(
+                  constraints: const BoxConstraints(maxWidth: 90),
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: MoneyWidget(money: pou.money),
                   ),
                 ),
 
-                // Level - maksymalnie z prawej
-                Align(
-                  alignment: Alignment.centerRight,
-                  child: LevelWidget(pouController: pouController),
+                Expanded(
+                  child: FittedBox(
+                    fit: BoxFit.scaleDown,
+                    child: GestureDetector(
+                      // Also react to taps in the gaps between the boxes.
+                      behavior: HitTestBehavior.opaque,
+                      onTap: () {
+                        showDialog(
+                          context: context,
+                          builder: (context) => ListenableBuilder(
+                            listenable: pouController,
+                            builder: (context, _) =>
+                                StatusScreen(pou: pouController.pou!),
+                          ),
+                        );
+                      },
+                      child: FeatureBar(pouController: pouController),
+                    ),
+                  ),
                 ),
+
+                LevelWidget(pouController: pouController),
               ],
             ),
           ),

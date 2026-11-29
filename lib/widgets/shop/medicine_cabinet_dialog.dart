@@ -34,20 +34,21 @@ class MedicineCabinetDialog extends StatelessWidget {
               child: ListenableBuilder(
                 listenable: pouController,
                 builder: (context, child) {
-                  final pou = pouController.pou;
-                  if (pou == null) return const SizedBox.shrink();
+                  if (pouController.pou == null) {
+                    return const SizedBox.shrink();
+                  }
 
-                  final bool canAfford = pou.money >= 5;
-                  final bool isFullHp = pou.hp >= ModelConfig.maxHp;
+                  final bool canAfford = pouController.canAfford(
+                    ActivityConfig.pillPrice,
+                  );
+                  final bool isFullHp = pouController.isFullHp;
 
                   return GridView.count(
                     crossAxisCount: AppDimensions.nColumns,
                     crossAxisSpacing: AppDimensions.columnsSpacing,
                     mainAxisSpacing: AppDimensions.lineSpacing,
                     childAspectRatio: AppDimensions.shape,
-                    children: [
-                      _buildPillTile(context, pou, canAfford, isFullHp),
-                    ],
+                    children: [_buildPillTile(context, canAfford, isFullHp)],
                   );
                 },
               ),
@@ -63,12 +64,7 @@ class MedicineCabinetDialog extends StatelessWidget {
     );
   }
 
-  Widget _buildPillTile(
-    BuildContext context,
-    pou,
-    bool canAfford,
-    bool isFullHp,
-  ) {
+  Widget _buildPillTile(BuildContext context, bool canAfford, bool isFullHp) {
     final bool isDisabled = !canAfford || isFullHp;
 
     return InkWell(
@@ -76,18 +72,14 @@ class MedicineCabinetDialog extends StatelessWidget {
       onTap: isDisabled
           ? null
           : () async {
-              final updatedPou = pou.copyWith(
-                money: pou.money - 5,
-                hp: (pou.hp + 5).clamp(0, ModelConfig.maxHp),
-              );
+              final success = await pouController.buyPill();
 
-              await pouController.savePou(updatedPou);
-
-              if (context.mounted) {
+              if (success && context.mounted) {
                 ScaffoldMessenger.of(context).clearSnackBars();
                 ScaffoldMessenger.of(context).showSnackBar(
                   const SnackBar(
-                    content: Text('+5 HP'),
+                    hitTestBehavior: HitTestBehavior.deferToChild,
+                    content: Text('+${ActivityConfig.pillHpGain} HP'),
                     duration: Duration(seconds: 1),
                   ),
                 );
@@ -120,7 +112,7 @@ class MedicineCabinetDialog extends StatelessWidget {
                 ),
                 const SizedBox(height: 4),
                 Text(
-                  isFullHp ? 'Zdrowy' : '5\$',
+                  isFullHp ? 'Zdrowy' : '\$${ActivityConfig.pillPrice}',
                   style: TextStyle(
                     color: isFullHp
                         ? Colors.grey

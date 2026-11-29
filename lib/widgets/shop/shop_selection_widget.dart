@@ -23,36 +23,61 @@ class ShopSelectionWidget extends StatelessWidget {
       child: SizedBox(
         width: 350,
         height: 500,
-        child: GridView.builder(
-          padding: const EdgeInsets.all(16),
-          itemCount: shops.length,
-          gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
-            crossAxisCount: 2,
-          ),
-          itemBuilder: (context, index) {
-            final shop = shops[index];
-
-            return InkWell(
-              onTap: () {
-                showDialog(
-                  context: context,
-                  builder: (_) => ShopWidget(
-                    items: shop.items,
-                    shopController: shopController,
-                    soundController: soundController,
-                  ),
-                );
-              },
-              child: Column(
-                mainAxisAlignment: MainAxisAlignment.center,
-                children: [
-                  Image.asset(shop.iconPath, width: 80, height: 80),
-                  const SizedBox(height: 8),
-                  Text(shop.name),
-                ],
+        child: Column(
+          children: [
+            const Padding(
+              padding: EdgeInsets.only(top: 24),
+              child: Text(
+                'Sklepy',
+                style: TextStyle(fontSize: 22, fontWeight: FontWeight.bold),
               ),
-            );
-          },
+            ),
+            Expanded(
+              child: GridView.builder(
+                padding: const EdgeInsets.all(16),
+                itemCount: shops.length,
+                gridDelegate: const SliverGridDelegateWithFixedCrossAxisCount(
+                  crossAxisCount: 2,
+                ),
+                itemBuilder: (context, index) {
+                  final shop = shops[index];
+
+                  return InkWell(
+                    onTap: () {
+                      showDialog(
+                        context: context,
+                        builder: (_) => ShopWidget(
+                          title: shop.name,
+                          items: shop.items,
+                          shopController: shopController,
+                          soundController: soundController,
+                        ),
+                      );
+                    },
+                    child: Column(
+                      mainAxisAlignment: MainAxisAlignment.center,
+                      children: [
+                        Flexible(
+                          child: Image.asset(
+                            shop.iconPath,
+                            width: 80,
+                            height: 80,
+                          ),
+                        ),
+                        const SizedBox(height: 8),
+                        Text(shop.name),
+                      ],
+                    ),
+                  );
+                },
+              ),
+            ),
+            FilledButton.tonal(
+              onPressed: () => Navigator.of(context).pop(),
+              child: const Text('Zamknij'),
+            ),
+            const SizedBox(height: 16),
+          ],
         ),
       ),
     );

@@ -23,6 +23,7 @@ class LevelWidget extends StatelessWidget {
           alignment: Alignment.center,
           children: [
             IconButton(
+              padding: EdgeInsets.zero,
               onPressed: () {
                 showDialog(
                   context: context,
