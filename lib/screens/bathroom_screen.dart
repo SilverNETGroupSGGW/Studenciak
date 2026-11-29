@@ -66,15 +66,20 @@ class _BathroomScreenState extends State<BathroomScreen> {
   }
 
   void _addBubble(Offset globalPosition) {
+    // Bubbles are positioned inside this screen, below the upper bar.
+    final renderBox = context.findRenderObject() as RenderBox;
+    final localPosition = renderBox.globalToLocal(globalPosition);
+    final bubblePosition = localPosition + const Offset(15, 15);
+
     if (_bubbles.isNotEmpty) {
       final lastBubblePos = _bubbles.last.position;
-      final distance = (lastBubblePos - globalPosition).distance;
+      final distance = (lastBubblePos - bubblePosition).distance;
       if (distance < 25) return;
     }
 
     final newBubble = BubbleData(
       id: DateTime.now().microsecondsSinceEpoch.toString(),
-      position: Offset(globalPosition.dx + 15, globalPosition.dy + 15),
+      position: bubblePosition,
     );
 
     setState(() {
