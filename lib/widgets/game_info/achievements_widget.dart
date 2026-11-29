@@ -57,7 +57,7 @@ class _AchievementsWidgetState extends State<AchievementsWidget> {
               return ListTile(
                 leading: Icon(_iconFor(type)),
                 title: Text(_labelFor(type)),
-                subtitle: Text('${achievements.length} osiągnięć'),
+                subtitle: Text(_countLabel(achievements.length)),
                 trailing: const Icon(Icons.chevron_right),
                 onTap: achievements.isEmpty
                     ? null
@@ -66,12 +66,7 @@ class _AchievementsWidgetState extends State<AchievementsWidget> {
             },
           ),
         ),
-        ElevatedButton(
-          onPressed: () {
-            Navigator.pop(context);
-          },
-          child: const Text('Zamknij'),
-        ),
+        _buildCloseButton(),
       ],
     );
   }
@@ -103,8 +98,34 @@ class _AchievementsWidgetState extends State<AchievementsWidget> {
             type: type,
           ),
         ),
+        _buildCloseButton(),
       ],
     );
+  }
+
+  Widget _buildCloseButton() {
+    return Padding(
+      padding: const EdgeInsets.symmetric(vertical: 16),
+      child: ElevatedButton(
+        onPressed: () {
+          Navigator.pop(context);
+        },
+        child: const Text('Zamknij'),
+      ),
+    );
+  }
+
+  String _countLabel(int count) {
+    final lastDigit = count % 10;
+    final lastTwoDigits = count % 100;
+
+    if (count == 1) return '1 osiągnięcie';
+    if (lastDigit >= 2 &&
+        lastDigit <= 4 &&
+        (lastTwoDigits < 12 || lastTwoDigits > 14)) {
+      return '$count osiągnięcia';
+    }
+    return '$count osiągnięć';
   }
 
   String _labelFor(AchievementType type) {
