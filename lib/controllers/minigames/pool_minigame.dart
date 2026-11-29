@@ -77,26 +77,8 @@ class _PoolMinigameState extends State<PoolMinigame>
   Future<void> _gameOver({String reason = 'Utonąłeś'}) async {
     _ticker.stop();
 
-    _weightLost = _secondsSurvived ~/ 15;
-
-    //<20kg
-    if (_weightLost > 20) _weightLost = 20;
-
-    int energyConsumed = _weightLost * 5;
-    int happinessGained = _secondsSurvived ~/ 10;
-
-    if (widget.pouController.pou != null) {
-      final pou = widget.pouController.pou!;
-      final updatedPou = pou.copyWith(
-        weight: (pou.weight - _weightLost).clamp(30, ModelConfig.maxWeight),
-        energy: (pou.energy - energyConsumed).clamp(0, ModelConfig.maxEnergy),
-        happiness: (pou.happiness + happinessGained).clamp(
-          0,
-          ModelConfig.maxHappiness,
-        ),
-      );
-      await widget.pouController.savePou(updatedPou);
-    }
+    _weightLost = widget.pouController.poolWeightLoss(_secondsSurvived);
+    await widget.pouController.finishPoolTraining(_secondsSurvived);
 
     if (mounted) {
       setState(() {
@@ -129,10 +111,12 @@ class _PoolMinigameState extends State<PoolMinigame>
         _secondsSurvived = DateTime.now().difference(_gameStartTime!).inSeconds;
       }
 
-      int currentWeightLost = _secondsSurvived ~/ 15;
-      int energyConsumed = currentWeightLost * 5;
+      final weightLost = widget.pouController.poolWeightLoss(_secondsSurvived);
+      final energyConsumed = widget.pouController.poolEnergyCost(
+        _secondsSurvived,
+      );
 
-      if (currentWeightLost >= 20) {
+      if (weightLost >= ActivityConfig.poolMaxWeightLoss) {
         _gameOver(reason: 'Trening zakończony, wystarczająco się namachałeś');
         return;
       } else if (_initialEnergy - energyConsumed <= 0) {
@@ -240,7 +224,7 @@ class _PoolMinigameState extends State<PoolMinigame>
                       top: 20,
                       left: 20,
                       child: Text(
-                        'Czas: ${_secondsSurvived}s\nSpalasz: ${_secondsSurvived ~/ 15}kg',
+                        'Czas: ${_secondsSurvived}s\nSpalasz: ${widget.pouController.poolWeightLoss(_secondsSurvived)}kg',
                         style: const TextStyle(
                           color: Colors.white,
                           fontSize: 20,

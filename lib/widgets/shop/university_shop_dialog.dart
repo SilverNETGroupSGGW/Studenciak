@@ -9,10 +9,80 @@ class UniversityShopDialog extends StatelessWidget {
 
   const UniversityShopDialog({super.key, required this.pouController});
 
+  Future<void> _buyTutoring(BuildContext context) async {
+    final navigator = Navigator.of(context);
+    final messenger = ScaffoldMessenger.of(context);
+
+    final success = await pouController.buyTutoring();
+    if (!success || !context.mounted) return;
+
+    navigator.pop();
+    messenger.showSnackBar(
+      const SnackBar(
+        hitTestBehavior: HitTestBehavior.deferToChild,
+        content: Text(
+          'Stres: 0, Edukacja +${ActivityConfig.tutoringEducationGain}',
+        ),
+        backgroundColor: Colors.green,
+      ),
+    );
+  }
+
+  Future<void> _enterPool(BuildContext context) async {
+    final navigator = Navigator.of(context);
+
+    final success = await pouController.enterPool();
+    if (!success || !context.mounted) return;
+
+    navigator.pop();
+    navigator.push(
+      MaterialPageRoute(
+        builder: (context) => PoolMinigame(pouController: pouController),
+      ),
+    );
+  }
+
+  Widget _buildOffer({
+    required IconData icon,
+    required Color color,
+    required String title,
+    required String description,
+    required int price,
+    required String? blockedReason,
+    required VoidCallback onTap,
+  }) {
+    return Card(
+      elevation: 2,
+      clipBehavior: Clip.antiAlias,
+      child: ListTile(
+        enabled: blockedReason == null,
+        leading: Icon(
+          icon,
+          size: 40,
+          color: blockedReason == null ? color : Colors.grey,
+        ),
+        title: Text(title),
+        subtitle: Text.rich(
+          TextSpan(
+            text: '$description\n\$$price',
+            children: [
+              if (blockedReason != null)
+                TextSpan(
+                  text: '\n$blockedReason',
+                  style: const TextStyle(color: Colors.red),
+                ),
+            ],
+          ),
+        ),
+        isThreeLine: true,
+        onTap: onTap,
+      ),
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     final screenHeight = MediaQuery.of(context).size.height;
-    final pou = pouController.pou;
 
     return Dialog(
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(32)),
@@ -24,6 +94,7 @@ class UniversityShopDialog extends StatelessWidget {
           children: [
             const Text(
               "Kampusowe dobra",
+              textAlign: TextAlign.center,
               style: TextStyle(
                 fontWeight: FontWeight.bold,
                 fontSize: 22,
@@ -33,105 +104,46 @@ class UniversityShopDialog extends StatelessWidget {
             const SizedBox(height: 24),
 
             Expanded(
-              child: ListView(
-                children: [
-                  Card(
-                    elevation: 2,
-                    child: ListTile(
-                      leading: const Icon(
-                        Icons.calculate,
-                        size: 40,
+              child: ListenableBuilder(
+                listenable: pouController,
+                builder: (_, _) {
+                  if (pouController.pou == null) {
+                    return const SizedBox.shrink();
+                  }
+
+                  String? missingFunds(int price) =>
+                      pouController.canAfford(price) ? null : 'Brak środków';
+
+                  return ListView(
+                    children: [
+                      _buildOffer(
+                        icon: Icons.calculate,
                         color: Colors.blueAccent,
+                        title: 'Korki z analizy',
+                        description: 'Zeruje stres i uczy',
+                        price: ActivityConfig.tutoringPrice,
+                        blockedReason: missingFunds(
+                          ActivityConfig.tutoringPrice,
+                        ),
+                        onTap: () => _buyTutoring(context),
                       ),
-                      title: const Text('Korki z analizy'),
-                      subtitle: const Text('Zeruje stres i uczy\n\$50'),
-                      isThreeLine: true,
-                      onTap: () async {
-                        if (pou != null && pou.money >= 50) {
-                          final updatedPou = pou.copyWith(
-                            money: pou.money - 50,
-                            stress: 0,
-                            education: (pou.education + 30).clamp(
-                              0,
-                              ModelConfig.maxEducation,
-                            ),
-                          );
-                          await pouController.savePou(updatedPou);
-                          if (context.mounted) {
-                            Navigator.pop(context);
-                            ScaffoldMessenger.of(context).showSnackBar(
-                              const SnackBar(
-                                content: Text('Stres: 0, Edukacja +30'),
-                                backgroundColor: Colors.green,
-                              ),
-                            );
-                          }
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Brak środków'),
-                              backgroundColor: Colors.red,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ),
 
-                  const SizedBox(height: AppDimensions.iconsPadding),
+                      const SizedBox(height: AppDimensions.iconsPadding),
 
-                  Card(
-                    elevation: 2,
-                    child: ListTile(
-                      leading: const Icon(
-                        Icons.pool,
-                        size: 40,
+                      _buildOffer(
+                        icon: Icons.pool,
                         color: Colors.lightBlue,
+                        title: 'PozaWFowy basen',
+                        description: 'Popływaj i spal trochę kcal',
+                        price: ActivityConfig.poolPrice,
+                        blockedReason: pouController.isDrunk
+                            ? 'Jesteś pijany, nie pływaj w takim stanie'
+                            : missingFunds(ActivityConfig.poolPrice),
+                        onTap: () => _enterPool(context),
                       ),
-                      title: const Text('PozaWFowy basen'),
-                      subtitle: const Text('Popływaj i spal trochę kcal\n\$8'),
-                      isThreeLine: true,
-                      onTap: () async {
-                        if (pou == null) return;
-
-                        if (pou.beer > 60) {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Jesteś pijany, nie pływaj w takim stanie',
-                              ),
-                              backgroundColor: Colors.orange,
-                            ),
-                          );
-                          return;
-                        }
-
-                        if (pou.money >= 8) {
-                          final updatedPou = pou.copyWith(money: pou.money - 8);
-                          await pouController.savePou(updatedPou);
-                          if (context.mounted) {
-                            Navigator.pop(context);
-
-                            Navigator.push(
-                              context,
-                              MaterialPageRoute(
-                                builder: (context) =>
-                                    PoolMinigame(pouController: pouController),
-                              ),
-                            );
-                          }
-                        } else {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text('Brak środków'),
-                              backgroundColor: Colors.red,
-                            ),
-                          );
-                        }
-                      },
-                    ),
-                  ),
-                ],
+                    ],
+                  );
+                },
               ),
             ),
 
