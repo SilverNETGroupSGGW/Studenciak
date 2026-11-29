@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../controllers/pou_controller.dart';
 import '../controllers/inventory_controller.dart';
+import '../controllers/sound_controller.dart';
 import '../controllers/minigames/learning_controller.dart';
 
 import '../widgets/room/room_bottom_bar.dart';
@@ -10,11 +11,13 @@ import '../widgets/shop/university_shop_dialog.dart';
 class UniScreen extends StatelessWidget {
   final PouController pouController;
   final InventoryController inventoryController;
+  final SoundController soundController;
 
   const UniScreen({
     super.key,
     required this.pouController,
     required this.inventoryController,
+    required this.soundController,
   });
 
   @override
@@ -187,8 +190,10 @@ class UniScreen extends StatelessWidget {
                     onPressed: () {
                       showDialog(
                         context: context,
-                        builder: (context) =>
-                            UniversityShopDialog(pouController: pouController),
+                        builder: (context) => UniversityShopDialog(
+                          pouController: pouController,
+                          soundController: soundController,
+                        ),
                       );
                     },
                     icon: Image.asset(
