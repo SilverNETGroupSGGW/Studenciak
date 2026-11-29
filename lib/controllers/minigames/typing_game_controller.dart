@@ -9,12 +9,12 @@ class TypingGameController extends ChangeNotifier {
   static const int _baseExperience = 5;
 
   static const List<String> _phrases = [
-    'Hello world',
-    'Flutter is awesome',
-    'I love programming',
-    'Time to write some code',
-    'Practice makes perfect',
-    'Welcome to the typing game',
+    'Witaj studencie',
+    'Flutter jest super',
+    'Programowanie to moja pasja',
+    'Pora na nowy projekt',
+    'Praktyka czyni mistrza',
+    'Witaj w grze na czas',
   ];
 
   final Random _random = Random();

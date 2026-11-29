@@ -27,7 +27,7 @@ class GameSelectionWidget extends StatelessWidget {
             const Padding(
               padding: EdgeInsets.all(16),
               child: Text(
-                'MINIGAMES',
+                'Minigry',
                 style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold),
               ),
             ),
@@ -40,7 +40,7 @@ class GameSelectionWidget extends StatelessWidget {
                       AssetImage('assets/icons/minigames/tap_game.png'),
                       size: 40,
                     ),
-                    title: const Text('Tap Game'),
+                    title: const Text('Klikanie'),
                     onTap: () {
                       Navigator.pop(context);
 
@@ -61,7 +61,7 @@ class GameSelectionWidget extends StatelessWidget {
                       AssetImage('assets/icons/minigames/typing_game.png'),
                       size: 40,
                     ),
-                    title: const Text('Typing Game'),
+                    title: const Text('Pisanie na czas'),
                     onTap: () {
                       Navigator.pop(context);
                       // później:
@@ -77,6 +77,13 @@ class GameSelectionWidget extends StatelessWidget {
                     },
                   ),
                 ],
+              ),
+            ),
+            Padding(
+              padding: const EdgeInsets.symmetric(vertical: 16),
+              child: ElevatedButton(
+                onPressed: () => Navigator.pop(context),
+                child: const Text('Zamknij'),
               ),
             ),
           ],

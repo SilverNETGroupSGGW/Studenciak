@@ -117,7 +117,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                     const SizedBox(height: 32),
 
                     Text(
-                      'Pozostało: ${gameController.timeLeft}s',
+                      '${gameController.timeLeft}s',
                       style: const TextStyle(fontSize: 30),
                     ),
                     const SizedBox(height: 16),
@@ -148,7 +148,7 @@ class _TypingGameScreenState extends State<TypingGameScreen> {
                             hasRecordedWin = false;
                             gameController.startGame();
                           },
-                          child: const Text('Zagraj ponownie'),
+                          child: const Text('Restart'),
                         ),
                         const SizedBox(width: 16),
                         ElevatedButton(

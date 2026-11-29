@@ -40,14 +40,14 @@ const achievementDefinitions = <Achievement>[
     id: 'tap_games_won',
     type: AchievementType.minigames,
     title: 'Klik, klik, klik!',
-    description: 'Wygraj X gier w trybie tap',
+    description: 'Wygraj X gier w klikanie',
     milestones: [1, 10, 50, 100],
   ),
   Achievement(
     id: 'typing_games_won',
     title: 'Szybkie palce',
     type: AchievementType.minigames,
-    description: 'Wygraj X gier w trybie typing',
+    description: 'Wygraj X gier w pisanie na czas',
     milestones: [1, 10, 50, 100],
   ),
   Achievement(
