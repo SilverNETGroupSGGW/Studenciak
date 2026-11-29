@@ -22,3 +22,4 @@
 | energy | [Flash](https://www.flaticon.com/free-icon/flash_2511645) | nawicon – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | plate | [Restaurant](https://www.flaticon.com/free-icon/restaurant_1996068) | monkik – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | happiness | [Happy](https://www.flaticon.com/free-icon/happy_6637188) | Sofyan Rofiq – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
+| student | [Graduated](https://www.flaticon.com/free-icon/graduated_3135810) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
