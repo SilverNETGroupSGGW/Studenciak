@@ -33,6 +33,18 @@ class PouApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
+      title: 'Pou Student',
+      debugShowCheckedModeBanner: false,
+      theme: ThemeData(
+        dialogTheme: const DialogThemeData(
+          insetPadding: EdgeInsets.symmetric(horizontal: 20, vertical: 24),
+        ),
+        // Keep snackbars above the room's bottom bar so it stays usable.
+        snackBarTheme: const SnackBarThemeData(
+          behavior: SnackBarBehavior.floating,
+          insetPadding: EdgeInsets.fromLTRB(16, 0, 16, 80),
+        ),
+      ),
       home: AppShell(
         pouController: pouController,
         inventoryController: inventoryController,

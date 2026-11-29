@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'package:flutter/services.dart';
 import 'app.dart';
 import 'database/database.dart';
 
@@ -18,6 +19,9 @@ import 'controllers/game_actions.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+
+  // The artwork and minigames are designed for portrait only.
+  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
   await NotificationService.init();
   //await NotificationService.showTestNotification();
