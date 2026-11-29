@@ -59,15 +59,23 @@ class ClothesCategoryDialog extends StatelessWidget {
                 const SizedBox(height: 24),
                 Expanded(
                   child: items.isEmpty
-                      ? const Center(child: Text('Brak ubrań w tej kategorii.'))
+                      ? const Center(
+                          child: Text(
+                            'Brak ubrań w tej kategorii.',
+                            textAlign: TextAlign.center,
+                          ),
+                        )
                       : GridView.builder(
                           itemCount: items.length,
                           gridDelegate:
-                              const SliverGridDelegateWithFixedCrossAxisCount(
+                              SliverGridDelegateWithFixedCrossAxisCount(
                                 crossAxisCount: AppDimensions.nColumns,
                                 crossAxisSpacing: AppDimensions.columnsSpacing,
                                 mainAxisSpacing: AppDimensions.lineSpacing,
-                                childAspectRatio: AppDimensions.shape,
+                                mainAxisExtent: ClothesSlot.heightFor(
+                                  context,
+                                  showShopInfo: false,
+                                ),
                               ),
                           itemBuilder: (context, index) {
                             final item = items[index];
