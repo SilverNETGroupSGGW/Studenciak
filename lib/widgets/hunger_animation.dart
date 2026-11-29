@@ -42,7 +42,8 @@ class _HungerAnimationState extends State<HungerAnimation> {
   Widget build(BuildContext context) {
     return Image.asset(
       frames[currentFrame],
-      key: ValueKey(frames[currentFrame]),
+      // Keep the previous frame until the next one is decoded.
+      gaplessPlayback: true,
       width: 200,
       height: 300,
       fit: BoxFit.contain,
