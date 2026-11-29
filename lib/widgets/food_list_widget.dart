@@ -7,6 +7,15 @@ class FoodListWidget extends StatelessWidget {
   const FoodListWidget({super.key, required this.foodItems});
 
   Widget _buildFoodList() {
+    if (foodItems.isEmpty) {
+      return const Center(
+        child: Text(
+          'Lodówka jest pusta. Kup coś w sklepie!',
+          textAlign: TextAlign.center,
+        ),
+      );
+    }
+
     return ListView.builder(
       itemCount: foodItems.length,
       itemBuilder: (context, index) {
@@ -41,6 +50,7 @@ class FoodListWidget extends StatelessWidget {
           children: [
             const Text(
               'Twoje jedzenie',
+              textAlign: TextAlign.center,
               style: TextStyle(fontSize: 28, fontWeight: FontWeight.bold),
             ),
 
