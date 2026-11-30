@@ -1,12 +1,14 @@
 import '../item_effect.dart';
 import '../consumable_item.dart';
+import '../../enums/food_category.dart';
 
 class Beer extends ConsumableItem {
   const Beer()
     : super(
         id: 'beer',
-        name: 'PIWO',
-        imagePath: 'assets/icons/food/ROMPER.png',
+        name: 'Piwo w kuflu 0.5L',
+        imagePath: 'assets/icons/food/beer.png',
+        category: FoodCategory.drinks,
         price: 10,
         effect: const ItemEffect(
           beer: 30,

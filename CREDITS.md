@@ -24,3 +24,5 @@
 | happiness | [Happy](https://www.flaticon.com/free-icon/happy_6637188) | Sofyan Rofiq – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | student | [Graduated](https://www.flaticon.com/free-icon/graduated_3135810) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | exp | [XP](https://www.flaticon.com/free-icon/xp_17596046) | Falcone – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
+| energy_drink | [Energy drink](https://www.flaticon.com/free-icon/energy-drink_3789863) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-30 |
+| beer | [Glass](https://www.flaticon.com/free-icon/glass_3728016) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-30 |
