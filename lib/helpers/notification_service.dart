@@ -21,7 +21,6 @@ class NotificationService {
           AndroidFlutterLocalNotificationsPlugin
         >();
     await androidImplementation?.requestNotificationsPermission();
-    await androidImplementation?.requestExactAlarmsPermission();
   }
 
   static Future<void> _scheduleGenericNotification({
@@ -46,7 +45,7 @@ class NotificationService {
           priority: Priority.low,
         ),
       ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
+      androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
     );
   }
 
