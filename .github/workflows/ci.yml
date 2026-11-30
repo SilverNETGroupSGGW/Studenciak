@@ -17,4 +17,4 @@ jobs:
     permissions:
       contents: read # clone the repository
     # Format, analyze and test run in `mise run check` (mise.toml)
-    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-ci.yml@13bad245de949cd5c28a3b62a4cb5297de4fe5a2 # v3.0.0
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-ci.yml@411d80e68b880b53c47abad0d157fd974d28724d # v3.0.1
