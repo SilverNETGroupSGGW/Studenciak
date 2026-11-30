@@ -6,7 +6,6 @@ import '../controllers/shop_controller.dart';
 import '../controllers/sound_controller.dart';
 
 import '../models/item/consumable_item.dart';
-import '../models/shops/shops.dart';
 
 import '../widgets/food_list_widget.dart';
 import '../widgets/item_swipe_widget.dart';
@@ -122,7 +121,6 @@ class KitchenScreen extends StatelessWidget {
                     showDialog(
                       context: context,
                       builder: (context) => ShopSelectionWidget(
-                        shops: shops,
                         shopController: shopController,
                         soundController: soundController,
                       ),
