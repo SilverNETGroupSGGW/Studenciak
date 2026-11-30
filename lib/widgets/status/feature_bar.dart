@@ -44,7 +44,7 @@ class FeatureBar extends StatelessWidget {
             FeatureBox(
               value: pou.hunger / ModelConfig.maxHunger,
               icon: Image.asset(
-                'assets/icons/status/plate.png',
+                'assets/icons/status/fork.png',
                 width: 32,
                 height: 32,
               ),

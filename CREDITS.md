@@ -20,6 +20,7 @@
 | money | [Dollar](https://www.flaticon.com/free-icon/dollar_1490904) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | heart | [Heart](https://www.flaticon.com/free-icon/heart_2107774) | Pixel perfect – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | energy | [Flash](https://www.flaticon.com/free-icon/flash_2511645) | nawicon – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
-| plate | [Restaurant](https://www.flaticon.com/free-icon/restaurant_1996068) | monkik – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
+| fork | [Fork](https://www.flaticon.com/free-icon/fork_883536) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-30 |
 | happiness | [Happy](https://www.flaticon.com/free-icon/happy_6637188) | Sofyan Rofiq – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
 | student | [Graduated](https://www.flaticon.com/free-icon/graduated_3135810) | Magnific – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
+| exp | [XP](https://www.flaticon.com/free-icon/xp_17596046) | Falcone – [Flaticon](https://www.flaticon.com/) | Flaticon free license (attribution required) | 2026-11-29 |
