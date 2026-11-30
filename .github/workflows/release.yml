@@ -41,11 +41,10 @@ jobs:
       contents: write # attach the builds to the release
       id-token: write # Google Play (Workload Identity Federation) and Pages
       pages: write # publish the web app
-    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-release.yml@3b35a9015317b135fca144bf4f5432f9b0cb960d # v2.0.0
+    uses: SilverNETGroupSGGW/Infra/.github/workflows/flutter-release.yml@13bad245de949cd5c28a3b62a4cb5297de4fe5a2 # v3.0.0
     # Store IDs come from apps.yaml in Infra
     with:
-      # Private repository on the Free plan: no Pages
-      pages: false
+      web-hosting: pages
       # The Play listing's default and only language (checked via the Play API)
       play-notes-language: pl-PL
       publish-track: ${{ inputs.track }}
