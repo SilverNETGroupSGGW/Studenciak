@@ -1,4 +1,4 @@
-# Pou Student
+# Studenciak
 
 ## Requirements
 

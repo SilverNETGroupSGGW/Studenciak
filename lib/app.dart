@@ -33,7 +33,7 @@ class PouApp extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return MaterialApp(
-      title: 'Pou Student',
+      title: 'Studenciak',
       debugShowCheckedModeBanner: false,
       theme: ThemeData(
         dialogTheme: const DialogThemeData(
