@@ -5,9 +5,10 @@ import 'package:pou_student/controllers/inventory_controller.dart';
 import 'package:pou_student/controllers/shop_controller.dart';
 import 'package:pou_student/models/all_items.dart';
 import 'package:pou_student/models/clothes_item.dart';
+import 'package:pou_student/models/enums/food_category.dart';
 import 'package:pou_student/models/inventory/inventory.dart';
 import 'package:pou_student/models/inventory/inventory_item.dart';
-import 'package:pou_student/models/shops/shops.dart';
+import 'package:pou_student/models/item_groups.dart';
 
 import 'helpers/test_helpers.dart';
 import 'mocks/item_repository_mock.dart';
@@ -115,14 +116,14 @@ void main() {
 
     test('items above the student level are refused', () async {
       await h.seed(makePou(money: 1000, level: 1));
-      final monster = itemCatalog['monter_zielony']!;
-      expect(monster.levelRequirement, 2);
+      final energyDrink = itemCatalog['energy_drink']!;
+      expect(energyDrink.levelRequirement, 2);
 
-      expect(await shop.buyItem(monster), isFalse);
+      expect(await shop.buyItem(energyDrink), isFalse);
       expect(h.pou.money, 1000);
 
       await h.seed(makePou(money: 1000, level: 2));
-      expect(await shop.buyItem(monster), isTrue);
+      expect(await shop.buyItem(energyDrink), isTrue);
     });
 
     test('clothes can be bought and land in the inventory', () async {
@@ -134,13 +135,22 @@ void main() {
     });
 
     test('every shop item is in the catalog and costs money', () {
-      for (final s in shops) {
-        for (final item in s.items) {
+      for (final category in FoodCategory.values) {
+        for (final item in foodItemsIn(category)) {
           expect(itemCatalog[item.id], isNotNull, reason: item.id);
           expect(item.price, greaterThan(0));
         }
       }
       expect(itemCatalog.length, allItems.length, reason: 'duplicate ids');
+    });
+
+    test('food is sold in its category only', () {
+      List<String> idsIn(FoodCategory category) =>
+          foodItemsIn(category).map((item) => item.id).toList();
+
+      expect(idsIn(FoodCategory.fruits), ['apple']);
+      expect(idsIn(FoodCategory.fastFood), ['burger']);
+      expect(idsIn(FoodCategory.drinks), ['beer', 'energy_drink']);
     });
   });
 

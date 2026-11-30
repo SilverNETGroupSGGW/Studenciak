@@ -4,7 +4,7 @@ import 'package:pou_student/controllers/achievement_controller.dart';
 import 'package:pou_student/models/achievement/achievement.dart';
 import 'package:pou_student/models/achievement/achievement_definitions.dart';
 import 'package:pou_student/models/achievement/achievement_statistics.dart';
-import 'package:pou_student/models/item/consumable/zabka_box.dart';
+import 'package:pou_student/models/item/consumable/apple.dart';
 
 import 'helpers/test_helpers.dart';
 import 'mocks/achievement_repository_mock.dart';
@@ -107,8 +107,8 @@ void main() {
     });
 
     test('a level-up is synced to the level achievement', () async {
-      await h.seed(makePou(experience: 40));
-      await h.controller.consumeItem(const ZabkaBox());
+      await h.seed(makePou(experience: 45));
+      await h.controller.consumeItem(const Apple());
 
       expect(h.pou.level, 2);
       expect(h.achievements.statistics.level, 2);
