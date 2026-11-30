@@ -28,6 +28,7 @@ class SoundController {
       _cache.load('sound_effects/sleep.mp3'),
       _cache.load('sound_effects/soap.mp3'),
       _cache.load('sound_effects/bath.mp3'),
+      _cache.load('sound_effects/swim.mp3'),
     ]);
   }
 

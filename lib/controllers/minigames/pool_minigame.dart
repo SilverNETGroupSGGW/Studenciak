@@ -1,12 +1,20 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/scheduler.dart';
 import '../../controllers/pou_controller.dart';
+import '../../controllers/sound_controller.dart';
 import '../../config/model_config.dart';
 
 class PoolMinigame extends StatefulWidget {
   final PouController pouController;
+  final SoundController soundController;
 
-  const PoolMinigame({super.key, required this.pouController});
+  const PoolMinigame({
+    super.key,
+    required this.pouController,
+    required this.soundController,
+  });
 
   @override
   State<PoolMinigame> createState() => _PoolMinigameState();
@@ -140,6 +148,8 @@ class _PoolMinigameState extends State<PoolMinigame>
 
   void _handleTap(TapUpDetails details) {
     if (!_isPlaying) return;
+
+    unawaited(widget.soundController.playEffect('swim.mp3'));
 
     final tapX = details.localPosition.dx;
     final tapY = details.localPosition.dy;

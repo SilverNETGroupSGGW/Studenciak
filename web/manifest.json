@@ -1,6 +1,6 @@
 {
-    "name": "pou_student",
-    "short_name": "pou_student",
+    "name": "Studenciak",
+    "short_name": "Studenciak",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

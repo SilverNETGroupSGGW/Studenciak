@@ -1,3 +1,4 @@
+import '../../enums/food_category.dart';
 import '../item_effect.dart';
 import '../consumable_item.dart';
 
@@ -7,6 +8,7 @@ class Burger extends ConsumableItem {
         id: 'burger',
         name: 'Burger',
         imagePath: 'assets/icons/food/burger.png',
+        category: FoodCategory.fastFood,
         price: 20,
         levelRequirement: 1,
         effect: const ItemEffect(

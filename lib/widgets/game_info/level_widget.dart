@@ -2,6 +2,7 @@ import 'package:flutter/material.dart';
 
 import '../../controllers/pou_controller.dart';
 import 'level_bar_widget.dart';
+import 'value_badge.dart';
 
 class LevelWidget extends StatelessWidget {
   final PouController pouController;
@@ -38,14 +39,10 @@ class LevelWidget extends StatelessWidget {
                 height: 50,
               ),
             ),
-            IgnorePointer(
-              child: Text(
-                '${pou.level}',
-                style: const TextStyle(
-                  fontSize: 16,
-                  fontWeight: FontWeight.bold,
-                ),
-              ),
+            Positioned(
+              right: 0,
+              bottom: 0,
+              child: ValueBadge(value: '${pou.level}'),
             ),
           ],
         );

@@ -35,7 +35,6 @@ class StatusScreen extends StatelessWidget {
               Text('Waga: ${pou.weight}'),
               Text('Czystość: ${pou.cleanliness}'),
               Text('Edukacja: ${pou.education}'),
-              Text('Doświadczenie: ${pou.experience}'),
 
               const SizedBox(height: 20),
 

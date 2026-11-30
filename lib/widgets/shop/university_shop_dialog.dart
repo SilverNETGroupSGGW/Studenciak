@@ -1,13 +1,19 @@
 import 'package:flutter/material.dart';
 import '../../constants/app_dimensions.dart';
 import '../../controllers/pou_controller.dart';
+import '../../controllers/sound_controller.dart';
 import '../../config/model_config.dart';
 import '../../controllers/minigames/pool_minigame.dart';
 
 class UniversityShopDialog extends StatelessWidget {
   final PouController pouController;
+  final SoundController soundController;
 
-  const UniversityShopDialog({super.key, required this.pouController});
+  const UniversityShopDialog({
+    super.key,
+    required this.pouController,
+    required this.soundController,
+  });
 
   Future<void> _buyTutoring(BuildContext context) async {
     final navigator = Navigator.of(context);
@@ -37,7 +43,10 @@ class UniversityShopDialog extends StatelessWidget {
     navigator.pop();
     navigator.push(
       MaterialPageRoute(
-        builder: (context) => PoolMinigame(pouController: pouController),
+        builder: (context) => PoolMinigame(
+          pouController: pouController,
+          soundController: soundController,
+        ),
       ),
     );
   }

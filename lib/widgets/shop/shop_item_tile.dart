@@ -57,6 +57,7 @@ class ShopItemTile extends StatelessWidget {
                         color: canAfford ? null : Colors.red,
                       ),
                     ),
+                    const SizedBox(width: 4),
                     Image.asset(
                       'assets/icons/money.png',
                       width: 20,

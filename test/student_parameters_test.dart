@@ -5,7 +5,7 @@ import 'package:pou_student/helpers/daily_task_generator.dart';
 import 'package:pou_student/models/item/consumable/apple.dart';
 import 'package:pou_student/models/item/consumable/beer.dart';
 import 'package:pou_student/models/item/consumable/burger.dart';
-import 'package:pou_student/models/item/consumable/monster_zielony.dart';
+import 'package:pou_student/models/item/consumable/energy_drink.dart';
 
 import 'helpers/test_helpers.dart';
 
@@ -266,7 +266,7 @@ void main() {
 
     test('an energy drink adds caffeine', () async {
       await h.seed(makePou(caffeine: 0));
-      await h.controller.consumeItem(const MonsterZielony());
+      await h.controller.consumeItem(const EnergyDrink());
 
       expect(h.pou.caffeine, 30);
       expect(h.pou.energy, 80);

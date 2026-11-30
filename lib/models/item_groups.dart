@@ -1,15 +1,16 @@
+import 'enums/food_category.dart';
+import 'item/consumable_item.dart';
 import 'item/consumable/burger.dart';
 import 'item/consumable/apple.dart';
-import 'item/consumable/monster_zielony.dart';
-import 'item/consumable/zwykly_energol.dart';
-import 'item/consumable/zabka_box.dart';
 import 'item/consumable/beer.dart';
+import 'item/consumable/energy_drink.dart';
 
-final foodItems = [
+final List<ConsumableItem> foodItems = [
   const Burger(),
   const Apple(),
-  const MonsterZielony(),
-  const ZwyklyEnergol(),
-  const ZabkaBox(),
   const Beer(),
+  const EnergyDrink(),
 ];
+
+List<ConsumableItem> foodItemsIn(FoodCategory category) =>
+    foodItems.where((item) => item.category == category).toList();

@@ -1,3 +1,4 @@
+import '../../enums/food_category.dart';
 import '../item_effect.dart';
 import '../consumable_item.dart';
 
@@ -7,6 +8,7 @@ class Apple extends ConsumableItem {
         id: 'apple',
         name: 'Jabłko',
         imagePath: 'assets/icons/food/apple.png',
+        category: FoodCategory.fruits,
         price: 5,
         effect: const ItemEffect(
           hunger: 20,

@@ -115,6 +115,7 @@ class AppShell extends StatelessWidget {
         return UniScreen(
           pouController: pouController,
           inventoryController: inventoryController,
+          soundController: soundController,
         );
     }
   }
