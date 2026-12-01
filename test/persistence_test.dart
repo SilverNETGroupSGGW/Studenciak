@@ -186,13 +186,25 @@ void main() {
       );
     });
 
-    test('an unknown item id in the database throws on load', () async {
+    test('an unknown item is skipped on load and kept on save', () async {
+      final repo = ItemRepository(database);
       await database.db.insert('inventory', {
         'item_id': 'removed_item',
         'quantity': 1,
       });
 
-      expect(ItemRepository(database).getInventory(), throwsException);
+      final inventory = await repo.getInventory();
+      expect(
+        {for (final i in inventory.items) i.item.id: i.quantity},
+        {'burger': 3, 'apple': 3},
+      );
+
+      await repo.saveInventory(inventory.removeItem('burger'));
+      final rows = await database.db.query('inventory');
+      expect(
+        {for (final row in rows) row['item_id']: row['quantity']},
+        {'burger': 2, 'apple': 3, 'removed_item': 1},
+      );
     });
 
     test('achievement statistics and progress round-trip', () async {

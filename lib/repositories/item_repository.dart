@@ -1,8 +1,9 @@
+import 'package:flutter/foundation.dart';
+
 import '../database/database.dart';
 
 import '../models/inventory/inventory.dart';
 import '../models/inventory/inventory_item.dart';
-import '../models/item/game_item.dart';
 import '../models/all_items.dart';
 
 class ItemRepository {
@@ -16,7 +17,13 @@ class ItemRepository {
     final List<InventoryItem> items = [];
 
     for (final row in rows) {
-      final item = getItemById(row['item_id'] as String);
+      final id = row['item_id'] as String;
+      final item = itemCatalog[id];
+
+      if (item == null) {
+        debugPrint('Skipping unknown inventory item: $id');
+        continue;
+      }
 
       final inventoryItem = InventoryItem(
         item: item,
@@ -31,7 +38,10 @@ class ItemRepository {
 
   Future<void> saveInventory(Inventory inventory) async {
     await database.db.transaction((txn) async {
-      await txn.delete('inventory');
+      // Only known items, so rows skipped by getInventory are not lost.
+      for (final id in itemCatalog.keys) {
+        await txn.delete('inventory', where: 'item_id = ?', whereArgs: [id]);
+      }
 
       for (final inventoryItem in inventory.items) {
         await txn.insert('inventory', {
@@ -40,15 +50,5 @@ class ItemRepository {
         });
       }
     });
-  }
-
-  GameItem getItemById(String id) {
-    final item = itemCatalog[id];
-
-    if (item == null) {
-      throw Exception('Unknown item id: $id');
-    }
-
-    return item;
   }
 }

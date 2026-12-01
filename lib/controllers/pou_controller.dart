@@ -71,6 +71,8 @@ class PouController extends ChangeNotifier {
       }
     }
 
+    notifyListeners();
+
     await NotificationService.cancelEnergyNotification();
     await NotificationService.cancelHungerNotification();
     await NotificationService.cancelHappinessNotification();
@@ -80,8 +82,6 @@ class PouController extends ChangeNotifier {
       await NotificationService.scheduleHungerNotification(_pou!.hunger);
       await NotificationService.scheduleHappinessNotification(_pou!.happiness);
     }
-
-    notifyListeners();
   }
 
   Future<void> loadTestPou() async {
