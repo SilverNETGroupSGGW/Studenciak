@@ -1,3 +1,5 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app.dart';
@@ -54,7 +56,6 @@ Future<void> main() async {
   await pouController.loadPou();
   await inventoryController.loadInventory();
   await achievementController.load();
-  await soundController.initialize();
 
   final pou = pouController.pou;
   if (pou != null) {
@@ -77,4 +78,8 @@ Future<void> main() async {
       gameActions: gameActions,
     ),
   );
+
+  // Optional extras: the game must start even when these fail or wait.
+  unawaited(soundController.initialize());
+  unawaited(NotificationService.requestPermission());
 }

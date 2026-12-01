@@ -87,6 +87,62 @@ void main() {
     );
   });
 
+  group('a failing notification plugin', () {
+    void failOn(Set<String> methods) {
+      TestDefaultBinaryMessengerBinding.instance.defaultBinaryMessenger
+          .setMockMethodCallHandler(notificationsChannel, (call) async {
+            notificationCalls.add(call);
+            if (methods.contains(call.method)) {
+              throw PlatformException(code: 'test_error');
+            }
+            return true;
+          });
+    }
+
+    // init() is static state; leave it working for the other tests.
+    tearDown(() async {
+      failOn({});
+      await NotificationService.init();
+    });
+
+    test('init does not throw and disables scheduling', () async {
+      failOn({'initialize'});
+      await NotificationService.init();
+      await NotificationService.requestPermission();
+      await NotificationService.scheduleHungerNotification(50);
+
+      expect(notificationCalls.map((c) => c.method), ['initialize']);
+    });
+
+    test('init does not ask for permissions', () async {
+      failOn({});
+      await NotificationService.init();
+
+      expect(notificationCalls.map((c) => c.method), ['initialize']);
+    });
+
+    test('a save still completes and refreshes the UI', () async {
+      failOn({'zonedSchedule', 'cancel'});
+      final h = ControllerHarness();
+      addTearDown(h.controller.dispose);
+      var refreshes = 0;
+      h.controller.addListener(() => refreshes++);
+
+      await h.controller.savePou(makePou(money: 7));
+
+      expect(h.pou.money, 7);
+      expect(refreshes, 1);
+    });
+  });
+
+  test('reminders do not need the exact alarm permission', () async {
+    await NotificationService.scheduleHungerNotification(50);
+
+    final details =
+        (onlySchedule().arguments as Map)['platformSpecifics'] as Map;
+    expect(details['scheduleMode'], 'inexactAllowWhileIdle');
+  });
+
   group('rescheduling on every save', () {
     late ControllerHarness h;
 
