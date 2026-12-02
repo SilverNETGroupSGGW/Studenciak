@@ -1,4 +1,5 @@
 import 'package:audioplayers/audioplayers.dart';
+import 'package:flutter/foundation.dart';
 import 'dart:async';
 
 class SoundController {
@@ -14,9 +15,19 @@ class SoundController {
     _showerPlayer.audioCache = _cache;
   }
 
+  /// Never throws: sounds are optional and load again when first played.
   Future<void> initialize() async {
-    _effectPlayer.setVolume(1);
-    _effectPlayer.setPlaybackRate(1);
+    try {
+      await _prepare();
+    } catch (error, stackTrace) {
+      debugPrint('Sound setup failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
+  Future<void> _prepare() async {
+    await _effectPlayer.setVolume(1);
+    await _effectPlayer.setPlaybackRate(1);
     await _sleepPlayer.setReleaseMode(ReleaseMode.loop);
     await _sleepPlayer.setVolume(0.5);
     await _showerPlayer.setReleaseMode(ReleaseMode.loop);

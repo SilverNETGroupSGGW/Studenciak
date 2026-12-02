@@ -1,6 +1,9 @@
+import 'dart:async';
+
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'app.dart';
+import 'screens/startup_error_screen.dart';
 import 'database/database.dart';
 
 import 'repositories/pou_repository.dart';
@@ -19,62 +22,82 @@ import 'controllers/game_actions.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  await _start();
+}
 
-  // The artwork and minigames are designed for portrait only.
-  await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
+/// Starts the game, or shows what went wrong so the app never stays on the
+/// splash screen. Saved data is never touched here, so retrying is safe.
+Future<void> _start() async {
+  PouController? pouController;
 
-  await NotificationService.init();
-  //await NotificationService.showTestNotification();
+  try {
+    // The artwork and minigames are designed for portrait only.
+    await SystemChrome.setPreferredOrientations([DeviceOrientation.portraitUp]);
 
-  final database = AppDatabase();
-  await database.init();
+    // Never throws; without it the game simply has no reminders.
+    await NotificationService.init();
 
-  final pouRepository = PouRepository(database);
-  final itemRepository = ItemRepository(database);
-  final achievementRepository = AchievementRepository(database);
+    final database = AppDatabase();
+    await database.init();
 
-  final inventoryController = InventoryController(itemRepository);
+    final pouRepository = PouRepository(database);
+    final itemRepository = ItemRepository(database);
+    final achievementRepository = AchievementRepository(database);
 
-  final achievementController = AchievementController(
-    repository: achievementRepository,
-  );
+    final inventoryController = InventoryController(itemRepository);
 
-  final pouController = PouController(pouRepository, achievementController);
+    final achievementController = AchievementController(
+      repository: achievementRepository,
+    );
 
-  final roomController = RoomController();
+    pouController = PouController(pouRepository, achievementController);
 
-  final shopController = ShopController(
-    pouController: pouController,
-    inventoryController: inventoryController,
-    achievementController: achievementController,
-  );
+    final roomController = RoomController();
 
-  final soundController = SoundController();
-
-  await pouController.loadPou();
-  await inventoryController.loadInventory();
-  await achievementController.load();
-  await soundController.initialize();
-
-  final pou = pouController.pou;
-  if (pou != null) {
-    await achievementController.syncLevel(pou.level);
-  }
-
-  final gameActions = GameActions(
-    pouController: pouController,
-    inventoryController: inventoryController,
-  );
-
-  runApp(
-    PouApp(
+    final shopController = ShopController(
       pouController: pouController,
       inventoryController: inventoryController,
-      shopController: shopController,
-      roomController: roomController,
       achievementController: achievementController,
-      soundController: soundController,
-      gameActions: gameActions,
-    ),
-  );
+    );
+
+    final soundController = SoundController();
+
+    await pouController.loadPou();
+    await inventoryController.loadInventory();
+    await achievementController.load();
+
+    final pou = pouController.pou;
+    if (pou != null) {
+      await achievementController.syncLevel(pou.level);
+    }
+
+    final gameActions = GameActions(
+      pouController: pouController,
+      inventoryController: inventoryController,
+    );
+
+    runApp(
+      PouApp(
+        pouController: pouController,
+        inventoryController: inventoryController,
+        shopController: shopController,
+        roomController: roomController,
+        achievementController: achievementController,
+        soundController: soundController,
+        gameActions: gameActions,
+      ),
+    );
+
+    // Optional extras: the game must start even when these fail or wait.
+    unawaited(soundController.initialize());
+    unawaited(NotificationService.requestPermission());
+  } catch (error, stackTrace) {
+    debugPrint('Startup failed: $error');
+    debugPrintStack(stackTrace: stackTrace);
+
+    // Stops the game clock a half-started controller may have begun.
+    pouController?.dispose();
+
+    runApp(StartupErrorScreen(error: error, onRetry: _start));
+  }
 }

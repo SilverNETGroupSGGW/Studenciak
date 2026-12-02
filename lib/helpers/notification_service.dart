@@ -1,3 +1,4 @@
+import 'package:flutter/foundation.dart';
 import 'package:flutter_local_notifications/flutter_local_notifications.dart';
 import 'package:timezone/data/latest_all.dart' as tz;
 import 'package:timezone/timezone.dart' as tz;
@@ -6,7 +7,31 @@ class NotificationService {
   static final FlutterLocalNotificationsPlugin _notificationsPlugin =
       FlutterLocalNotificationsPlugin();
 
+  /// Without a successful init there is no valid icon to show a reminder with.
+  static bool _initFailed = false;
+
+  /// Reminders are optional, so a failure here must never stop the game.
+  static Future<void> _guard(
+    String action,
+    Future<void> Function() body,
+  ) async {
+    try {
+      await body();
+    } catch (error, stackTrace) {
+      debugPrint('Notifications: $action failed: $error');
+      debugPrintStack(stackTrace: stackTrace);
+    }
+  }
+
   static Future<void> init() async {
+    _initFailed = true;
+    await _guard('init', () async {
+      await _initialize();
+      _initFailed = false;
+    });
+  }
+
+  static Future<void> _initialize() async {
     tz.initializeTimeZones();
     const AndroidInitializationSettings androidInit =
         AndroidInitializationSettings('@mipmap/ic_launcher');
@@ -15,14 +40,18 @@ class NotificationService {
     );
 
     await _notificationsPlugin.initialize(settings: initSettings);
+  }
+
+  /// Shows a system dialog, so call it only once the app is on screen.
+  static Future<void> requestPermission() => _guard('permission', () async {
+    if (_initFailed) return;
 
     final androidImplementation = _notificationsPlugin
         .resolvePlatformSpecificImplementation<
           AndroidFlutterLocalNotificationsPlugin
         >();
     await androidImplementation?.requestNotificationsPermission();
-    await androidImplementation?.requestExactAlarmsPermission();
-  }
+  });
 
   static Future<void> _scheduleGenericNotification({
     required int id,
@@ -30,24 +59,27 @@ class NotificationService {
     required String body,
     required Duration delay,
   }) async {
-    if (delay.inSeconds <= 0) return;
-    final scheduledDate = tz.TZDateTime.now(tz.local).add(delay);
+    if (_initFailed || delay.inSeconds <= 0) return;
 
-    await _notificationsPlugin.zonedSchedule(
-      id: id,
-      title: title,
-      body: body,
-      scheduledDate: scheduledDate,
-      notificationDetails: const NotificationDetails(
-        android: AndroidNotificationDetails(
-          'student_health_channel_v3',
-          'Powiadomienia o zdrowiu',
-          importance: Importance.low,
-          priority: Priority.low,
+    await _guard('schedule', () async {
+      final scheduledDate = tz.TZDateTime.now(tz.local).add(delay);
+
+      await _notificationsPlugin.zonedSchedule(
+        id: id,
+        title: title,
+        body: body,
+        scheduledDate: scheduledDate,
+        notificationDetails: const NotificationDetails(
+          android: AndroidNotificationDetails(
+            'student_health_channel_v3',
+            'Powiadomienia o zdrowiu',
+            importance: Importance.low,
+            priority: Priority.low,
+          ),
         ),
-      ),
-      androidScheduleMode: AndroidScheduleMode.exactAllowWhileIdle,
-    );
+        androidScheduleMode: AndroidScheduleMode.inexactAllowWhileIdle,
+      );
+    });
   }
 
   static Future<void> scheduleEnergyNotification(int currentEnergy) async {
@@ -129,15 +161,13 @@ class NotificationService {
 
   //static Future<void> scheduleXYZNotification() ...
 
-  static Future<void> cancelEnergyNotification() async =>
-      await _notificationsPlugin.cancel(id: 1);
-  static Future<void> cancelHungerNotification() async =>
-      await _notificationsPlugin.cancel(id: 2);
-  static Future<void> cancelHappinessNotification() async =>
-      await _notificationsPlugin.cancel(id: 3);
-  static Future<void> cancelHealthNotification() async =>
-      await _notificationsPlugin.cancel(id: 4);
-  static Future<void> cancelWeightNotification() async =>
-      await _notificationsPlugin.cancel(id: 5);
+  static Future<void> _cancel(int id) =>
+      _guard('cancel', () => _notificationsPlugin.cancel(id: id));
+
+  static Future<void> cancelEnergyNotification() => _cancel(1);
+  static Future<void> cancelHungerNotification() => _cancel(2);
+  static Future<void> cancelHappinessNotification() => _cancel(3);
+  static Future<void> cancelHealthNotification() => _cancel(4);
+  static Future<void> cancelWeightNotification() => _cancel(5);
   //cancellation XYZNotification
 }
